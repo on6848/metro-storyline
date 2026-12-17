@@ -15,10 +15,10 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 </style><div id="busy"><i></i>計算中…（経路を探しています）</div>
 <h1>実データ：文豪12人の東京の居住を、α で案1（地理寄り）⇄普通のストーリーラインで見る</h1>
-<p class="lead">データ：夏目漱石・森鷗外・樋口一葉・正岡子規・坪内逍遥・尾崎紅葉・石川啄木・北原白秋・芥川龍之介・室生犀星・菊池寛・永井荷風の居住（1883〜1930年、出典は data/README.md）。α＝0 の枠の幅は 490px（1年あたり約 10px）、地図の縮尺はそれに合わせて 2.2 倍にした。東京の地域は旧町名を17のまとまりに寄せ、各地域の代表点の経度・緯度を模式地図にした（小岩・大森は図の端に寄せ、重なる枠は押し離した）。東京の外の居住は、土地ごとに1つの枠にした（32か所：松山・熊本・ロンドン・小倉・金沢・小田原・函館など）。東京の外の枠は、東京の中心から見た実際の方角に置き、距離 r は r′＝1430＋484・ln(r/1430)（px）に縮めた。距離を縮めないと、大阪でも東京の図の約35倍の遠さになるためである。最初の表示は東京の範囲である。図をドラッグすると表示範囲が動き、東京の外の土地を見られる。ホイール・「＋ 拡大」「− 縮小」で拡大と縮小、「全体を見る」で全部の枠、「東京へ戻る」で東京の範囲を表示する。転居の線は、東京の外も含めて、ほかの枠を突っ切らない（α＝0）。記録に土地が複数並び、区切りの年がない居住は、並んだ順に期間を等分した（置き値）：森鷗外：ライプツィヒ・ドレスデン・ミュンヘン・ベルリン、森鷗外：広島・大連・台北、正岡子規：金州（遼東半島）・神戸・須磨・松山、石川啄木：仙台・盛岡・渋民村（岩手）・函館・札幌・小樽・釧路、永井荷風：タコマ・カラマズー・ニューヨーク・ワシントン・リヨン・パリ。記録にある区切り：漱石の松山1895年・熊本1896年〜・ロンドン1900年10月末〜、白秋の三崎約9か月。遼陽は鷗外の日露戦争従軍（第2軍）の代表点として置いた（記録に土地の記載なし）。年が未確認の居住は外す：芥川龍之介・田端（田端435（現・北区田端1-20）一家で新築転入）、芥川龍之介・東京外（鎌倉）、菊池寛・東京外（京都（京都帝国大学英文科））、菊池寛・雑司ヶ谷（豊島区雑司ヶ谷町1丁目392番地（現・雑司が谷1-32-5））。同じ地域の中の転居はまとめる。同じ年の中の転居は 0.5 年（等分した東京の外の居住は 0.3 年）の幅で描く。破線＝記録のない期間をはさむ転居（例：漱石の1887〜1894年）。転居の向き（旧居→新居）は「向き」で表し方を切り替える：矢印、先細り（出る側が太い）、濃→淡（出る側が濃い）、両方、細かい山形、矢じり。丸＝この期間の最初と最後の居住。灰色の帯＝同じ時期に同じ地域に住んでいた期間（居住期間の重複であり、交流の記録ではない）。地図（河川・濠・鉄道・皇居）は OpenStreetMap の現在の形で、α＝0 では全部（海・陸・県境：地球地図日本（国土地理院）、dataofjapan/land が変換したもの。距離を縮めていない東京の周りだけに描く）、α を上げると隅田川・神田川・皇居だけを残し、α＝0.9 で消える。α＝0 は案1、α＝1 は普通のストーリーライン（Tanahashi &amp; Ma 2012 の 7.2節：場所は背景の帯、転居は帯を縦に横切る）。α＝1 では、東京の外の帯は北の土地を東京の帯の上、南の土地を下に並べる。</p>
+<p class="lead">データ：夏目漱石・森鷗外・樋口一葉・正岡子規・坪内逍遥・尾崎紅葉・石川啄木・北原白秋・芥川龍之介・室生犀星・菊池寛・永井荷風の居住（1883〜1930年、出典は data/README.md）。α＝0 の枠の幅は 490px（1年あたり約 10px）、地図の縮尺はそれに合わせて 2.2 倍にした。東京の地域は旧町名を17のまとまりに寄せ、各地域の代表点の経度・緯度を模式地図にした（小岩・大森は図の端に寄せ、重なる枠は押し離した）。東京の外の居住は、土地ごとに1つの枠にした（32か所：松山・熊本・ロンドン・小倉・金沢・小田原・函館など）。東京の外の枠は、東京の中心から見た実際の方角に置き、距離 r は r′＝1430＋484・ln(r/1430)（px）に縮めた。距離を縮めないと、大阪でも東京の図の約35倍の遠さになるためである。最初の表示は東京の範囲である。図をドラッグすると表示範囲が動き、東京の外の土地を見られる。ホイール・「＋ 拡大」「− 縮小」で拡大と縮小、「全体を見る」で全部の枠、「東京へ戻る」で東京の範囲を表示する。転居の線は、東京の外も含めて、ほかの枠を突っ切らない（α＝0）。経路は、ほかの線と同じ向きに重なる費用（8）と、ほかの線を直角に横切る費用（「横切る費用」、既定 30）を足して選び、全員の線を引いたあとで1人ずつ引き直す（「引き直し」、既定 1回）。「出入りの縁」「横切る費用」「引き直し」は条件を切り替えて比べられる。「交差の位置」にチェックを入れると、交差の場所を丸で示す。記録に土地が複数並び、区切りの年がない居住は、並んだ順に期間を等分した（置き値）：森鷗外：ライプツィヒ・ドレスデン・ミュンヘン・ベルリン、森鷗外：広島・大連・台北、正岡子規：金州（遼東半島）・神戸・須磨・松山、石川啄木：仙台・盛岡・渋民村（岩手）・函館・札幌・小樽・釧路、永井荷風：タコマ・カラマズー・ニューヨーク・ワシントン・リヨン・パリ。記録にある区切り：漱石の松山1895年・熊本1896年〜・ロンドン1900年10月末〜、白秋の三崎約9か月。遼陽は鷗外の日露戦争従軍（第2軍）の代表点として置いた（記録に土地の記載なし）。年が未確認の居住は外す：芥川龍之介・田端（田端435（現・北区田端1-20）一家で新築転入）、芥川龍之介・東京外（鎌倉）、菊池寛・東京外（京都（京都帝国大学英文科））、菊池寛・雑司ヶ谷（豊島区雑司ヶ谷町1丁目392番地（現・雑司が谷1-32-5））。同じ地域の中の転居はまとめる。同じ年の中の転居は 0.5 年（等分した東京の外の居住は 0.3 年）の幅で描く。破線＝記録のない期間をはさむ転居（例：漱石の1887〜1894年）。転居の向き（旧居→新居）は「向き」で表し方を切り替える：矢印、先細り（出る側が太い）、濃→淡（出る側が濃い）、両方、細かい山形、矢じり。丸＝この期間の最初と最後の居住。灰色の帯＝同じ時期に同じ地域に住んでいた期間（居住期間の重複であり、交流の記録ではない）。地図（河川・濠・鉄道・皇居）は OpenStreetMap の現在の形で、α＝0 では全部（海・陸・県境：地球地図日本（国土地理院）、dataofjapan/land が変換したもの。距離を縮めていない東京の周りだけに描く）、α を上げると隅田川・神田川・皇居だけを残し、α＝0.9 で消える。α＝0 は案1、α＝1 は普通のストーリーライン（Tanahashi &amp; Ma 2012 の 7.2節：場所は背景の帯、転居は帯を縦に横切る）。α＝1 では、東京の外の帯は北の土地を東京の帯の上、南の土地を下に並べる。</p>
 <p style="font-size:13px;margin:0 0 8px">ほかの表示：<a href="real-globe.html">回せる球の図（国／都道府県・州／町・地区を拡大で切り替え、ドラッグで東京以外へ移動）</a></p><div class="legend" id="legend"></div>
 <div class="ctrl" style="font-size:14px;margin:6px 0 10px">α：<b>案1（地理寄り）</b> <input id="al" type="range" min="0" max="1" step="0.05" value="0.5" style="width:320px;vertical-align:middle"> <b>ストーリーライン</b>　<span id="alv"></span><input type="checkbox" id="zo" style="display:none">　<label><input type="checkbox" id="xm"> 交差の位置（<span style="color:#D62728">●</span>枠の近く <span style="color:#F28E2B">●</span>枠の中 <span style="color:#1F77B4">●</span>通路）</label>　<button id="vhome">東京へ戻る</button> <button id="vall">全体を見る</button> <button id="vin">＋ 拡大</button> <button id="vout">− 縮小</button>
-　向き：<select id="dirs"><option value="arrow">矢印（110pxごと）</option><option value="taper" selected>先細り（出る側が太い）</option><option value="fade">濃→淡（出る側が濃い）</option><option value="taperfade">先細り＋濃→淡</option><option value="chevron">細かい山形（14pxごと）</option><option value="head">矢じり（入る直前に1つ）</option></select>　出入りの縁：<label><input type="radio" name="mode" value="dir" checked>方角つき</label> <label><input type="radio" name="mode" value="bottom">入るのは上・出るのは下</label></div>
+　向き：<select id="dirs"><option value="arrow">矢印（110pxごと）</option><option value="taper" selected>先細り（出る側が太い）</option><option value="fade">濃→淡（出る側が濃い）</option><option value="taperfade">先細り＋濃→淡</option><option value="chevron">細かい山形（14pxごと）</option><option value="head">矢じり（入る直前に1つ）</option></select>　横切る費用：<select id="xw"><option>0</option><option>10</option><option selected>30</option></select> 引き直し：<select id="ps"><option value="1">なし</option><option value="2" selected>1回</option><option value="3">2回</option></select>　出入りの縁：<label><input type="radio" name="mode" value="dir" checked>方角つき</label> <label><input type="radio" name="mode" value="bottom">入るのは上・出るのは下</label> <label><input type="radio" name="mode" value="opt2">食い違いを減らす（方角を優先）</label> <label><input type="radio" name="mode" value="opt0">食い違いを減らす（上下は自由）</label></div>
 <figure style="margin:0"><svg id="main" width="1150" height="1100" style="max-width:none;touch-action:none;cursor:grab"></svg><figcaption id="cmain"></figcaption></figure>
 <h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">α を固定した5枚（方角つき。回り込みが横切りに変わる途中を見るため 0・0.5・0.7・0.85・1）</h2>
 <div id="grid"></div>
@@ -62,8 +62,22 @@ const above = (a, b) => areas[b][1] < areas[a][1] || (areas[b][1] === areas[a][1
 
 // MODE='bottom'：入るのは上・出るのは下（決まり1〜3）。MODE='dir'：相手の地域がある側（上下）の縁から出入りする
 let MODE = 'bottom';
-const sideIn = x => !x.prev ? sideOut(x) : MODE === 'bottom' || above(x.a, x.prev) ? 'top' : 'bottom';   // 初出は出ていく側の端
-const sideOut = x => MODE === 'dir' && x.next && above(x.a, x.next) ? 'top' : 'bottom';
+// MODE='opt<λ>'：手順2。上下どちらの縁から出入りするかを、縁の食い違い（同じ縁の2本で、年の位置の左右と相手の左右が逆の組）が
+//   少なくなるように選ぶ。λ は、方角つきの決まりと違う縁を選ぶときの費用（λ＝0 で自由、λ が大きいほど方角を優先）
+const SIDEOPT = new Map();
+const sideIn = x => !x.prev ? sideOut(x) : SIDEOPT.has(`i${x.i}|${x.s}`) ? SIDEOPT.get(`i${x.i}|${x.s}`) : MODE === 'bottom' || above(x.a, x.prev) ? 'top' : 'bottom';   // 初出は出ていく側の端
+const sideOut = x => SIDEOPT.has(`o${x.i}|${x.s}`) ? SIDEOPT.get(`o${x.i}|${x.s}`) : MODE === 'dir' && x.next && above(x.a, x.next) ? 'top' : 'bottom';
+function optimizeSides(lambda) { SIDEOPT.clear();
+  const PX = (a, t) => areas[a][0] - GW/2 + 8 + (t - Y0)/(Y1 - Y0)*(GW - 16), ends = [];   // 縁の上の位置（α＝0 の配置で見積もる）
+  people.forEach((p, i) => p.r.forEach(([a, s, e], k) => { const nx = p.r[k + 1]; if (!nx) return; const [b, s2] = nx;
+    const o = {key: `o${i}|${s}`, f: a, px: PX(a, e), ox: PX(b, s2), dir: above(a, b) ? 'top' : 'bottom'}, n = {key: `i${i}|${s2}`, f: b, px: PX(b, s2), ox: PX(a, e), dir: above(b, a) ? 'top' : 'bottom'};
+    o.side = o.dir; n.side = n.dir; ends.push(o, n); }));
+  const byF = {}; ends.forEach(e => (byF[e.f] ??= []).push(e));
+  const costOf = e => { let c = e.side === e.dir ? 0 : lambda; for (const g of byF[e.f]) if (g !== e && g.side === e.side && (g.px - e.px)*(g.ox - e.ox) < 0) c++; return c; };
+  for (let pass = 0; pass < 30; pass++) { let changed = false;
+    for (const e of ends) { const c0 = costOf(e); e.side = e.side === 'top' ? 'bottom' : 'top'; if (costOf(e) < c0) changed = true; else e.side = e.side === 'top' ? 'bottom' : 'top'; }
+    if (!changed) break; }
+  ends.forEach(e => SIDEOPT.set(e.key, e.side)); }
 // 枠の中の小さなストーリーライン。Tanahashi & Ma 2012（10.1109/TVCG.2012.212）の3つの設計原則と5.3節の並べ方に従う。
 //  原則1・2：同じ時期に同じ地域にいる人物＝1つのセッション。線は隙間なく隣り合わせる
 //  原則3：線は、ほかの線と合流・分岐するとき以外はずらさない（残る線は段を保つ＝static lines）
@@ -101,6 +115,8 @@ function bridge([x1, y1], [x2, y2], ym) {
 }
 // 枠を障害物とした格子上の経路探索（A*）。費用＝距離＋曲がり＋ほかの線との重なり
 // ponytail: 5px 格子の A*。大きな図では可視グラフ（orthogonal visibility graph）へ
+// USEDH・USEDV：そのマスを横・縦に通っている線の数。XW＝ほかの線を横切る費用、PASSES＝全員を引き直す回数（手順4の条件）
+let USEDH = new Uint16Array(1), USEDV = new Uint16Array(1), XW = 30, PASSES = 2, MARKS = {}, CURM = [];   // 既定は、計測で交差が最も少なかった条件（横切る費用 30、引き直し 1回）
 const CELL = 10; let GWID = 1, GH = 1, USED = new Uint16Array(1), BEST = new Float64Array(1), PREV = new Int32Array(1), STAMP = new Uint32Array(1), GEN = 0;
 const used = {clear: () => USED.fill(0), get: c => USED[c], set: (c, v) => { if (c >= 0 && c < USED.length) USED[c] = v; }};
 // 駅名と図の外は常に通れない。枠は α で扱いを変える：α＝0 は路線図の規則で通れない障害物、
@@ -117,7 +133,7 @@ const frameCost = () => curA <= 0.001 ? 1e6 : 12*(1 - curA)/curA;   // α＝1 �
 let HARD, FRAME;
 // 格子：枠と駅名の長方形を直接塗る（セルごとに全部の枠を調べない）
 function buildGrids() { GWID = Math.ceil(CW/CELL) + 1; GH = Math.ceil(CH/CELL) + 1; const n = GWID*GH;
-  HARD = new Uint8Array(n); FRAME = new Uint8Array(n); USED = new Uint16Array(n);
+  HARD = new Uint8Array(n); FRAME = new Uint8Array(n); USED = new Uint16Array(n); USEDH = new Uint16Array(n); USEDV = new Uint16Array(n); MARKS = {};
   if (BEST.length < n*4) { BEST = new Float64Array(n*4); PREV = new Int32Array(n*4); STAMP = new Uint32Array(n*4); GEN = 0; }
   const fill = (A, x0, x1, y0, y1) => { const c0 = Math.max(0, Math.floor(x0/CELL) + 1), c1 = Math.min(GWID - 1, Math.ceil(x1/CELL) - 1), r0 = Math.max(0, Math.floor(y0/CELL) + 1), r1 = Math.min(GH - 1, Math.ceil(y1/CELL) - 1);
     for (let r = r0; r <= r1; r++) A.fill(1, r*GWID + c0, r*GWID + c1 + 1); };
@@ -145,7 +161,7 @@ function astar(g1, g2, sd, td) {   // sd, td：出発・到着の向き（0 右�
     for (let nd = 0; nd < 4; nd++) { if (nd === OPP[d]) continue; const nx = x + DX[nd], ny = y + DY[nd];
       if (nx < 0 || ny < 0 || nx >= GWID || ny >= GH) continue;
       const c = ny*GWID + nx, goal = nx === tx && ny === ty; if (HARD[c] && !goal) continue;
-      const ng = g + 1 + (nd !== d ? 6 : 0) + USED[c]*8 + (FRAME[c] && !goal ? fc : 0), k = c*4 + nd;
+      const ng = g + 1 + (nd !== d ? 6 : 0) + (nd < 2 ? USEDH[c]*8 + USEDV[c]*XW : USEDV[c]*8 + USEDH[c]*XW) + (FRAME[c] && !goal ? fc : 0), k = c*4 + nd;
       if (STAMP[k] !== GEN || ng < BEST[k]) { STAMP[k] = GEN; BEST[k] = ng; PREV[k] = kk; hpush(ng + Math.abs(tx - nx) + Math.abs(ty - ny), k); } }
   }
   return [g1, g2];
@@ -168,7 +184,9 @@ function link(g1, g2, sd, td) {
   if (!i2) { const [g, d] = gateOf(g2, g1); return corners([...link(g1, g, sd, d), ...outer(g, g2, d).slice(1)]); }
   if (!i1) { const [g, d] = gateOf(g1, g2); return corners([...outer(g, g1, d).reverse(), ...link(g, g2, REV[d], td).slice(1)]); }
   const q = astar(g1, g2, sd, td);
-  q.forEach(([x, y]) => { const c = (y/CELL)*GWID + x/CELL; used.set(c, (used.get(c) || 0) + 1); });   // 重なりの費用に使う
+  q.forEach(([x, y], k) => { const c = (y/CELL)*GWID + x/CELL; if (!(c >= 0 && c < USEDH.length)) return; const nb = q[k + 1] || q[k - 1], hor = nb ? nb[1] === y : true;   // 通った向きを記録する
+    (hor ? USEDH : USEDV)[c]++; CURM.push([c, hor]);
+    if (nb && k && q[k + 1] && (q[k - 1][1] === y) !== (q[k + 1][1] === y)) { (hor ? USEDV : USEDH)[c]++; CURM.push([c, !hor]); } });   // 曲がり角は両方の向き
   return corners([g1, ...q.slice(1, -1), g2]); }
 // 直交の折れ線の角を 45° で面取りする
 function chamfer(q) { const out = [q[0]];
@@ -203,7 +221,7 @@ function pathOf(i) {
     // 枠の中：段の位置をたどる（段が変わるところは短い斜線）
     const inPts = [[TX(a, s), rowY(a, inner[a][i].find(([t]) => t >= s)[1])]];
     inner[a][i].filter(([t]) => t >= s && t <= e).forEach(([t, kk]) => inPts.push([TX(a, t), rowY(a, kk)]));
-    pts.push(...inPts); lastIn = pts.length - 1; (thick[i] ??= []).push(inPts);
+    pts.push(...inPts); lastIn = pts.length - 1; if (!k) thick[i] = []; thick[i].push(inPts);
     // 出る：転居年の位置で垂直に縁の外へ
     if (p.r[k+1]) { const gx = Math.round(TX(a, e)/CELL)*CELL, top = x.edgeOut === 'top'; sd = top ? 3 : 2;
       pts.push([TX(a, e), outY], [gx, outY], [gx, top ? Math.floor((outY - 12)/CELL)*CELL : Math.ceil((outY + 12)/CELL)*CELL]); }
@@ -297,10 +315,13 @@ function drawMap(svg) { const full = Math.max(0, 1 - curA/0.3), major = Math.max
     el(svg, 'text', {x:m[0] + 6, y:m[1] - 4, fill:c, 'font-weight':700, style:'font-size:12px', opacity:op}, k === '濠' ? '皇居の濠' : k); });
   if (major > 0) el(svg, 'text', {x:VX + VW - 12, y:VY + VH - 12, 'text-anchor':'end', fill:'#999', style:'font-size:10px', opacity:major}, curA < 0.3 ? '地図：© OpenStreetMap contributors（現在の河川・鉄道・皇居の形）、dataofjapan/land（海岸線・県境）' : '地図：© OpenStreetMap contributors（現在の河川・鉄道・皇居の形）'); }
 const CACHE = new Map(); let CURKEY = '';
-function compute(mode) { const key = `${curA}|${mode}`; CURKEY = key;
-  if (!CACHE.has(key)) { MODE = mode; thick = {};
+// 1人ぶんの線を引く。引き直しのときは、その人物の前の線の記録を消してから引く
+function routePerson(i) { (MARKS[i] || []).forEach(([c, hor]) => (hor ? USEDH : USEDV)[c]--); CURM = []; const q = pathOf(i); MARKS[i] = CURM; return q; }
+function compute(mode) { const key = `${curA}|${mode}|${XW}|${PASSES}`; CURKEY = key;
+  if (!CACHE.has(key)) { MODE = mode; thick = {}; if (mode.startsWith('opt')) optimizeSides(+mode.slice(3)); else SIDEOPT.clear();
     inner = Object.fromEntries(names.map(a => [a, innerStory(a)])); relayout(); buildGrids();
-    const paths = people.map((_, i) => pathOf(i));
+    const paths = people.map((_, i) => routePerson(i));
+    for (let ps = 1; ps < PASSES; ps++) people.forEach((_, i) => { paths[i] = routePerson(i); });   // ほかの全員の線がある状態で、1人ずつ引き直す
     CACHE.set(key, {B: structuredClone(B), CW, CH, paths, thick, movR: structuredClone(movR), gapR: structuredClone(gapR), cross: crossings(paths)});
     if (CACHE.size > 16) CACHE.delete(CACHE.keys().next().value); }
   const c = CACHE.get(key); Object.keys(c.B).forEach(a => B[a] = {...c.B[a]}); CW = c.CW; CH = c.CH; thick = c.thick;
@@ -384,6 +405,7 @@ running = running.then(async () => { const keep = curA;
   sv.addEventListener('pointerup', () => { drag = null; sv.style.cursor = 'grab'; }); sv.addEventListener('pointercancel', () => { drag = null; });
   sv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(e.deltaY*0.0015), e.clientX, e.clientY); }, {passive: false});
   document.getElementById('vin').onclick = () => zoomAt(1/1.5); document.getElementById('vout').onclick = () => zoomAt(1.5);
+  document.getElementById('xw').onchange = e => { XW = +e.target.value; show(); }; document.getElementById('ps').onchange = e => { PASSES = +e.target.value; show(); };
   document.getElementById('xm').onchange = e => showCrossings(e.target.checked);
   document.getElementById('vhome').onclick = () => { setView(...HOME); applyView(); };
   document.getElementById('vall').onclick = () => { setView(0, 0, CW, CH); applyView(); }; }
@@ -409,12 +431,14 @@ function measure() { const C = CACHE.get(CURKEY), Bx = C.B, R = names.map(a => B
       moves.push({i, a, b, year: people[i].r[j + 1][1], pts, L, D, bends, outTop: Math.abs(pts[0][1] - Bx[a].y) < 1, inTop: Math.abs(pts.at(-1)[1] - Bx[b].y) < 1}); });
     for (let e = 0; e < q.length - 1; e++) segs.push({i, m: kind[e], p: q[e], q: q[e + 1]}); });
   // 交差：別の人物の線分どうし。交点の場所と、線分の種類（転居×転居、転居×枠の中の線、枠の中の線どうし）で数える
-  const cnt = {in: 0, near: 0, ch: 0}, kindCnt = {mm: 0, mi: 0, ii: 0}, pts = [], byFrame = {};
+  const cnt = {in: 0, near: 0, ch: 0}, kindCnt = {mm: 0, mi: 0, ii: 0}, pts = [], byFrame = {}, nearBy = {both: 0, one: 0, none: 0}, chBy = {shareFrame: 0, other: 0};
   for (let x = 0; x < segs.length; x++) for (let y = x + 1; y < segs.length; y++) { const s1 = segs[x], s2 = segs[y]; if (s1.i === s2.i || !inter([s1.p, s1.q], [s2.p, s2.q])) continue;
     const d1x = s1.q[0] - s1.p[0], d1y = s1.q[1] - s1.p[1], d2x = s2.q[0] - s2.p[0], d2y = s2.q[1] - s2.p[1], den = d1x*d2y - d1y*d2x, t = ((s2.p[0] - s1.p[0])*d2y - (s2.p[1] - s1.p[1])*d2x)/den;
     const X = s1.p[0] + t*d1x, Y = s1.p[1] + t*d1y, d = dist(X, Y), where = d === 0 ? 'in' : d <= NEAR ? 'near' : 'ch'; cnt[where]++;
     kindCnt[s1.m >= 0 && s2.m >= 0 ? 'mm' : s1.m < 0 && s2.m < 0 ? 'ii' : 'mi']++; pts.push([X, Y, where]);
-    if (where !== 'ch') { let best = null, bd = Infinity; names.forEach(a => { const b = Bx[a], dx = Math.max(b.x - X, 0, X - b.x - b.w), dy = Math.max(b.y - Y, 0, Y - b.y - b.h), dd = Math.hypot(dx, dy); if (dd < bd) { bd = dd; best = a; } }); byFrame[best] = (byFrame[best] || 0) + 1; } }
+    if (where === 'ch' && s1.m >= 0 && s2.m >= 0) { const m1 = moves[s1.m], m2 = moves[s2.m]; chBy[m1.a === m2.a || m1.a === m2.b || m1.b === m2.a || m1.b === m2.b ? 'shareFrame' : 'other']++; }
+    if (where !== 'ch') { let best = null, bd = Infinity; names.forEach(a => { const b = Bx[a], dx = Math.max(b.x - X, 0, X - b.x - b.w), dy = Math.max(b.y - Y, 0, Y - b.y - b.h), dd = Math.hypot(dx, dy); if (dd < bd) { bd = dd; best = a; } }); byFrame[best] = (byFrame[best] || 0) + 1;
+      if (where === 'near' && s1.m >= 0 && s2.m >= 0) { const k = [moves[s1.m], moves[s2.m]].filter(m => m.a === best || m.b === best).length; nearBy[k === 2 ? 'both' : k === 1 ? 'one' : 'none']++; } } }
   // 枠の縁ごとの食い違い：同じ縁から出入りする2本で、縁の上の位置（年）の左右と、相手の枠の接続点の左右が逆の組の数
   const side = {}; moves.forEach(m => { (side[m.a + (m.outTop ? '｜上' : '｜下')] ??= []).push([m.pts[0][0], m.pts.at(-1)[0]]); (side[m.b + (m.inTop ? '｜上' : '｜下')] ??= []).push([m.pts.at(-1)[0], m.pts[0][0]]); });
   const inv = {}; let invTot = 0; Object.entries(side).forEach(([k, L]) => { let c = 0; for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) if ((L[x][0] - L[y][0])*(L[x][1] - L[y][1]) < 0) c++; if (c) inv[k] = c; invTot += c; });
@@ -429,7 +453,7 @@ function measure() { const C = CACHE.get(CURKEY), Bx = C.B, R = names.map(a => B
     pairs.push([META_N(moves[x].i), META_N(moves[y].i), Math.round(moves[x].year), Math.round(moves[y].year), n*G, sameDir]); }
   const ratio = moves.map(m => m.L/Math.max(1, m.D)).sort((u, v) => u - v), q = p => ratio[Math.min(ratio.length - 1, Math.floor(ratio.length*p))];
   LASTX = pts;
-  return {alpha: curA, mode: MODE, moves: moves.length, crossTotal: pts.length, where: cnt, kind: kindCnt, byFrame: Object.entries(byFrame).sort((u, v) => v[1] - u[1]).slice(0, 8),
+  return {alpha: curA, mode: MODE, moves: moves.length, crossTotal: pts.length, where: cnt, nearBy, chBy, kind: kindCnt, byFrame: Object.entries(byFrame).sort((u, v) => v[1] - u[1]).slice(0, 8),
     inversions: invTot, invTop: Object.entries(inv).sort((u, v) => v[1] - u[1]).slice(0, 8),
     detour: {median: +q(0.5).toFixed(2), p95: +q(0.95).toFixed(2), max: +ratio.at(-1).toFixed(2)}, bends: {mean: +(moves.reduce((s0, m) => s0 + m.bends, 0)/moves.length).toFixed(1), max: Math.max(...moves.map(m => m.bends))},
     ink: Math.round(moves.reduce((s0, m) => s0 + m.L, 0)), parallel: par, pairs: pairs.sort((u, v) => v[4] - u[4]).slice(0, 12)}; }
