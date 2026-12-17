@@ -133,12 +133,14 @@ function landMask() { const ST = 8, cols = Math.ceil(CWp/ST), rows = Math.ceil(C
 // ---- 描画
 // 模式配置（SCHEM）：枠は重ならないように動かすが、動かす向きは実際の位置の南北・東西の順に従う（地理の関係を保つ）。
 // 地図はゆがめない。枠が自分の土地から離れたときは、土地の点と枠を細い線で結ぶ
-let SCHEM = true, WARPF = null, SCHEMB = null, SCHEMCAP = 24;   // 枠と土地の点のずれの上限（px）。超える枠は近い枠とまとめて置き直す
+let NEAREDGE = true, ALIGNT = false, SCHEM = true, WARPF = null, SCHEMB = null, SCHEMCAP = 24;   // 枠と土地の点のずれの上限（px）。超える枠は近い枠とまとめて置き直す
 function schemPlace(P, level) { const B = {}, wide = BUNDLE && !MOVING, mx = wide ? 2*INFL() + CB + 4 : 14, my = wide ? 2*INFL() + CB + 4 : 26;
   P.names.forEach(a => { const [x, y] = proj(...P.geo[a]); if (x < -3*CWp || x > 4*CWp || y < -3*CHp || y > 4*CHp) return; const h = P.span[a].h; B[a] = {ax: x, ay: y, x: x - W/2, y: y - h/2, w: W, h, lw: 10 + a.length*13}; });
   const K = Object.keys(B), pad = 12;
   // 枠が自分の土地の点を含む位置へ引き戻す力と、重なる組を方角の順に押し離す力を交互にかける。枠は横に長いので、点が枠の中のどこにあってもよい（ずれ＝点から枠までの距離）
-  const pull = (b, f) => { const lo = b.ax - b.w + pad, hi = b.ax - pad; if (b.x < lo) b.x += (lo - b.x)*f; else if (b.x > hi) b.x -= (b.x - hi)*f;
+  // 時間軸をそろえる：枠の左端を、点を含む範囲（ax−w+pad〜ax−pad）の中で、共通の位置 X0 にできるだけ近づける。同じ年が同じ x に来るので、転居の線が縦にまっすぐ近くなる
+  const cs = K.map(a => B[a].ax - B[a].w/2).sort((u, v) => u - v), X0 = ALIGNT && cs.length ? cs[cs.length >> 1] : null;
+  const pull = (b, f) => { const lo = b.ax - b.w + pad, hi = b.ax - pad; if (X0 !== null) { const tx = Math.min(hi, Math.max(lo, X0)); b.x += (tx - b.x)*f; } else if (b.x < lo) b.x += (lo - b.x)*f; else if (b.x > hi) b.x -= (b.x - hi)*f;
     const lo2 = b.ay - b.h + 4, hi2 = b.ay - 4; if (b.y < lo2) b.y += (lo2 - b.y)*f; else if (b.y > hi2) b.y -= (b.y - hi2)*f; };
   const sep = () => { let moved = false;
     for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const p = B[K[i]], q = B[K[j]];
@@ -388,7 +390,13 @@ function bundleRoute(moves, B, P) {
   const fb = [];   // 束ねる経路が作れなかった線（あとで、束ねない描き方で描く）
   moves.forEach(mv => { const [a, b, p1, p2, col, gap, year, back, outTop, lab] = mv, on1 = p1 && inGrid(p1), on2 = p2 && inGrid(p2); let flat = [];
     if (a !== b) { const qa = p1 || warpPt(...proj(...P.geo[a])), qb = p2 || warpPt(...proj(...P.geo[b]));   // 画面の外の枠へ向かう線は、枠の出入りの点（α で動いた後の位置）へ向かう直線が画面に入る点を端にする
-      flat = clipSamples(qa, qb).filter(v => inGrid(v) && (FC !== Infinity || !blockedAt(v[0], v[1]))); }
+      flat = clipSamples(qa, qb).filter(v => inGrid(v) && (FC !== Infinity || !blockedAt(v[0], v[1])));
+      // 案2：画面の外の土地へ向かう線の端は、行き先の方角にある画面の辺の上で、出入りの点からいちばん近い点にする（真上・真横へ出る）。
+      // 辺は、行き先へ向かう直線が画面を出る辺のまま（方角は保つ）。その点がふさがっていれば、元の端点の側へずらして探す
+      if (NEAREDGE && on1 !== on2 && flat.length) { const E = on1 ? flat.at(-1) : flat[0], P0 = on1 ? p1 : p2, x0 = -GM + CG + 1, x1 = CWp + GM - CG - 1, y0 = -GM + CG + 1, y1 = CHp + GM - CG - 1;
+        const dE = [Math.abs(E[1] - y0), Math.abs(E[1] - y1), Math.abs(E[0] - x0), Math.abs(E[0] - x1)], side = dE.indexOf(Math.min(...dE));
+        const T = side < 2 ? [Math.min(x1, Math.max(x0, P0[0])), side ? y1 : y0] : [side === 2 ? x0 : x1, Math.min(y1, Math.max(y0, P0[1]))];
+        for (let k = 0; k <= 40; k++) { const t = k/40, v = [T[0] + (E[0] - T[0])*t, T[1] + (E[1] - T[1])*t]; if (inGrid(v) && (FC !== Infinity || !blockedAt(v[0], v[1]))) { if (on1) flat[flat.length - 1] = v; else flat[0] = v; break; } } } }
     const S = on1 ? [p1[0], p1[1] + (outTop ? -12 : 12)] : flat[0], G = on2 ? (back ? [p2[0], p2[1] + 12] : [p2[0], p2[1] - 12 - (AVOIDLAB ? 10 : 0)]) : flat.at(-1);   // 年の数字をよけるときは、上の縁の出入りの点を数字の帯の上まで離す
     if (!S || !G || (!on1 && !on2 && flat.length < 2)) { if (on1 || on2) { SKIP.noEnd.push([a, b]); fb.push(mv); } else SKIP.offscreen++; return; }
     const s = snap(S, on1 ? (outTop ? -1 : 1) : 0), g = snap(G, on2 ? (back ? 1 : -1) : 0); if (s < 0 || g < 0) { fb.push(mv); SKIP.noSnap.push([a, b, s < 0 ? '出る側' : '入る側']); return; }
