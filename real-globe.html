@@ -133,7 +133,7 @@ function landMask() { const ST = 8, cols = Math.ceil(CWp/ST), rows = Math.ceil(C
 // ---- 描画
 // 模式配置（SCHEM）：枠は重ならないように動かすが、動かす向きは実際の位置の南北・東西の順に従う（地理の関係を保つ）。
 // 地図はゆがめない。枠が自分の土地から離れたときは、土地の点と枠を細い線で結ぶ
-let SCHEM = true, WARPF = null, SCHEMB = null;
+let SCHEM = true, WARPF = null, SCHEMB = null, SCHEMCAP = 24;   // 枠と土地の点のずれの上限（px）。超える枠は近い枠とまとめて置き直す
 function schemPlace(P, level) { const B = {}, wide = BUNDLE && !MOVING, mx = wide ? 2*INFL() + CB + 4 : 14, my = wide ? 2*INFL() + CB + 4 : 26;
   P.names.forEach(a => { const [x, y] = proj(...P.geo[a]); if (x < -3*CWp || x > 4*CWp || y < -3*CHp || y > 4*CHp) return; const h = P.span[a].h; B[a] = {ax: x, ay: y, x: x - W/2, y: y - h/2, w: W, h, lw: 10 + a.length*13}; });
   const K = Object.keys(B), pad = 12;
@@ -153,7 +153,7 @@ function schemPlace(P, level) { const B = {}, wide = BUNDLE && !MOVING, mx = wid
   for (let it = 0; it < 400 && sep(); it++);
   return B; }
 function warpPt(x, y) { if (!WARPF) return [x, y]; let sx = 0, sy = 0, sw = 0; for (const [ax, ay, dx, dy] of WARPF) { const d2 = (x - ax)**2 + (y - ay)**2; if (d2 < 0.01) return [x + dx, y + dy]; const w = 1/(d2*d2); sx += w*dx; sy += w*dy; sw += w; } return [x + sx/sw, y + sy/sw]; }
-function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = prep(level, SCHEM ? null : CL); document.getElementById('lv').textContent = LVNAME[level];
+function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = prep(level, CL); document.getElementById('lv').textContent = LVNAME[level];
   WARPF = null; SCHEMB = null; if (SCHEM && PROJ === 'merc' && alphaNow() === 0) SCHEMB = schemPlace(P, level);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, CWp, CHp);
   const vc = sph([lon0, lat0]), half = Math.min(Math.PI/2, Math.asin(Math.min(1, Math.hypot(CWp, CHp)/2/RAD)) + 0.02);
@@ -192,6 +192,8 @@ function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = pre
   // 重なる枠の置き方。枠の高さが小さい順に置く。小さい枠は実際の位置のまま残り、大きい枠（人が集中する東京都など）が最後に動く。
   // 動かす先は、次の費用が最小の場所：動かす距離＋陸地を覆う割合×260＋南北が入れ替わる相手1つにつき 300＋ほかの枠の実際の位置の点を覆うと 120。
   // これで、大きい枠は陸地に影響の出ない海側へ出て、ほかの枠（石川県など）が遠くへ押し出されない
+  const FAILED = [];
+  if (SCHEMB) { OFFN = 0; vis.forEach(a => { const b = B[a], d = Math.hypot(Math.min(Math.max(b.ax, b.x), b.x + b.w) - b.ax, Math.min(Math.max(b.ay, b.y), b.y + b.h) - b.ay); if (d > SCHEMCAP) { OFFN++; FAILED.push(a); } }); }
   if (AL < 0.999 && !SCHEMB) { const wide = PROJ === 'merc' && BUNDLE && !MOVING, mx = (wide ? 2*INFL() + CB + 4 : 14)*(1 - AL), my = (wide ? 2*INFL() + CB + 4 + (AVOIDLAB ? 16 : 0) : 26)*(1 - AL) + 20*AL;
     // 枠の置き方：枠は必ず自分の土地の位置（紺の点）を含むように置く（ずらして土地から離さない）。
     // 点を含む置き方の中から、ほかの枠と重ならず、陸地を覆う割合が小さく、南北が入れ替わらず、ほかの土地の点を覆わないものを選ぶ（地図のラベル配置の候補位置の考え方）。
@@ -201,14 +203,15 @@ function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = pre
     const cost = (a, bb, x, y) => { const LM = LMf(); let c = (LM ? 260*LM(x, y, bb.w, bb.h) : 0);
       for (const q of placed) if (Math.min(x + bb.w, q.x + q.w) > Math.max(x, q.x) && Math.abs(q.ay - bb.ay) > 1 && ((q.ay < bb.ay) !== (q.y + q.h/2 < y + bb.h/2))) c += 300;
       for (const o of vis) if (o !== a) { const q = B[o]; if (q.ax > x && q.ax < x + bb.w && q.ay > y && q.ay < y + bb.h) c += 120; } return c; };
-    OFFN = 0; const FAILED = [];
+    OFFN = 0;
     for (const a of order) { const bb = B[a]; let best = null, bc = Infinity;
       const xs = [], ys = []; for (let x = bb.ax - bb.w + 10; x <= bb.ax - 10; x += 16) xs.push(x); for (let y = bb.ay - bb.h + 4; y <= bb.ay - 4; y += Math.max(3, bb.h/6)) ys.push(y); if (!ys.length) ys.push(bb.ay - bb.h/2);
       for (const y of ys) for (const x of xs) { if (hit(x, y, bb)) continue; const c = cost(a, bb, x, y) + 0.04*Math.hypot(x + bb.w/2 - bb.ax, y + bb.h/2 - bb.ay); if (c < bc) { bc = c; best = [x, y]; } }
       if (!best) { OFFN++; FAILED.push(a); const x0 = bb.x, y0 = bb.y, ST = 20, RMAX = 760;   // どこに置いても重なるとき：点から近い順に探してずらす
         for (let dy = -RMAX; dy <= RMAX; dy += ST) for (let dx = -RMAX; dx <= RMAX; dx += ST) { const d = Math.hypot(dx, dy); if (d > RMAX || d >= bc) continue; const x = x0 + dx, y = y0 + dy; if (hit(x, y, bb)) continue;
           const c = d + cost(a, bb, x, y); if (c < bc) { bc = c; best = [x, y]; } } }
-      if (best) { bb.x = best[0]; bb.y = best[1]; } placed.push(bb); }
+      if (best) { bb.x = best[0]; bb.y = best[1]; } placed.push(bb); } }
+  if (AL < 0.999) {
     // 案A：自分の土地の点を含む位置に置けない枠は、画面上でいちばん近い枠とまとめて、もう一度置き直す（まとめた枠は、属する土地の位置の平均に置く）
     if (FAILED.length && iter < 6 && MERGE) {
       // 土地の単位ごとに、今のまとめ（CL）を出発点にして、和集合（union-find）でまとめを広げる。
