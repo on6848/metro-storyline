@@ -10,7 +10,7 @@
  .key svg{vertical-align:middle;margin-right:4px}
 </style>
 <h1>地図の図（平面・球）：文豪12人の居住（1883〜1930年）</h1>
-<p class="lead">世界地図の上に、居住の枠を実際の位置に置いた図である。図法は、平面（メルカトル図法、縮尺が全体で同じ）と球（正射図法）を切り替えられる。ドラッグで地図を動かし（球は回し）、ホイール・ボタンで拡大・縮小する。拡大の度合いで枠の粒度が切り替わる：遠くから見ると国、近づくと都道府県・州、さらに近づくと町・地区。球は、拡大すると丸みが小さくなり、平面の地図と同じ見え方になる。枠の中の横軸は年（目盛りは10年ごと）。転居の線は、ほかの枠と枠の名前を突っ切らない。平面では2つの土地を結ぶ直線、球では大円（地球上の最短経路）の曲線が、枠に当たらなければそのまま描き、当たるときは枠をよける最短の経路に置き換える。球の裏側に回った部分は描かない。線は出る側が太く、入る側が細い（Holten &amp; van Wijk 2009, doi:10.1145/1518701.1519054）。線は枠の下の縁から出て、上の縁から入る。重なる枠は少しずらし、実際の位置（紺の点）と短い線で結ぶ。海外の単位は現在の行政区分である。期間を等分した居住（置き値）と外した居住は real-morph.html の説明と同じ。</p>
+<p class="lead">世界地図の上に、居住の枠を実際の位置に置いた図である。図法は、平面（メルカトル図法、縮尺が全体で同じ）と球（正射図法）を切り替えられる。ドラッグで地図を動かし（球は回し）、ホイール・ボタンで拡大・縮小する。拡大の度合いで枠の粒度が切り替わる：遠くから見ると国、近づくと都道府県・州、さらに近づくと町・地区。球は、拡大すると丸みが小さくなり、平面の地図と同じ見え方になる。枠の中の横軸は年（目盛りは10年ごと）。転居の線は、ほかの枠と枠の名前を突っ切らない。平面で「束ねる」を入れると、線は 14px の格子の通路を直交に走り、同じ通路を通る線は 4.5px の間隔で並ぶ。すでに時期の近い線（「束ねる時期の幅」）が通る通路は費用が半分になるので、線が同じ通路に集まる。並び順は、通路の前後で曲がる向きと転居の年で決める。ドラッグと拡大・縮小の最中は束ねずに描き、止まってから束ねて描き直す（束ねる計算に 0.1〜0.6 秒かかるため）。「束ねる」を外した平面では2つの土地を結ぶ直線、球では大円（地球上の最短経路）の曲線を描き、枠に当たるときは枠をよける最短の経路に置き換える。球の裏側に回った部分は描かない。線は出る側が太く、入る側が細い（Holten &amp; van Wijk 2009, doi:10.1145/1518701.1519054）。線は枠の下の縁から出て、上の縁から入る。重なる枠は少しずらし、実際の位置（紺の点）と短い線で結ぶ。海外の単位は現在の行政区分である。期間を等分した居住（置き値）と外した居住は real-morph.html の説明と同じ。</p>
 <div class="legend" id="legend"></div>
 <div class="key">
  <span><svg width="34" height="10"><polygon points="0,1 34,4 34,6 0,9" fill="#555"/></svg>転居の線（太い側＝旧居、細い側＝新居）</span>
@@ -23,6 +23,8 @@
 <div class="ctrl">
  <span>図法：<label><input type="radio" name="pj" value="merc" checked>平面（メルカトル図法）</label> <label><input type="radio" name="pj" value="ortho">球（正射図法）</label></span>
  <span>粒度：<span id="lv"></span></span>
+ <span>（平面のみ）<label><input type="checkbox" id="bd" checked>束ねる（通路を共有して並走）</label> 束ねる時期の幅：<select id="td"><option value="1" selected>前後1年</option><option value="5">前後5年</option><option value="-1">制限なし</option></select></span>
+ <b id="xc" style="color:#1F4E79"></b>
  <button id="zin">＋ 拡大</button><button id="zout">− 縮小</button>
  <span>移動：</span><button data-v="world">地球全体</button><button data-v="japan">日本</button><button data-v="tokyo">東京</button><button data-v="europe">ヨーロッパ</button><button data-v="usa">アメリカ</button>
  <a href="real-morph.html" style="font-size:13px">東京の平面の図（α の切り替え・経路をよける版）</a>
@@ -126,7 +128,7 @@ function draw() { setProj(); const level = levelOf(), P = prep(level); document.
     if (x > -W && x < CWp + W && y > -200 && y < CHp + 200) vis.push(a); });
   for (let it = 0; it < 600; it++) { let moved = false;
     for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) { const p = B[vis[i]], q = B[vis[j]];
-      const ox = Math.min(p.x + p.w + p.lw, q.x + q.w + q.lw) - Math.max(p.x, q.x) + 14, oy = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) + 26;
+      const wide = PROJ === 'merc' && BUNDLE && !MOVING, ox = Math.min(p.x + p.w + p.lw, q.x + q.w + q.lw) - Math.max(p.x, q.x) + (wide ? 34 : 14), oy = Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) + (wide ? 46 : 26);
       if (ox > 0 && oy > 0) { moved = true;
         if (oy <= ox) { const s = (q.y + q.h/2 > p.y + p.h/2 || (q.y + q.h/2 === p.y + p.h/2 && j > i)) ? 1 : -1; p.y -= s*oy/2; q.y += s*oy/2; }
         else { const s = q.x >= p.x ? 1 : -1; p.x -= s*ox/2; q.x += s*ox/2; } } }
@@ -152,9 +154,11 @@ function draw() { setProj(); const level = levelOf(), P = prep(level); document.
         seg.filter(([t]) => t >= s && t <= e).forEach(([t, kk]) => pts.push([TX(a, t), rowY(a, kk)]));
         const head = k ? [[TX(a, s), b.y]] : [], tail = p.r[k + 1] ? [[TX(a, e), b.y + b.h]] : [];
         thick.push({col, pts, head, tail}); if (k === 0) dots.push([col, pts[0]]); if (k === p.r.length - 1) dots.push([col, pts.at(-1)]); }
-      if (k) moves.push([prevA, a, prevOut, b ? [TX(a, s), b.y] : null, col, p.gap[k]]);
+      if (k) moves.push([prevA, a, prevOut, b ? [TX(a, s), b.y] : null, col, p.gap[k], s]);
       prevOut = b ? [TX(a, e), b.y + b.h] : null; prevA = a; }); });
-  LASTP = []; LASTB = B; buildObs(B); let failed = 0; moves.forEach(m => { if (!move(...m, P)) failed++; }); LASTFAIL = failed;
+  LASTP = []; LASTQ = []; LASTB = B; buildObs(B); let failed = 0;
+  if (PROJ === 'merc' && BUNDLE && !MOVING) failed = bundleRoute(moves, B, P); else moves.forEach(m => { if (!move(m[0], m[1], m[2], m[3], m[4], m[5], P)) failed++; });
+  LASTFAIL = failed; LASTX = countCross(LASTQ); document.getElementById('xc').textContent = `線どうしの交差 ${LASTX} 回（画面に描いた ${LASTQ.length} 本）`;
   thick.forEach(({col, pts, head, tail}) => { ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.lineWidth = 2.5; ctx.beginPath(); [...head, pts[0]].forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
     ctx.beginPath(); [pts.at(-1), ...tail].forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
@@ -232,6 +236,7 @@ function move(a, b, p1, p2, col, gap, P) {
   for (let k = 1; k < path.length; k++) { const L = Math.hypot(path[k][0] - path[k-1][0], path[k][1] - path[k-1][1]), n = Math.max(1, Math.ceil(L/CG));
     for (let m = 0; m <= n; m++) { const c = gcx(path[k-1][0] + (path[k][0] - path[k-1][0])*m/n), r = gcy(path[k-1][1] + (path[k][1] - path[k-1][1])*m/n); if (c >= 0 && r >= 0 && c < GWn && r < GHn && USEDG[r*GWn + c] < 200) USEDG[r*GWn + c]++; } }
   LASTP.push(path);
+  LASTQ.push([col, [...(on1 ? [p1] : []), ...path, ...(on2 ? [p2] : [])]]);
   const q = [...(on1 ? [p1] : []), ...path, ...(on2 ? [p2] : [])], len = [0];
   for (let k = 1; k < q.length; k++) len.push(len[k-1] + Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1]));
   const L = len.at(-1) || 1;
@@ -246,6 +251,83 @@ function move(a, b, p1, p2, col, gap, P) {
   return true;
 }
 
+// ---- 束ねる（平面の図）：通路を共有して並走させる。Ordered bundles（Pupyrev ら 2016）と直交の経路探索（Wybrow ら 2010）の考え方による
+// 1) 画面に 14px の格子（通路）を作り、枠と枠の名前を障害物にする
+// 2) 線を1本ずつ、格子の上の直交の経路（A*）に乗せる。費用は、長さ（すでに時期の近い線が通る通路は半分）、曲がり、ほかの線を横切る回数、通路の容量超過
+// 3) 同じ通路を通る線は、間隔を空けて並べる。並び順は、通路に入る前と出た後に曲がる向き（上下・左右）で決め、同じなら転居の年の順にする
+// 格子 14px、並走の間隔 4.5px、1本の通路に並べる線は3本まで（隣の通路の線と重ならない幅）
+const CB = 14, PITCH = 4.5, CAP = 3; let BUNDLE = true, TDELTA = 1, LASTQ = [], LASTX = 0;
+function bundleRoute(moves, B, P) {
+  const cols = Math.ceil((CWp + 2*GM)/CB) + 1, rows = Math.ceil((CHp + 2*GM)/CB) + 1, n = cols*rows, obs = new Uint8Array(n), nx = c => c*CB - GM, ny = r => r*CB - GM;
+  const fill = (x0, x1, y0, y1) => { for (let r = Math.max(0, Math.ceil((y0 + GM)/CB)); r <= Math.min(rows - 1, Math.floor((y1 + GM)/CB)); r++) for (let c = Math.max(0, Math.ceil((x0 + GM)/CB)); c <= Math.min(cols - 1, Math.floor((x1 + GM)/CB)); c++) obs[r*cols + c] = 1; };
+  Object.keys(B).forEach(a => { const b = B[a]; fill(b.x - 11, b.x + b.w + 11, b.y - 11, b.y + b.h + 11); fill(b.x + b.w, b.x + b.w + b.lw + 6, b.y + b.h/2 - 14, b.y + b.h/2 + 12); });
+  const snap = (pt, wantDown) => { let best = -1, bd = Infinity; const c0 = Math.round((pt[0] + GM)/CB), r0 = Math.round((pt[1] + GM)/CB);
+    for (let r = r0 - 6; r <= r0 + 6; r++) for (let c = c0 - 6; c <= c0 + 6; c++) { if (r < 0 || c < 0 || r >= rows || c >= cols || obs[r*cols + c]) continue;
+      let d = Math.hypot(nx(c) - pt[0], ny(r) - pt[1]); if (wantDown === 1 && ny(r) < pt[1] - 1) d += 200; if (wantDown === -1 && ny(r) > pt[1] + 1) d += 200;
+      if (d < bd && los(pt, [nx(c), ny(r)])) { bd = d; best = r*cols + c; } } return best; };
+  // 出発点・到着点
+  const items = []; let failed = 0;
+  moves.forEach(([a, b, p1, p2, col, gap, year]) => { const on1 = p1 && inGrid(p1), on2 = p2 && inGrid(p2); let flat = [];
+    if (a !== b) { const qa = proj(...P.geo[a]), qb = proj(...P.geo[b]); for (let k = 0; k <= 40; k++) { const v = [qa[0] + (qb[0] - qa[0])*k/40, qa[1] + (qb[1] - qa[1])*k/40]; if (inGrid(v) && !blockedAt(v[0], v[1])) flat.push(v); } }
+    const S = on1 ? [p1[0], p1[1] + 12] : flat[0], G = on2 ? [p2[0], p2[1] - 12] : flat.at(-1);
+    if (!S || !G || (!on1 && !on2 && flat.length < 2)) return;
+    const s = snap(S, on1 ? 1 : 0), g = snap(G, on2 ? -1 : 0); if (s < 0 || g < 0) { failed++; return; }
+    items.push({a, b, p1: on1 ? p1 : null, p2: on2 ? p2 : null, col, gap, year, S, G, s, g, len: Math.abs(S[0] - G[0]) + Math.abs(S[1] - G[1]), marks: [], nodes: null}); });
+  const useH = new Array(n), useV = new Array(n), DX = [1, -1, 0, 0], DY = [0, 0, 1, -1];
+  const compat = (arr, y) => { if (!arr) return false; for (const v of arr) if (TDELTA < 0 || Math.abs(v - y) <= TDELTA) return true; return false; };
+  const best = new Float32Array(n*4), prev = new Int32Array(n*4), stamp = new Uint32Array(n*4); let gen = 0;
+  function route(it, hard) { gen++; HNg = 0; const tx = it.g % cols, ty = (it.g - tx)/cols, h = (x, y) => 0.5*(Math.abs(tx - x) + Math.abs(ty - y));
+    const sx = it.s % cols, sy = (it.s - sx)/cols; for (let d = 0; d < 4; d++) { const k = it.s*4 + d; stamp[k] = gen; best[k] = 0; prev[k] = -1; gpush(h(sx, sy), k); }
+    while (HNg) { const pr = HPg[0], kk = gpop(), d = kk & 3, node = kk >> 2, x = node % cols, y = (node - x)/cols, g = best[kk];
+      if (node === it.g) { const out = []; let k = kk; while (k !== -1) { out.unshift(k >> 2); k = prev[k]; } return out.filter((v, i) => !i || v !== out[i - 1]); }
+      if (pr - h(x, y) > g + 1e-4) continue;
+      for (let nd = 0; nd < 4; nd++) { if ((nd ^ 1) === d && nd >> 1 === d >> 1) continue; const X = x + DX[nd], Y = y + DY[nd]; if (X < 0 || Y < 0 || X >= cols || Y >= rows) continue;
+        const c = Y*cols + X; if (obs[c] && c !== it.g) continue; const same = nd < 2 ? useH[c] : useV[c], perp = nd < 2 ? useV[c] : useH[c];
+        if (hard && same && same.length >= CAP && c !== it.g) continue;
+        const ng = g + (compat(same, it.year) ? 0.5 : 1) + (nd !== d ? 2.5 : 0) + (perp ? perp.length*3 : 0) + (same && same.length >= CAP ? 40 : 0) + (same && !compat(same, it.year) ? 1.5 : 0), k = c*4 + nd;
+        if (stamp[k] !== gen || ng < best[k]) { stamp[k] = gen; best[k] = ng; prev[k] = kk; gpush(ng + h(X, Y), k); } } }
+    return null; }
+  const mark = (it, sign) => { if (sign < 0) { it.marks.forEach(([c, hor]) => { const A = hor ? useH : useV, a = A[c], k = a ? a.indexOf(it.year) : -1; if (k >= 0) a.splice(k, 1); }); it.marks = []; return; }
+    const N = it.nodes; for (let k = 0; k < N.length; k++) { const hors = new Set(); if (k) hors.add(Math.abs(N[k] - N[k-1]) === 1); if (k < N.length - 1) hors.add(Math.abs(N[k+1] - N[k]) === 1);
+      hors.forEach(hor => { const A = hor ? useH : useV; (A[N[k]] ??= []).push(it.year); it.marks.push([N[k], hor]); }); } };
+  items.sort((u, v) => v.len - u.len);
+  for (let pass = 0; pass < 2; pass++) items.forEach(it => { if (it.nodes) mark(it, -1); it.nodes = route(it, true) || route(it, false); if (it.nodes) mark(it, 1); });
+  // 通路の中の並び順と間隔
+  const chan = new Map();
+  items.forEach(it => { if (!it.nodes) { failed++; return; } const N = it.nodes, runs = []; let i0 = 0;
+    for (let k = 1; k < N.length; k++) { const hor = Math.abs(N[k] - N[k-1]) === 1, last = k === N.length - 1, nextHor = last ? null : Math.abs(N[k+1] - N[k]) === 1;
+      if (last || nextHor !== hor) { const c0 = N[i0] % cols, r0 = (N[i0] - c0)/cols, c1 = N[k] % cols, r1 = (N[k] - c1)/cols;
+        runs.push({hor, line: hor ? r0 : c0, a0: hor ? Math.min(c0, c1) : Math.min(r0, r1), a1: hor ? Math.max(c0, c1) : Math.max(r0, r1), sg: hor ? Math.sign(c1 - c0) : Math.sign(r1 - r0), off: 0, it}); i0 = k; } }
+    runs.forEach((r, i) => { r.key = (i ? -runs[i - 1].sg : 0) + (i < runs.length - 1 ? runs[i + 1].sg : 0); const k = (r.hor ? 'h' : 'v') + r.line; if (!chan.has(k)) chan.set(k, []); chan.get(k).push(r); });
+    it.runs = runs; });
+  chan.forEach(L => { L.sort((u, v) => u.key - v.key || u.it.year - v.it.year); const taken = {'-1': [], '0': [], '1': []};
+    L.forEach(r => { const pref = r.key < 0 ? [-1, 0, 1] : r.key > 0 ? [1, 0, -1] : [0, -1, 1]; let slot = pref.find(sl => !taken[sl].some(t => t.a0 <= r.a1 && r.a0 <= t.a1)); if (slot === undefined) slot = pref[0];
+      taken[slot].push(r); r.off = slot*PITCH; }); });
+  // 折れ線にして描く（角は面取り）
+  items.forEach(it => { if (!it.nodes) return; const R = it.runs, N = it.nodes, pts = [it.S];
+    if (R.length) { const fx = r => r.hor ? null : nx(r.line) + r.off, fy = r => r.hor ? ny(r.line) + r.off : null;
+      const c0 = N[0] % cols, r0 = (N[0] - c0)/cols, ck = N.at(-1) % cols, rk = (N.at(-1) - ck)/cols;
+      pts.push(R[0].hor ? [nx(c0), fy(R[0])] : [fx(R[0]), ny(r0)]);
+      for (let i = 0; i < R.length - 1; i++) { const hRun = R[i].hor ? R[i] : R[i + 1], vRun = R[i].hor ? R[i + 1] : R[i]; pts.push([fx(vRun), fy(hRun)]); }
+      const e = R.at(-1); pts.push(e.hor ? [nx(ck), fy(e)] : [fx(e), ny(rk)]); }
+    pts.push(it.G);
+    const q = [pts[0]]; for (let k = 1; k < pts.length - 1; k++) { const a = pts[k - 1], b = pts[k], c = pts[k + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(7, l1/2, l2/2);
+      if (r < 0.5) { q.push(b); continue; } q.push([b[0] - (b[0] - a[0])/l1*r, b[1] - (b[1] - a[1])/l1*r], [b[0] + (c[0] - b[0])/l2*r, b[1] + (c[1] - b[1])/l2*r]); } q.push(pts.at(-1));
+    LASTP.push(q); const full = [...(it.p1 ? [it.p1] : []), ...q, ...(it.p2 ? [it.p2] : [])]; LASTQ.push([it.col, full]); drawLine(full, it.col, it.gap); });
+  return failed; }
+function drawLine(q, col, gap) { const len = [0]; for (let k = 1; k < q.length; k++) len.push(len[k-1] + Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1])); const L = len.at(-1) || 1;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = gap ? 5 : 6.5; ctx.beginPath(); q.forEach((v, n) => n ? ctx.lineTo(v[0], v[1]) : ctx.moveTo(v[0], v[1])); ctx.stroke();
+  ctx.strokeStyle = col;
+  if (gap) { ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); q.forEach((v, n) => n ? ctx.lineTo(v[0], v[1]) : ctx.moveTo(v[0], v[1])); ctx.stroke(); ctx.setLineDash([]); return; }
+  ctx.lineCap = 'round';   // 先細り：出る側 4px → 入る側 1.5px（並走の間隔 4.5px に収まる太さ）
+  for (let k = 1; k < q.length; k++) { const n = Math.max(1, Math.ceil((len[k] - len[k-1])/12));
+    for (let m = 0; m < n; m++) { const u0 = m/n, u1 = (m + 1)/n, t = (len[k-1] + (len[k] - len[k-1])*(u0 + u1)/2)/L; ctx.lineWidth = 4 - 2.5*t;
+      ctx.beginPath(); ctx.moveTo(q[k-1][0] + (q[k][0] - q[k-1][0])*u0, q[k-1][1] + (q[k][1] - q[k-1][1])*u0); ctx.lineTo(q[k-1][0] + (q[k][0] - q[k-1][0])*u1, q[k-1][1] + (q[k][1] - q[k-1][1])*u1); ctx.stroke(); } } }
+// 線どうしの交差の数（別の人物の線分どうし）
+function countCross(Q) { let c = 0; const o = (p, q, r) => Math.sign((q[0] - p[0])*(r[1] - p[1]) - (q[1] - p[1])*(r[0] - p[0]));
+  for (let i = 0; i < Q.length; i++) for (let j = i + 1; j < Q.length; j++) { if (Q[i][0] === Q[j][0]) continue; const A = Q[i][1], Bq = Q[j][1];
+    for (let x = 1; x < A.length; x++) for (let y = 1; y < Bq.length; y++) if (o(A[x-1], A[x], Bq[y-1])*o(A[x-1], A[x], Bq[y]) < 0 && o(Bq[y-1], Bq[y], A[x-1])*o(Bq[y-1], Bq[y], A[x]) < 0) c++; } return c; }
+
 // ---- 操作：ドラッグで回す、ホイール・ボタンで拡大と縮小、移動ボタン
 // 検査：描いた転居の線が、枠の長方形の中を通っていないかを数える（0 でなければ原則違反）
 let LASTP = [], LASTB = {}, LASTFAIL = 0;
@@ -254,21 +336,23 @@ function crossCheck() { let bad = 0; const R = Object.values(LASTB);
       for (let m = 0; m <= n && !hit; m++) { const x = q[k-1][0] + (q[k][0] - q[k-1][0])*m/n, y = q[k-1][1] + (q[k][1] - q[k-1][1])*m/n;
         hit = R.some(b => x > b.x + 1 && x < b.x + b.w - 1 && y > b.y + 1 && y < b.y + b.h - 1); } }
     if (hit) bad++; }); return {lines: LASTP.length, crossing: bad, notDrawn: LASTFAIL}; }
+let MOVING = false, moveTimer = null; const settle = () => { MOVING = true; clearTimeout(moveTimer); moveTimer = setTimeout(() => { MOVING = false; redraw(); }, 220); };
 let need = false; const redraw = () => { if (need) return; need = true; requestAnimationFrame(() => { need = false; draw(); }); };
 let drag = null;
 cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
 cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY];
   if (PROJ === 'merc') { lon0 -= dx/RAD/D2R; lat0 = Math.max(-80, Math.min(80, mercInv(mercY(lat0) + dy/RAD))); }
   else { lon0 -= dx/RAD/D2R/Math.max(0.15, Math.cos(lat0*D2R)); lat0 = Math.max(-89.9, Math.min(89.9, lat0 + dy/RAD/D2R)); }
-  lon0 = ((lon0 + 540) % 360) - 180; redraw(); });
+  lon0 = ((lon0 + 540) % 360) - 180; settle(); redraw(); });
 cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
 cv.addEventListener('pointercancel', () => { drag = null; });
 const zoom = f => { RAD = Math.max(150, Math.min(3e6, RAD*f)); redraw(); };
-cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY*0.0015)); }, {passive: false});
+cv.addEventListener('wheel', e => { e.preventDefault(); settle(); zoom(Math.exp(-e.deltaY*0.0015)); }, {passive: false});
 document.getElementById('zin').onclick = () => zoom(1.6); document.getElementById('zout').onclick = () => zoom(1/1.6);
 const fit = () => PROJ === 'merc' ? Math.max(150, CWp/(2*Math.PI)*0.98) : Math.min(CWp, CHp)/2 - 30;
 document.querySelectorAll('button[data-v]').forEach(bt => bt.onclick = () => { const v = VIEWS[bt.dataset.v === 'world' && PROJ === 'merc' ? 'worldM' : bt.dataset.v]; lon0 = v[0]; lat0 = v[1]; RAD = v[2] || fit(); redraw(); });
 window.addEventListener('resize', () => { resize(); redraw(); });
 document.querySelectorAll('input[name=pj]').forEach(r => r.onchange = () => { PROJ = r.value; const v = VIEWS[PROJ === 'merc' ? 'worldM' : 'world']; lon0 = v[0]; lat0 = v[1]; RAD = fit(); redraw(); });
+document.getElementById('bd').onchange = e => { BUNDLE = e.target.checked; redraw(); }; document.getElementById('td').onchange = e => { TDELTA = +e.target.value; redraw(); };
 resize(); RAD = fit(); draw();
 </script>
