@@ -10,7 +10,7 @@
  .key svg{vertical-align:middle;margin-right:4px}
 </style>
 <h1>地図の図（平面・球）：文豪14人の居住（1883〜1948年）</h1>
-<p class="lead">世界地図の上に、居住の枠を実際の位置に置いた図である。図法は、平面（メルカトル図法、縮尺が全体で同じ）と球（正射図法）を切り替えられる。ドラッグで地図を動かし（球は回し）、ホイール・ボタンで拡大・縮小する。拡大の度合いで枠の粒度が切り替わる：画面の横幅に約 3,100 km より広い範囲が入るときは国、それより近づくと都道府県・州、約 110 km より狭い範囲になると町・地区（東京都のほぼ全体が画面に入る拡大率）。図の右下に縮尺と、画面の横幅に入る距離を示す。球は、拡大すると丸みが小さくなり、平面の地図と同じ見え方になる。粒度は「粒度」の欄で自分でも選べる。平面では「α」で、地理寄り（枠は地図の位置）と普通のストーリーライン（枠は北から南の順に縦に並ぶ帯で、年の軸は共通）を行き来できる。α を上げるほど、線は枠をよけずに横切るようになり、地図は薄くなる。α＝1 ではドラッグとホイールで帯を縦に送る。枠の中の横軸は年（目盛りは10年ごと）。転居の線は、ほかの枠と枠の名前を突っ切らない。平面で「束ねる」を入れると、線は 格子の通路を直交に走り、同じ通路を通る線は間隔を空けて並ぶ。すでに線が通る通路は費用が下がるので、線が同じ通路に集まる。「強さ」を上げるほど、費用の下がり方が大きくなり、1本の通路に並ぶ線が増える（弱：格子 14px・3本まで、中：22px・5本、強：30px・8本、最強：40px・12本、極：16px・12本で、遠くの線も既存の束まで寄って合流する）。「束ねる時期の幅」を狭くすると、転居の時期が近い線どうしだけが通路を共有する。並び順は、通路の前後で曲がる向きと転居の年で決める。「線路の形に沿わせる」を入れると（既定は外してある）、日本の中の転居は、現在の鉄道網（国土数値情報の鉄道データ 2023年版。新幹線・モノレール・新交通は除く）の上の最短経路に沿って描く。線路に沿わせるのは、直線距離が 30km より遠い転居だけである（東京の中の転居は、枠が線路を覆うので沿わせない）。同じ線路を通る線は、人物ごとに決まった量（2.6px ずつ）だけ横にずらして並べる。線路がほかの枠の下を通る区間は、枠をよける経路に置き換える。この経路は現在の鉄道網で求めた模式的なもので、当時の路線や実際の移動の経路ではない。鉄道で結べない土地（海外、父島）への線は、これまでの描き方のままである。ドラッグと拡大・縮小の最中は束ねずに描き、止まってから束ねて描き直す（束ねる計算に 0.1〜0.6 秒かかるため）。「束ねる」を外した平面では2つの土地を結ぶ直線、球では大円（地球上の最短経路）の曲線を描き、枠に当たるときは枠をよける最短の経路に置き換える。球の裏側に回った部分は描かない。束ねた線は、同じ通路の線をすき間なく並べた1本の帯として描く（バスの路線図で、同じ道を通る系統を並べる描き方）。転居の向きは、枠を出たところと、新居の枠に入る直前の2か所の矢じりで示す。「操作」を「閲覧」にすると、ドラッグの代わりに、線にマウスを重ねたときにその人物の名前を出し、その人物の線だけを強調する。強調した転居の線の横には、転居の年と、進む向きの三角を出す（居住の記録は年単位なので、月は出していない）。年のラベルは、線の進む向きに対して右側に置く。行きと帰りが同じ線に重なっていても、行きの年と帰りの年は線の反対側に分かれる。束ねない線は、出る側が太く入る側が細い（Holten &amp; van Wijk 2009, doi:10.1145/1518701.1519054）。線が枠のどの縁から出入りするかは、「出入りの縁」で選べる。既定は、相手の土地がある側の縁（相手が北なら上の縁、南なら下の縁）である。もう1つは、入るのは上の縁・出るのは下の縁に固定する決まりである（球の図法ではこの決まりだけ）。同じ人物の線が同じ通路を何度も通るときは、同じ位置に重ねて1本に束ねる。記録のない期間をはさんで同じ枠へ戻る線は、「同じ枠へ戻る線」で、下の縁から出て下の縁へ戻る短い線（既定）か、枠を回って上の縁へ入る線かを選べる。束の中の線の順番は、まず束から分かれる向きで決め、そのあと束の区間ごとに、交差が最少になる順番を全部の並べ方から求める。重なる枠は少しずらし、実際の位置（紺の点）と短い線で結ぶ。海外の単位は現在の行政区分である。期間を等分した居住（置き値）と外した居住は real-morph.html の説明と同じ。</p>
+<p class="lead">世界地図の上に、居住の枠を実際の位置に置いた図である。図法は、平面（メルカトル図法、縮尺が全体で同じ）と球（正射図法）を切り替えられる。ドラッグで地図を動かし（球は回し）、ホイール・ボタンで拡大・縮小する。拡大の度合いで枠の粒度が切り替わる：画面の横幅に約 3,100 km より広い範囲が入るときは国、それより近づくと都道府県・州、約 110 km より狭い範囲になると町・地区（東京都のほぼ全体が画面に入る拡大率）。図の右下に縮尺と、画面の横幅に入る距離を示す。球は、拡大すると丸みが小さくなり、平面の地図と同じ見え方になる。粒度は「粒度」の欄で自分でも選べる。平面では「α」で、地理寄り（枠は地図の位置）と普通のストーリーライン（枠は北から南の順に縦に並ぶ帯で、年の軸は共通）を行き来できる。α を上げるほど、線は枠をよけずに横切るようになり、地図は薄くなる。α＝1 ではドラッグとホイールで帯を縦に送る。枠の中の横軸は年（目盛りは10年ごと）。転居の線は、ほかの枠と枠の名前を突っ切らない。平面で「束ねる」を入れると、線は 格子の通路を直交に走り、同じ通路を通る線は間隔を空けて並ぶ。すでに線が通る通路は費用が下がるので、線が同じ通路に集まる。「強さ」を上げるほど、費用の下がり方が大きくなり、1本の通路に並ぶ線が増える（弱：格子 14px・3本まで、中：22px・5本、強：30px・8本、最強：40px・12本、極：16px・12本で、遠くの線も既存の束まで寄って合流する）。「束ねる時期の幅」を狭くすると、転居の時期が近い線どうしだけが通路を共有する。並び順は、通路の前後で曲がる向きと転居の年で決める。「線路の形に沿わせる」を入れると（既定は外してある）、日本の中の転居は、現在の鉄道網（国土数値情報の鉄道データ 2023年版。新幹線・モノレール・新交通は除く）の上の最短経路に沿って描く。線路に沿わせるのは、直線距離が 30km より遠い転居だけである（東京の中の転居は、枠が線路を覆うので沿わせない）。同じ線路を通る線は、人物ごとに決まった量（2.6px ずつ）だけ横にずらして並べる。線路がほかの枠の下を通る区間は、枠をよける経路に置き換える。この経路は現在の鉄道網で求めた模式的なもので、当時の路線や実際の移動の経路ではない。鉄道で結べない土地（海外、父島）への線は、これまでの描き方のままである。ドラッグと拡大・縮小の最中は束ねずに描き、止まってから束ねて描き直す（束ねる計算に 0.1〜0.6 秒かかるため）。「束ねる」を外した平面では2つの土地を結ぶ直線、球では大円（地球上の最短経路）の曲線を描き、枠に当たるときは枠をよける最短の経路に置き換える。球の裏側に回った部分は描かない。束ねた線は、同じ通路の線をすき間なく並べた1本の帯として描く（バスの路線図で、同じ道を通る系統を並べる描き方）。転居の向きは、枠を出たところと、新居の枠に入る直前の2か所の矢じりで示す。「操作」を「閲覧」にすると、ドラッグの代わりに、線にマウスを重ねたときにその人物の名前を出し、その人物の線と、その人物が住んだ土地の枠（人物の色の縁と薄い塗り）を強調する。強調した転居の線の横には、転居の年と、進む向きの三角と、移動先の土地の名前を出す（居住の記録は年単位なので、月は出していない）。年のラベルは、転居を年の順（通る順）に、線の左右どちらでも空いている側に置く。束ねない線は、出る側が太く入る側が細い（Holten &amp; van Wijk 2009, doi:10.1145/1518701.1519054）。線が枠のどの縁から出入りするかは、「出入りの縁」で選べる。既定は、相手の土地がある側の縁（相手が北なら上の縁、南なら下の縁）である。もう1つは、入るのは上の縁・出るのは下の縁に固定する決まりである（球の図法ではこの決まりだけ）。同じ人物の線が同じ通路を何度も通るときは、同じ位置に重ねて1本に束ねる。記録のない期間をはさんで同じ枠へ戻る線は、「同じ枠へ戻る線」で、下の縁から出て下の縁へ戻る短い線（既定）か、枠を回って上の縁へ入る線かを選べる。束の中の線の順番は、まず束から分かれる向きで決め、そのあと束の区間ごとに、交差が最少になる順番を全部の並べ方から求める。重なる枠は少しずらし、実際の位置（紺の点）と短い線で結ぶ。海外の単位は現在の行政区分である。期間を等分した居住（置き値）と外した居住は real-morph.html の説明と同じ。</p>
 <div class="legend" id="legend"></div>
 <div class="key">
  <span><svg width="50" height="12"><rect x="0" y="1" width="40" height="3" fill="#E4572E"/><rect x="0" y="4" width="40" height="3" fill="#1F77B4"/><rect x="0" y="7" width="40" height="3" fill="#2CA02C"/><polygon points="14,5.5 6,1 6,10" fill="#555"/><polygon points="50,5.5 42,1 42,10" fill="#555"/></svg>転居の線の束（矢じり＝進む向き。枠を出たところと入る直前）</span>
@@ -200,7 +200,7 @@ function draw() { setProj(); const level = levelOf(), P = prep(level); document.
   if (PROJ === 'merc' && RAILMODE && AL === 0 && !MOVING && RAIL.paths[level]) { rest = []; moves.forEach(m => { if (railRoute(m, B, P, level)) RAILN++; else rest.push(m); }); }
   if (PROJ === 'merc' && ((BUNDLE && !MOVING) || AL > 0)) failed = bundleRoute(rest, B, P); else rest.forEach(m => { if (!move(m[0], m[1], m[2], m[3], m[4], m[5], P, m[7], m[8], m[6])) failed++; });
   LASTFAIL = failed; LASTX = countCross(LASTQ); document.getElementById('xc').textContent = `線どうしの交差 ${LASTX} 回（画面に描いた ${LASTQ.length} 本${RAILN ? `、うち線路に沿わせた線 ${RAILN} 本` : ''}）`;
-  LASTTHICK = thick; LASTDOTS = dots; if (HOVER >= 0) setTimeout(() => showHover(HOVER, null), 0);
+  LASTTHICK = thick; LASTDOTS = dots; LASTPREP = P; if (HOVER >= 0) setTimeout(() => showHover(HOVER, null), 0);
   thick.forEach(({col, pts, head, tail}) => { ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     ctx.lineWidth = 2.5; ctx.beginPath(); [...head, pts[0]].forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
     ctx.beginPath(); [pts.at(-1), ...tail].forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
@@ -286,7 +286,7 @@ function move(a, b, p1, p2, col, gap, P, back, outTop, year) {
   for (let k = 1; k < path.length; k++) { const L = Math.hypot(path[k][0] - path[k-1][0], path[k][1] - path[k-1][1]), n = Math.max(1, Math.ceil(L/CG));
     for (let m = 0; m <= n; m++) { const c = gcx(path[k-1][0] + (path[k][0] - path[k-1][0])*m/n), r = gcy(path[k-1][1] + (path[k][1] - path[k-1][1])*m/n); if (c >= 0 && r >= 0 && c < GWn && r < GHn && USEDG[r*GWn + c] < 200) USEDG[r*GWn + c]++; } }
   LASTP.push(path);
-  LASTQ.push([col, [...(on1 ? [p1] : []), ...path, ...(on2 ? [p2] : [])], year]);
+  LASTQ.push([col, [...(on1 ? [p1] : []), ...path, ...(on2 ? [p2] : [])], year, b]);
   const q = [...(on1 ? [p1] : []), ...path, ...(on2 ? [p2] : [])], len = [0];
   for (let k = 1; k < q.length; k++) len.push(len[k-1] + Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1]));
   const L = len.at(-1) || 1;
@@ -446,7 +446,7 @@ function bundleRoute(moves, B, P) {
   live.forEach(it => { const pts = it.pts;
     const q = [pts[0]]; for (let k = 1; k < pts.length - 1; k++) { const a = pts[k - 1], b = pts[k], c = pts[k + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(7, l1/2, l2/2);
       if (r < 0.5) { q.push(b); continue; } q.push([b[0] - (b[0] - a[0])/l1*r, b[1] - (b[1] - a[1])/l1*r], [b[0] + (c[0] - b[0])/l2*r, b[1] + (c[1] - b[1])/l2*r]); } q.push(pts.at(-1));
-    LASTP.push(q); const full = [...(it.p1 ? [it.p1] : []), ...q, ...(it.p2 ? [it.p2] : [])]; LASTQ.push([it.col, full, it.year]); it.full = full; });
+    LASTP.push(q); const full = [...(it.p1 ? [it.p1] : []), ...q, ...(it.p2 ? [it.p2] : [])]; LASTQ.push([it.col, full, it.year, it.b]); it.full = full; });
   live.forEach(it => drawLine(it.full, it.col, it.gap, 1)); live.forEach(it => drawLine(it.full, it.col, it.gap, 2));
   fb.forEach(m => { if (!move(m[0], m[1], m[2], m[3], m[4], m[5], P, m[7], m[8], m[6])) failed++; });   // 白い縁を全部先に描き、そのあと色の線を描く（帯の中の線の間に白いすき間を作らない）
   return failed; }
@@ -513,7 +513,7 @@ function railRoute([a, b, p1, p2, col, gap, year], B, P, level) { if (a === b) r
   // 枠の出入りの点と線路をつなぐ
   let head = [], tail = []; if (S) { const r = route(S, core[0]); if (!r) return false; head = r.slice(0, -1); } if (G) { const r = route(core.at(-1), G); if (!r) return false; tail = r.slice(1); }
   const path = [...head, ...core, ...tail], q = [...(on1 ? [p1] : []), ...path, ...(on2 ? [p2] : [])];
-  LASTP.push(path); LASTQ.push([col, q, year]); drawLine(q, col, gap); return true; }
+  LASTP.push(path); LASTQ.push([col, q, year, b]); drawLine(q, col, gap); return true; }
 
 // ---- 操作：ドラッグで回す、ホイール・ボタンで拡大と縮小、移動ボタン
 // 検査：描いた転居の線が、枠の長方形の中を通っていないかを数える（0 でなければ原則違反）
@@ -525,7 +525,7 @@ function crossCheck() { let bad = 0; const R = Object.values(LASTB);
     if (hit) bad++; }); return {lines: LASTP.length, crossing: bad, notDrawn: LASTFAIL}; }
 let MOVING = false, moveTimer = null; const settle = () => { MOVING = true; clearTimeout(moveTimer); moveTimer = setTimeout(() => { MOVING = false; redraw(); }, 220); };
 // ---- 閲覧モード
-let VIEWMODE = 'move', HOVER = -1, LASTTHICK = [], LASTDOTS = [];
+let VIEWMODE = 'move', HOVER = -1, LASTTHICK = [], LASTDOTS = [], LASTPREP = null;
 const distSeg = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx*dx + dy*dy, t = L2 ? Math.max(0, Math.min(1, ((px - a[0])*dx + (py - a[1])*dy)/L2)) : 0; return Math.hypot(px - a[0] - t*dx, py - a[1] - t*dy); };
 const distPoly = (px, py, q) => { let d = Infinity; for (let k = 1; k < q.length; k++) d = Math.min(d, distSeg(px, py, q[k-1], q[k])); return d; };
 function pickPerson(px, py) { let best = -1, bd = 8;   // 8px 以内で一番近い線の人物
@@ -535,20 +535,30 @@ function pickPerson(px, py) { let best = -1, bd = 8;   // 8px 以内で一番近
 function showHover(i, at) { const ov = document.getElementById('ov'), o = ov.getContext('2d'), tip = document.getElementById('tip'); o.setTransform(DPR, 0, 0, DPR, 0, 0); o.clearRect(0, 0, CWp, CHp);
   if (i < 0) { tip.style.display = 'none'; return; } const col = META[i].c;
   o.fillStyle = 'rgba(255,255,255,0.6)'; o.fillRect(0, 0, CWp, CHp);   // ほかの線を薄くする（地図とほかの線は 40% の濃さで残る）
+  if (LASTPREP && LASTPREP.people[i]) { const seen = new Set();
+    LASTPREP.people[i].r.forEach(([a]) => { if (seen.has(a)) return; seen.add(a); const b = LASTB[a]; if (!b || b.x > CWp || b.x + b.w + b.lw < 0 || b.y > CHp || b.y + b.h < 0) return;
+      o.beginPath(); o.roundRect(b.x, b.y, b.w, b.h, 6); o.save(); o.globalAlpha = 0.1; o.fillStyle = col; o.fill(); o.restore();   // 枠の中を人物の色で薄く塗る（中のほかの線と年の目盛りは、薄いまま見える）
+      o.strokeStyle = col; o.lineWidth = 3; o.stroke();
+      o.font = 'bold 13px system-ui,sans-serif'; o.textAlign = 'left'; o.textBaseline = 'alphabetic'; o.lineWidth = 4; o.strokeStyle = '#fff'; o.strokeText(a, b.x + b.w + 5, b.y + b.h/2 + 5); o.fillStyle = col; o.fillText(a, b.x + b.w + 5, b.y + b.h/2 + 5); }); }
   o.lineJoin = 'round'; o.lineCap = 'round';
   const line = (q, w) => { o.beginPath(); q.forEach((v, n) => n ? o.lineTo(v[0], v[1]) : o.moveTo(v[0], v[1])); o.strokeStyle = '#fff'; o.lineWidth = w + 3; o.stroke(); o.strokeStyle = col; o.lineWidth = w; o.stroke(); };
   LASTQ.forEach(([c, q]) => { if (c === col) line(q, 4); });
-  o.font = 'bold 12px system-ui,sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle'; const used = [];
-  LASTQ.forEach(([c, q, year]) => { if (c !== col || year == null) return; const len = [0]; for (let k = 1; k < q.length; k++) len.push(len[k-1] + Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1])); const L = len.at(-1); if (L < 24) return;
-    // 線の中ほどで、画面の中にあり、ほかのラベルと重ならない位置を探す
-    for (const f of [0.5, 0.35, 0.65, 0.2, 0.8]) { const d = L*f; let k = 1; while (k < q.length - 1 && len[k] < d) k++; const t = (d - len[k-1])/((len[k] - len[k-1]) || 1), x = q[k-1][0] + (q[k][0] - q[k-1][0])*t, y = q[k-1][1] + (q[k][1] - q[k-1][1])*t;
-      const an = Math.atan2(q[k][1] - q[k-1][1], q[k][0] - q[k-1][0]), lx = x - Math.sin(an)*26, ly = y + Math.cos(an)*17;   // 進む向きの右側
-      if (lx < 30 || lx > CWp - 30 || ly < 14 || ly > CHp - 14 || used.some(u => Math.abs(u[0] - lx) < 62 && Math.abs(u[1] - ly) < 24)) continue;   // ラベルどうしは、横 62px・縦 24px 以上離す
-      used.push([lx, ly]); const txt = String(Math.floor(year)), tw = o.measureText(txt).width;
-      o.fillStyle = 'rgba(255,255,255,0.92)'; o.strokeStyle = col; o.lineWidth = 1; o.beginPath(); o.roundRect(lx - tw/2 - 15, ly - 9, tw + 30, 18, 4); o.fill(); o.stroke();
-      o.fillStyle = col; o.fillText(txt, lx - 6, ly);
-      // 進む向きの三角（年の右に置く）
-      const ax = lx + tw/2 + 4, ay = ly, s2 = 5.5; o.beginPath(); o.moveTo(ax + Math.cos(an)*s2, ay + Math.sin(an)*s2); o.lineTo(ax + Math.cos(an + 2.5)*s2, ay + Math.sin(an + 2.5)*s2); o.lineTo(ax + Math.cos(an - 2.5)*s2, ay + Math.sin(an - 2.5)*s2); o.closePath(); o.fill(); break; } });
+  o.font = 'bold 12px system-ui,sans-serif'; o.textAlign = 'center'; o.textBaseline = 'middle';
+  const used = Object.values(LASTB).filter(b => b.x < CWp && b.x + b.w > 0 && b.y < CHp && b.y + b.h > 0).map(b => [b.x, b.y - 12, b.w + b.lw, b.h + 12]);   // ラベルは枠（上の年の数字を含む）と、ほかのラベルに重ねない
+  // 年のラベル：転居を年の順（通る順）に処理し、線の中ほどから、左右どちらでも空いている側に置く。先の年のラベルほど線の始まり寄りに置く
+  LASTQ.filter(([c, q, year]) => c === col && year != null).sort((u, v) => u[2] - v[2]).forEach(([c, q, year, dest]) => { const len = [0]; for (let k = 1; k < q.length; k++) len.push(len[k-1] + Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1])); const L = len.at(-1); if (L < 24) return;
+    let done = false;
+    for (const f of [0.35, 0.5, 0.25, 0.65, 0.15, 0.8]) { if (done) break; const d = L*f; let k = 1; while (k < q.length - 1 && len[k] < d) k++; const t = (d - len[k-1])/((len[k] - len[k-1]) || 1), x = q[k-1][0] + (q[k][0] - q[k-1][0])*t, y = q[k-1][1] + (q[k][1] - q[k-1][1])*t;
+      const an = Math.atan2(q[k][1] - q[k-1][1], q[k][0] - q[k-1][0]);
+      const yt = String(Math.floor(year)), dt = dest || '', yw = o.measureText(yt).width, dw = o.measureText(dt).width, W = yw + 18 + dw + 12, H = 18;   // 「年 ▶ 移動先」
+      for (const side of [1, -1]) { const off = 10 + Math.abs(Math.sin(an))*W/2 + Math.abs(Math.cos(an))*H/2, cx = x - Math.sin(an)*off*side, cy = y + Math.cos(an)*off*side, x0 = cx - W/2, y0 = cy - H/2;
+        if (x0 < 4 || x0 + W > CWp - 4 || y0 < 4 || y0 + H > CHp - 4 || used.some(u => x0 < u[0] + u[2] + 12 && u[0] < x0 + W + 12 && y0 < u[1] + u[3] + 8 && u[1] < y0 + H + 8)) continue;   // ラベルどうしは、横 12px・縦 8px 以上離す
+        used.push([x0, y0, W, H]);
+        o.fillStyle = 'rgba(255,255,255,0.94)'; o.strokeStyle = col; o.lineWidth = 1; o.beginPath(); o.roundRect(x0, y0, W, H, 4); o.fill(); o.stroke();
+        o.fillStyle = col; o.textAlign = 'left'; o.fillText(yt, x0 + 6, cy);
+        const ax = x0 + 6 + yw + 9, s2 = 5.5; o.beginPath(); o.moveTo(ax + Math.cos(an)*s2, cy + Math.sin(an)*s2); o.lineTo(ax + Math.cos(an + 2.5)*s2, cy + Math.sin(an + 2.5)*s2); o.lineTo(ax + Math.cos(an - 2.5)*s2, cy + Math.sin(an - 2.5)*s2); o.closePath(); o.fill();   // 進む向きの三角
+        o.fillText(dt, ax + 9, cy); o.textAlign = 'center';
+        done = true; break; } } });
   LASTTHICK.forEach(({col: c, pts, head, tail}) => { if (c !== col) return; line([...head, pts[0]], 3); line([pts.at(-1), ...tail], 3); line(pts, 6); });
   LASTDOTS.forEach(([c, [x, y]]) => { if (c !== col) return; o.beginPath(); o.arc(x, y, 6, 0, 7); o.fillStyle = col; o.fill(); o.strokeStyle = '#fff'; o.lineWidth = 2; o.stroke(); });
   tip.textContent = META[i].n; tip.style.color = col; tip.style.display = 'block'; if (at) { tip.style.left = Math.min(CWp - 120, at[0] + 14) + 'px'; tip.style.top = Math.max(0, at[1] - 30) + 'px'; } }
