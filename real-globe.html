@@ -25,7 +25,7 @@
  <span>α：<b>地理寄り</b> <input id="al" type="range" min="0" max="1" step="0.05" value="0" style="width:220px;vertical-align:middle"> <b>ストーリーライン</b> <span id="alv">0.00</span>（平面のみ）</span>
  <span>粒度：<select id="lvs"><option value="auto" selected>自動（拡大で切り替え）</option><option value="country">国</option><option value="pref">都道府県・州</option><option value="town">町・地区</option></select> 今：<span id="lv"></span></span>
  <span>（平面のみ）<label><input type="checkbox" id="bd" checked>束ねる（通路を共有して並走）</label> 強さ：<select id="st"><option value="weak">弱</option><option value="mid">中</option><option value="strong">強</option><option value="max">最強</option><option value="ultra" selected>極（近くの線を1つの束に）</option></select> 束ねる時期の幅：<select id="td"><option value="1">前後1年</option><option value="5">前後5年</option><option value="-1" selected>制限なし</option></select></span>
- <span><label><input type="checkbox" id="oo" checked>並び順を最適化</label> <label><input type="checkbox" id="al2">年の数字をよける</label> 遠回りの上限：<select id="dt"><option value="0" selected>なし</option><option value="2.5">2.5倍</option><option value="1.8">1.8倍</option></select></span>
+ <span><label><input type="checkbox" id="po" checked>束の中の順番を、分かれる向きで決める</label> <label><input type="checkbox" id="oo" checked>並び順を最適化</label> <label><input type="checkbox" id="al2">年の数字をよける</label> 遠回りの上限：<select id="dt"><option value="0">なし</option><option value="2.5">2.5倍</option><option value="2" selected>2倍</option><option value="1.5">1.5倍</option></select></span>
  <span><label><input type="checkbox" id="rl">30km より遠い日本の中の転居を、現在の鉄道網の線路の形に沿わせる</label></span>
  <b id="xc" style="color:#1F4E79"></b>
  <button id="zin">＋ 拡大</button><button id="zout">− 縮小</button>
@@ -294,7 +294,7 @@ const STR = {weak: {CB: 14, PITCH: 4.5, CAP: 3, KL: 0.5, KI: 0.5}, mid: {CB: 22,
   ultra: {CB: 16, PITCH: 2.8, CAP: 12, KL: 0.1, KI: 3}};   // 極：格子は細かいまま、新しく線を引く費用を長さの費用の 30 倍にする。遠くの線も既存の束まで寄って合流し、1つの束に 16 本まで並ぶ
 let STRENGTH = 'ultra', CB = 16, PITCH = 2.8, CAP = 12, KL = 0.1, KI = 3;
 const setStrength = k => { STRENGTH = k; ({CB, PITCH, CAP, KL, KI} = STR[k]); }, INFL = () => CAP*PITCH/2 + 5;   // 枠の周りに空ける幅＝束の半分の幅＋5px
-let BUNDLE = true, TDELTA = -1, LASTQ = [], LASTX = 0, ORDEROPT = true, DETOUR = 0, AVOIDLAB = false;
+let BUNDLE = true, TDELTA = -1, LASTQ = [], LASTX = 0, ORDEROPT = true, DETOUR = 2, AVOIDLAB = false, PAIRORDER = true;
 function bundleRoute(moves, B, P) {
   const cols = Math.ceil((CWp + 2*GM)/CB) + 1, rows = Math.ceil((CHp + 2*GM)/CB) + 1, n = cols*rows, obs = new Uint8Array(n), nx = c => c*CB - GM, ny = r => r*CB - GM;
   const fill = (x0, x1, y0, y1) => { for (let r = Math.max(0, Math.ceil((y0 + GM)/CB)); r <= Math.min(rows - 1, Math.floor((y1 + GM)/CB)); r++) for (let c = Math.max(0, Math.ceil((x0 + GM)/CB)); c <= Math.min(cols - 1, Math.floor((x1 + GM)/CB)); c++) obs[r*cols + c] = 1; };
@@ -318,7 +318,7 @@ function bundleRoute(moves, B, P) {
   const useH = new Array(n), useV = new Array(n), DX = [1, -1, 0, 0], DY = [0, 0, 1, -1];
   const compat = (arr, y) => { if (!arr) return false; for (const v of arr) if (TDELTA < 0 || Math.abs(v - y) <= TDELTA) return true; return false; };
   const best = new Float32Array(n*4), prev = new Int32Array(n*4), stamp = new Uint32Array(n*4); let gen = 0;
-  function route(it, hard, direct) { gen++; HNg = 0; const tx = it.g % cols, ty = (it.g - tx)/cols, h = (x, y) => KL*(Math.abs(tx - x) + Math.abs(ty - y));
+  function route(it, hard, direct, kiMul = 1) { gen++; HNg = 0; const tx = it.g % cols, ty = (it.g - tx)/cols, h = (x, y) => KL*(Math.abs(tx - x) + Math.abs(ty - y));
     const sx = it.s % cols, sy = (it.s - sx)/cols; for (let d = 0; d < 4; d++) { const k = it.s*4 + d; stamp[k] = gen; best[k] = 0; prev[k] = -1; gpush(h(sx, sy), k); }
     while (HNg) { const pr = HPg[0], kk = gpop(), d = kk & 3, node = kk >> 2, x = node % cols, y = (node - x)/cols, g = best[kk];
       if (node === it.g) { const out = []; let k = kk; while (k !== -1) { out.unshift(k >> 2); k = prev[k]; } return out.filter((v, i) => !i || v !== out[i - 1]); }
@@ -328,7 +328,7 @@ function bundleRoute(moves, B, P) {
         if (hard && AK < 0.5 && same && same.length >= CAP && c !== it.g) continue;
         let nb = 0; if (NR) { const A = nd < 2 ? useH : useV, stp = nd < 2 ? cols : 1; for (let k2 = 1; k2 <= NR; k2++) { const u1 = A[c + k2*stp], u2 = A[c - k2*stp]; if (u1) nb += u1.length; if (u2) nb += u2.length; } }   // 束の幅が格子の間隔より広いとき、隣の通路に別の束を作らせない（同じ通路に入るか、離れるか）
         const ng = fcx + (direct ? g + 1 + (nd !== d ? 1.5 : 0) + (perp ? perp.length*0.4 : 0) + (same && same.length >= CAP ? 40 : 0)
-          : g + KL + (compat(same, it.year) ? KI*AK : KI) + (nd !== d ? 2.5 : 0) + (perp ? perp.length*3*(1 - AK) : 0) + (same && same.length >= CAP ? 40*(1 - AK) : 0) + (same && !compat(same, it.year) ? 1.5*(1 - AK) : 0) + nb*1.2*(1 - AK)), k = c*4 + nd;
+          : g + KL + (compat(same, it.year) ? KI*kiMul*AK : KI*kiMul) + (nd !== d ? 2.5 : 0) + (perp ? perp.length*3*(1 - AK) : 0) + (same && same.length >= CAP ? 40*(1 - AK) : 0) + (same && !compat(same, it.year) ? 1.5*(1 - AK) : 0) + nb*1.2*(1 - AK)), k = c*4 + nd;
         if (stamp[k] !== gen || ng < best[k]) { stamp[k] = gen; best[k] = ng; prev[k] = kk; gpush(ng + h(X, Y), k); } } }
     return null; }
   const mark = (it, sign) => { if (sign < 0) { it.marks.forEach(([c, hor]) => { const A = hor ? useH : useV, a = A[c], k = a ? a.indexOf(it.year) : -1; if (k >= 0) a.splice(k, 1); }); it.marks = []; return; }
@@ -336,7 +336,8 @@ function bundleRoute(moves, B, P) {
       hors.forEach(hor => { const A = hor ? useH : useV; (A[N[k]] ??= []).push(it.year); it.marks.push([N[k], hor]); }); } };
   items.sort((u, v) => v.len - u.len);
   for (let pass = 0; pass < 2; pass++) items.forEach(it => { if (it.nodes) mark(it, -1); it.nodes = route(it, true) || route(it, false);
-    if (DETOUR && it.nodes) { const mh = Math.abs(it.s % cols - it.g % cols) + Math.abs(Math.floor(it.s/cols) - Math.floor(it.g/cols)); if (it.nodes.length - 1 > DETOUR*mh + 8) it.nodes = route(it, true, true) || it.nodes; }
+    if (DETOUR && it.nodes && it.a !== it.b) { const mh = Math.abs(it.s % cols - it.g % cols) + Math.abs(Math.floor(it.s/cols) - Math.floor(it.g/cols)), over = N => N.length - 1 > DETOUR*mh + 6;
+      if (over(it.nodes)) { const r2 = route(it, true, false, 0.25); if (r2) it.nodes = r2; if (over(it.nodes)) it.nodes = route(it, true, true) || it.nodes; } }
     if (it.nodes) mark(it, 1); });
   // 通路の中の並び順と間隔
   const chan = new Map();
@@ -348,11 +349,33 @@ function bundleRoute(moves, B, P) {
     it.runs = runs; });
   const SLOTS = Array.from({length: CAP}, (_, i) => i), mid = (CAP - 1)/2, offOf = sl => (sl - mid)*PITCH;
   const center = [...SLOTS].sort((u, v) => Math.abs(u - mid) - Math.abs(v - mid));   // 中央に近い位置から
-  chan.forEach(L => { L.sort((u, v) => u.key - v.key || u.it.year - v.it.year); const taken = SLOTS.map(() => []);
+  if (PAIRORDER) {
+    // 束の中の順番（LOOM と同じ考え方）：同じ通路を通る2本について、重なる区間の両端で「どちらの側へ分かれるか」を調べる。
+    // 小さい側（上・左）へ分かれる線を小さい位置に、大きい側（下・右）へ分かれる線を大きい位置に置けば、分かれるところで交差しない。
+    // この左右の関係を、線の進む向きに対する左右に直して2本ごとに合計し、角を曲がった先の通路でも同じ左右を保つ
+    items.forEach((it, i) => it.idx = i); const NI = items.length, rel = new Map(), rk = (i, j) => i*NI + j;
+    const beh = (r, endHi) => { const R = r.it.runs, i = R.indexOf(r), atEnd = (r.sg > 0) === endHi;   // その端が、この線の区間の終わり側か
+      const adj = atEnd ? R[i + 1] : R[i - 1]; if (adj) return atEnd ? adj.sg : -adj.sg;   // 次の区間へ曲がる向き／前の区間から来た側
+      const pt = atEnd ? r.it.G : r.it.S, c = r.hor ? ny(r.line) : nx(r.line), v = (r.hor ? pt[1] : pt[0]) - c; return Math.abs(v) < 2 ? 0 : Math.sign(v); };
+    chan.forEach(L => { for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) { const r = L[x], t = L[y]; if (r.it === t.it || !(t.a0 <= r.a1 && r.a0 <= t.a1)) continue;
+        const lo = Math.max(r.a0, t.a0), hi = Math.min(r.a1, t.a1); let vote = 0;   // vote＞0：r を t より小さい位置に
+        for (const endHi of [false, true]) { const e = endHi ? hi : lo, rS = endHi ? r.a1 > e : r.a0 < e, tS = endHi ? t.a1 > e : t.a0 < e;   // その先もまっすぐ続くか
+          const br = rS ? 'S' : beh(r, endHi), bt = tS ? 'S' : beh(t, endHi); if (br === bt) continue;
+          if (br === -1 || bt === 1) vote++; else if (br === 1 || bt === -1) vote--; }
+        if (!vote) continue; const k = (r.hor ? 1 : -1)*r.sg*Math.sign(vote), i = r.it.idx, j = t.it.idx;   // r の進む向きに対して、t が右（＋）か左（−）か
+        rel.set(rk(i, j), (rel.get(rk(i, j)) || 0) + k); const kj = (t.hor ? 1 : -1)*t.sg*(-Math.sign(vote)); rel.set(rk(j, i), (rel.get(rk(j, i)) || 0) + kj); } });
+    chan.forEach(L => { L.forEach(r => { r.ch = L; r.score = 0; });
+      for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) { const r = L[x], t = L[y]; if (r.it === t.it || !(t.a0 <= r.a1 && r.a0 <= t.a1)) continue;
+        const v = rel.get(rk(r.it.idx, t.it.idx)) || 0; if (!v) continue; const rFirst = (r.hor ? 1 : -1)*r.sg*Math.sign(v) > 0;   // t が r の「大きい位置」の側にあるか
+        if (rFirst) { r.score--; t.score++; } else { r.score++; t.score--; } }
+      L.sort((u, v) => u.score - v.score || u.key - v.key || u.it.year - v.it.year); const done = [];
+      L.forEach(r => { let sl = 0; for (const t of done) if (t.a0 <= r.a1 && r.a0 <= t.a1) sl = Math.max(sl, t.slot + 1); r.slot = Math.min(CAP - 1, sl); done.push(r); }); });
+  } else chan.forEach(L => { L.sort((u, v) => u.key - v.key || u.it.year - v.it.year); const taken = SLOTS.map(() => []);
     L.forEach(r => { r.ch = L; const pref = r.key < 0 ? SLOTS : r.key > 0 ? [...SLOTS].reverse() : center; let slot = pref.find(sl => !taken[sl].some(t => t.a0 <= r.a1 && r.a0 <= t.a1)); if (slot === undefined) slot = pref[0];
-      taken[slot].push(r); r.slot = slot; r.off = offOf(slot); }); });
-  // 束を中央に寄せる：通路ごとに、使っている位置の中央が通路の中心に来るようにずらす
-  chan.forEach(L => { const us = [...new Set(L.map(r => r.slot))].sort((u, v) => u - v), sh = Math.round(mid - (us[0] + us.at(-1))/2); if (sh) L.forEach(r => { r.slot += sh; r.off = offOf(r.slot); }); });
+      taken[slot].push(r); r.slot = slot; }); });
+  // 束を中央に寄せる：重なりでつながった線のまとまりごとに、使っている位置の中央が通路の中心に来るようにずらす
+  chan.forEach(L => { const byA = [...L].sort((u, v) => u.a0 - v.a0); let grp = [], mx = -Infinity; const flush = () => { if (!grp.length) return; const lo = Math.min(...grp.map(r => r.slot)), hi = Math.max(...grp.map(r => r.slot)), sh = Math.round(mid - (lo + hi)/2); grp.forEach(r => { r.slot = Math.max(0, Math.min(CAP - 1, r.slot + sh)); r.off = offOf(r.slot); }); grp = []; };
+    byA.forEach(r => { if (r.a0 > mx) flush(); grp.push(r); mx = Math.max(mx, r.a1); }); flush(); });
   const build = it => { const R = it.runs, N = it.nodes, pts = [it.S];
     if (R.length) { const fx = r => r.hor ? null : nx(r.line) + r.off, fy = r => r.hor ? ny(r.line) + r.off : null;
       const c0 = N[0] % cols, r0 = (N[0] - c0)/cols, ck = N.at(-1) % cols, rk = (N.at(-1) - ck)/cols;
@@ -360,7 +383,7 @@ function bundleRoute(moves, B, P) {
       for (let i = 0; i < R.length - 1; i++) { const hRun = R[i].hor ? R[i] : R[i + 1], vRun = R[i].hor ? R[i + 1] : R[i]; pts.push([fx(vRun), fy(hRun)]); }
       const e = R.at(-1); pts.push(e.hor ? [nx(ck), fy(e)] : [fx(e), ny(rk)]); }
     pts.push(it.G); it.pts = pts; return pts; };
-  const live = items.filter(it => it.nodes); live.forEach(build);
+  const live = items.filter(it => it.nodes); live.forEach(build); LASTITEMS = live;
   if (ORDEROPT) {   // 並び順の最適化：1本の位置を変える・2本の位置を入れ替える、のうち交差が減るものを採る（2巡）
     const o = (p, q, r) => Math.sign((q[0] - p[0])*(r[1] - p[1]) - (q[1] - p[1])*(r[0] - p[0]));
     const xOf = it => { let c = 0; const A = it.pts; for (const ot of live) { if (ot === it || ot.col === it.col) continue; const Bq = ot.pts;
@@ -401,6 +424,15 @@ function countCross(Q) { let c = 0; const o = (p, q, r) => Math.sign((q[0] - p[0
 
 // ---- 線路に沿わせる（日本の中の転居）：現在の鉄道網の上の最短経路に沿って線を描く。同じ線路を通る線は、人物ごとに決まった量だけ横にずらして並べる
 // 注意：経路は現在の鉄道網で求めた模式的なもので、当時の路線や実際の移動の経路ではない
+let LASTITEMS = [];
+// 計測：遠回りの比（線の長さ÷出入りの点の間の直線距離）と、交差の内訳（同じ束を通る2本の交差か、別の束どうしの交差か）
+function bundleStats() { const o = (p, q, r) => Math.sign((q[0] - p[0])*(r[1] - p[1]) - (q[1] - p[1])*(r[0] - p[0])), L = LASTITEMS, det = [];
+  L.forEach(it => { const q = it.full || it.pts; let len = 0; for (let k = 1; k < q.length; k++) len += Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1]); const d = Math.hypot(q.at(-1)[0] - q[0][0], q.at(-1)[1] - q[0][1]), mh = Math.abs(q.at(-1)[0] - q[0][0]) + Math.abs(q.at(-1)[1] - q[0][1]); it.ratio = len/Math.max(30, mh); det.push([+(it.ratio).toFixed(2), it.a, it.b, Math.round(len), Math.round(mh)]); });
+  det.sort((u, v) => v[0] - u[0]); const rs = det.map(v => v[0]).sort((u, v) => u - v);
+  let same = 0, diff = 0; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { if (L[i].col === L[j].col) continue; const A = L[i].pts, Bq = L[j].pts; let c = 0;
+      for (let x = 1; x < A.length; x++) for (let y = 1; y < Bq.length; y++) if (o(A[x-1], A[x], Bq[y-1])*o(A[x-1], A[x], Bq[y]) < 0 && o(Bq[y-1], Bq[y], A[x-1])*o(Bq[y-1], Bq[y], A[x]) < 0) c++;
+      if (!c) continue; const share = L[i].runs.some(r => L[j].runs.some(t => t.ch === r.ch && t.a0 <= r.a1 && r.a0 <= t.a1)); if (share) same += c; else diff += c; }
+  return {lines: L.length, detour: {median: rs[Math.floor(rs.length/2)], p90: rs[Math.floor(rs.length*0.9)], max: rs.at(-1), over2: rs.filter(v => v > 2).length, over3: rs.filter(v => v > 3).length}, worst: det.slice(0, 6), crossSameBundle: same, crossOtherBundle: diff}; }
 let RAILMODE = false, RAILN = 0; const RAILMINKM = 30, RAILPITCH = 2.6, COLIDX = Object.fromEntries(META.map((p, i) => [p.c, i]));
 function railRoute([a, b, p1, p2, col, gap, year], B, P, level) { if (a === b) return false;
   { const A = P.vec[a], Bv = P.vec[b]; if (6371*Math.acos(Math.max(-1, Math.min(1, A[0]*Bv[0] + A[1]*Bv[1] + A[2]*Bv[2]))) < RAILMINKM) return false; }   // 近い転居（東京の中など）は線路に沿わせない：枠が線路を覆うため
@@ -454,7 +486,7 @@ const fit = () => PROJ === 'merc' ? Math.max(150, CWp/(2*Math.PI)*0.98) : Math.m
 document.querySelectorAll('button[data-v]').forEach(bt => bt.onclick = () => { const v = VIEWS[bt.dataset.v === 'world' && PROJ === 'merc' ? 'worldM' : bt.dataset.v]; lon0 = v[0]; lat0 = v[1]; RAD = v[2] || fit(); redraw(); });
 window.addEventListener('resize', () => { resize(); redraw(); });
 document.querySelectorAll('input[name=pj]').forEach(r => r.onchange = () => { PROJ = r.value; const v = VIEWS[PROJ === 'merc' ? 'worldM' : 'world']; lon0 = v[0]; lat0 = v[1]; RAD = fit(); redraw(); });
-document.getElementById('oo').onchange = e => { ORDEROPT = e.target.checked; redraw(); }; document.getElementById('al2').onchange = e => { AVOIDLAB = e.target.checked; redraw(); }; document.getElementById('dt').onchange = e => { DETOUR = +e.target.value; redraw(); };
+document.getElementById('po').onchange = e => { PAIRORDER = e.target.checked; redraw(); }; document.getElementById('oo').onchange = e => { ORDEROPT = e.target.checked; redraw(); }; document.getElementById('al2').onchange = e => { AVOIDLAB = e.target.checked; redraw(); }; document.getElementById('dt').onchange = e => { DETOUR = +e.target.value; redraw(); };
 document.getElementById('al').oninput = e => { ALPHA = +e.target.value; document.getElementById('alv').textContent = ALPHA.toFixed(2); settle(); redraw(); }; document.getElementById('lvs').onchange = e => { LEVELSEL = e.target.value; SCROLLY = 0; redraw(); };
 document.getElementById('rl').onchange = e => { RAILMODE = e.target.checked; redraw(); };
 document.getElementById('st').onchange = e => { setStrength(e.target.value); redraw(); };
