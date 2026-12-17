@@ -72,7 +72,7 @@ function clusterData(level, CL) { const base = LV[level]; if (!CL || !Object.key
   const map = a => CL[a] || a, members = {}; Object.keys(base.geo).forEach(a => (members[map(a)] ??= []).push(a));
   const geo = {}; Object.entries(members).forEach(([c, ms]) => { if (ms.length === 1) { geo[c] = base.geo[ms[0]]; return; } let x = 0, y = 0, z = 0; ms.forEach(m => { const v = sph(base.geo[m]); x += v[0]; y += v[1]; z += v[2]; }); const n = Math.hypot(x, y, z); geo[c] = [Math.atan2(y, x)/D2R, Math.asin(z/n)/D2R]; });
   const people = base.people.map(p => { const r = [], gap = [], lab = []; p.r.forEach(([a, st, en], k) => { const u = map(a);
-      if (r.length && r.at(-1)[0] === u && !p.gap[k]) { r.at(-1)[2] = en; return; } r.push([u, st, en]); gap.push(p.gap[k]); lab.push(p.lab ? p.lab[k] : null); }); return {r, gap, lab}; });
+      if (r.length && r.at(-1)[0] === u && !p.gap[k]) { r.at(-1)[2] = en; r.at(-1)[3].push([a, st, en]); return; } r.push([u, st, en, [[a, st, en]]]); gap.push(p.gap[k]); lab.push(p.lab ? p.lab[k] : null); }); return {r, gap, lab}; });
   Object.keys(members).forEach(c => { if (members[c].length === 1) delete members[c]; }); return {people, geo, members}; }
 function prep(level0, CL) { const level = level0, EM = edgeModeNow(), pk = level0 + '|' + RETMODE + '|' + EM + '|' + (CL ? JSON.stringify(CL) : ''); if (PREP[pk]) return PREP[pk];
   const {people, geo, members} = clusterData(level, CL), names = Object.keys(geo), stays = {}, inner = {}, span = {}, over = {};
@@ -82,7 +82,8 @@ function prep(level0, CL) { const level = level0, EM = edgeModeNow(), pk = level
     const out = EM === 'dir' && next && next !== a && geo[next][1] > geo[a][1] ? 'top' : 'bottom';
     const inn = k === 0 ? out : prev === a ? (RETMODE === 'same' ? 'bottom' : 'top') : EM === 'dir' ? (geo[prev][1] > geo[a][1] ? 'top' : 'bottom') : 'top'; return {in: inn, out}; }));
   people.forEach((p, i) => p.r.forEach(([a, s, e], k) => stays[a].push({a, i, s, e, first: k === 0, edgeIn: EDGE[i][k].in})));   // back＝同じ枠へ戻ってきた居住（下の縁から入る）
-  names.forEach(a => { const ev = []; stays[a].forEach(x => { ev.push({t: x.s, type: 'in', x}, {t: x.e, type: 'out', x}); });
+  // 枠の中の配置（Tanahashi & Ma 型）。L＝居住の一覧 → 人物ごとの折れ線 seg、行の範囲、同時にいた期間 o
+  const layout = L => { const ev = []; L.forEach(x => { ev.push({t: x.s, type: 'in', x}, {t: x.e, type: 'out', x}); });
     const times = [...new Set(ev.map(v => v.t))].sort((u, v) => u - v), pos = {}, seg = {}; let lo = 0, hi = 0;
     times.forEach(t => { const pre = {...pos}, outs = ev.filter(v => v.t === t && v.type === 'out'), ins = ev.filter(v => v.t === t && v.type === 'in');
       outs.forEach(({x}) => { if (!(x.i in pos)) return; const y = pos[x.i]; delete pos[x.i]; (seg[x.i] ??= []).push([t, pre[x.i]]);
@@ -92,11 +93,24 @@ function prep(level0, CL) { const level = level0, EM = edgeModeNow(), pk = level
       ins.forEach(({x}) => { const ys = Object.values(pos);
         pos[x.i] = !ys.length ? 0 : x.edgeIn === 'top' ? Math.min(...ys) - 1 : Math.max(...ys) + 1; (seg[x.i] ??= []).push([t, pos[x.i]]); });
       Object.values(pos).forEach(y => { lo = Math.min(lo, y); hi = Math.max(hi, y); }); });
-    inner[a] = seg; span[a] = {lo, hi, h: (hi - lo + 1)*ROW + 14};
-    const o = [], L = stays[a]; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const s = Math.max(L[i].s, L[j].s), e = Math.min(L[i].e, L[j].e); if (s < e) o.push([s, e]); }
-    over[a] = o; });
+    const o = []; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const s2 = Math.max(L[i].s, L[j].s), e2 = Math.min(L[i].e, L[j].e); if (s2 < e2 && L[i].i !== L[j].i) o.push([s2, e2]); }
+    return {seg, lo, hi, o}; };
+  const bands = {};
+  names.forEach(a => {
+    if (!BANDS || !members[a]) { const R = layout(stays[a]); inner[a] = R.seg; span[a] = {lo: R.lo, hi: R.hi, h: (R.hi - R.lo + 1)*ROW + 14}; over[a] = R.o.map(([s2, e2]) => [s2, e2, R.lo, R.hi]); return; }
+    // まとめた枠：元の地域ごとの帯に分ける。帯は北から南の順に上から積む。帯の間の転居は、枠の中の縦の線になる
+    const ms = [...members[a]].sort((u, v) => LV[level].geo[v][1] - LV[level].geo[u][1]), sub = {}; ms.forEach(m => sub[m] = []);
+    people.forEach((p, i) => p.r.forEach(([u, s2, e2, parts], k) => { if (u !== a) return; (parts || [[u, s2, e2]]).forEach(([m, ps, pe], j) => sub[m] && sub[m].push({i, s: ps, e: pe, edgeIn: j === 0 ? EDGE[i][k].in : 'top', k, j})); }));
+    let row = 0; const segAll = {}, bl = [], ov = [];
+    ms.forEach(m => { const R = layout(sub[m]), off = row - R.lo; bl.push({m, r0: row, r1: row + R.hi - R.lo});
+      Object.entries(R.seg).forEach(([i, pts]) => pts.forEach(([t, y]) => (segAll[i] ??= []).push([t, y + off, m])));
+      R.o.forEach(([s2, e2]) => ov.push([s2, e2, row, row + R.hi - R.lo])); row += R.hi - R.lo + 2; });
+    // 人物ごとに、居住の順（帯をまたぐ順）に並べ直す
+    Object.keys(segAll).forEach(i => { const order = []; people[i].r.forEach(([u, s2, e2, parts]) => { if (u === a) (parts || []).forEach(([m, ps, pe]) => order.push([m, ps, pe])); });
+      const out = []; order.forEach(([m, ps, pe]) => segAll[i].filter(([t, y, mm]) => mm === m && t >= ps - 1e-6 && t <= pe + 1e-6).forEach(([t, y]) => out.push([t, y]))); segAll[i] = out; });
+    inner[a] = segAll; span[a] = {lo: 0, hi: row - 2, h: (row - 1)*ROW + 14}; over[a] = ov; bands[a] = bl; });
   const vec = {}; names.forEach(a => vec[a] = sph(geo[a]));
-  return PREP[pk] = {people, geo, names, inner, span, over, vec, EDGE, members}; }
+  return PREP[pk] = {people, geo, names, inner, span, over, vec, EDGE, members, bands}; }
 function sph([lon, lat]) { return [Math.cos(lat*D2R)*Math.cos(lon*D2R), Math.cos(lat*D2R)*Math.sin(lon*D2R), Math.sin(lat*D2R)]; }
 
 // ---- 正射図法
@@ -133,9 +147,9 @@ function landMask() { const ST = 8, cols = Math.ceil(CWp/ST), rows = Math.ceil(C
 // ---- 描画
 // 模式配置（SCHEM）：枠は重ならないように動かすが、動かす向きは実際の位置の南北・東西の順に従う（地理の関係を保つ）。
 // 地図はゆがめない。枠が自分の土地から離れたときは、土地の点と枠を細い線で結ぶ
-let NEAREDGE = true, ALIGNT = false, SCHEM = true, WARPF = null, SCHEMB = null, SCHEMCAP = 24;   // 枠と土地の点のずれの上限（px）。超える枠は近い枠とまとめて置き直す
+let GAPBREAK = true, BANDS = true, NEAREDGE = true, ALIGNT = false, SCHEM = true, WARPF = null, SCHEMB = null, SCHEMCAP = 24;   // 枠と土地の点のずれの上限（px）。超える枠は近い枠とまとめて置き直す
 function schemPlace(P, level) { const B = {}, wide = BUNDLE && !MOVING, mx = wide ? 2*INFL() + CB + 4 : 14, my = wide ? 2*INFL() + CB + 4 : 26;
-  P.names.forEach(a => { const [x, y] = proj(...P.geo[a]); if (x < -3*CWp || x > 4*CWp || y < -3*CHp || y > 4*CHp) return; const h = P.span[a].h; B[a] = {ax: x, ay: y, x: x - W/2, y: y - h/2, w: W, h, lw: 10 + a.length*13}; });
+  P.names.forEach(a => { const [x, y] = proj(...P.geo[a]); if (x < -3*CWp || x > 4*CWp || y < -3*CHp || y > 4*CHp) return; const h = P.span[a].h; B[a] = {ax: x, ay: y, x: x - W/2, y: y - h/2, w: W, h, lw: 10 + (P.bands && P.bands[a] ? Math.max(...P.bands[a].map(d => d.m.length)) : a.length)*13}; });
   const K = Object.keys(B), pad = 12;
   // 枠が自分の土地の点を含む位置へ引き戻す力と、重なる組を方角の順に押し離す力を交互にかける。枠は横に長いので、点が枠の中のどこにあってもよい（ずれ＝点から枠までの距離）
   // 時間軸をそろえる：枠の左端を、点を含む範囲（ax−w+pad〜ax−pad）の中で、共通の位置 X0 にできるだけ近づける。同じ年が同じ x に来るので、転居の線が縦にまっすぐ近くなる
@@ -185,7 +199,7 @@ function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = pre
   // 枠：実際の位置の上に置く。画面の中で重なる枠だけ、少しずらす
   const B = {}, vis = [];
   P.names.forEach(a => { const [x, y, c] = proj(...P.geo[a]); if (c <= 0.02) return; const h = P.span[a].h;
-    B[a] = {ax: x, ay: y, x: x - W/2, y: y - h/2, w: W, h, lw: 10 + a.length*13}; });
+    B[a] = {ax: x, ay: y, x: x - W/2, y: y - h/2, w: W, h, lw: 10 + (P.bands && P.bands[a] ? Math.max(...P.bands[a].map(d => d.m.length)) : a.length)*13, band: !!(P.bands && P.bands[a])}; });
   if (SCHEMB) Object.keys(B).forEach(a => { const s2 = SCHEMB[a]; if (!s2) return; B[a].x = s2.x; B[a].y = s2.y; });   // 地図は正確なまま。枠が土地から離れたときは、土地の点と枠を細い線で結ぶ
   if (AL > 0) { const ord = Object.keys(B).sort((u, v) => P.geo[v][1] - P.geo[u][1]), WF = CWp - 60 - 150; let yy = 40;   // α＝1 の帯：北から南の順、幅は画面いっぱい
     ord.forEach(a => { B[a].sy = yy; yy += B[a].h + 30; }); STACKH = yy + 20; SCROLLY = Math.max(0, Math.min(SCROLLY, Math.max(0, STACKH - CHp)));
@@ -234,26 +248,29 @@ function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = pre
     ctx.strokeStyle = 'rgba(31,78,121,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fillStyle = '#1F4E79'; ctx.fill(); }); });
   // 実際の位置の点と、ずらした枠への短い線
   Object.keys(B).forEach(a => { const b = B[a], x = Math.min(Math.max(b.ax, b.x), b.x + b.w), y = Math.min(Math.max(b.ay, b.y), b.y + b.h);
-    if (AL < 0.05 && Math.hypot(x - b.ax, y - b.ay) > 3) { ctx.strokeStyle = '#1F4E79'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.ax, b.ay); ctx.lineTo(x, y); ctx.stroke(); } });
+    if (AL < 0.05 && !(P.bands && P.bands[a]) && Math.hypot(x - b.ax, y - b.ay) > 3) { ctx.strokeStyle = '#1F4E79'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.ax, b.ay); ctx.lineTo(x, y); ctx.stroke(); } });
   // 枠・目盛り・年
   ctx.font = '9px system-ui,sans-serif';
   Object.keys(B).forEach(a => { const b = B[a]; if (b.x > CWp || b.x + b.w + b.lw < 0 || b.y > CHp || b.y + b.h < -20) return;
     ctx.fillStyle = 'rgba(255,255,255,0.93)'; ctx.strokeStyle = '#333'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#E2E5E9'; P.over[a].forEach(([s, e]) => ctx.fillRect(TX(a, s), b.y + 3, TX(a, e) - TX(a, s), b.h - 6));
+    ctx.fillStyle = '#E2E5E9'; P.over[a].forEach(([s, e, r0, r1]) => { const y0 = r0 === undefined ? b.y + 3 : rowY(a, r0) - ROW/2 + 1, y1 = r1 === undefined ? b.y + b.h - 3 : rowY(a, r1) + ROW/2 - 1; ctx.fillRect(TX(a, s), y0, TX(a, e) - TX(a, s), y1 - y0); });
+    if (P.bands[a]) P.bands[a].forEach((bd, k) => { if (k) { const y = rowY(a, bd.r0) - ROW; ctx.strokeStyle = '#9AA5B1'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.x + 4, y); ctx.lineTo(b.x + b.w - 4, y); ctx.stroke(); } });
     for (let t = Math.ceil(Y0/10)*10; t <= Y1; t += 10) { const x = TX(a, t);
       ctx.strokeStyle = '#ccc'; ctx.lineWidth = 1; ctx.setLineDash([1, 2]); ctx.beginPath(); ctx.moveTo(x, b.y + 2); ctx.lineTo(x, b.y + b.h - 2); ctx.stroke(); ctx.setLineDash([]);
       ctx.strokeStyle = '#888'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x, b.y - 3); ctx.lineTo(x, b.y); ctx.stroke();
       ctx.fillStyle = '#666'; ctx.textAlign = 'center'; ctx.fillText(t, x, b.y - 5); } });
   // 転居の線（大円の曲線）と、枠の中の線
-  const thick = [], dots = [], moves = [];
+  const thick = [], dots = [], moves = [], brk = [];
   P.people.forEach((p, i) => { const col = META[i].c; let prevOut = null, prevA = null, prevOutTop = false;
     p.r.forEach(([a, s, e], k) => { const b = B[a];
       if (b) { const seg = P.inner[a][i], first = seg.find(([t]) => t >= s), pts = [[TX(a, s), rowY(a, first[1])]];
         seg.filter(([t]) => t >= s && t <= e).forEach(([t, kk]) => pts.push([TX(a, t), rowY(a, kk)]));
-        const E = P.EDGE[i][k], head = k ? [[TX(a, s), E.in === 'top' ? b.y : b.y + b.h]] : [], tail = p.r[k + 1] ? [[TX(a, e), E.out === 'top' ? b.y : b.y + b.h]] : [];
-        thick.push({col, pts, head, tail}); if (k === 0) dots.push([col, pts[0]]); if (k === p.r.length - 1) dots.push([col, pts.at(-1)]); }
+        const gIn = GAPBREAK && k && p.gap[k] && p.r[k - 1][0] === a, gOut = GAPBREAK && p.r[k + 1] && p.gap[k + 1] && p.r[k + 1][0] === a;
+        const E = P.EDGE[i][k], head = k && !gIn ? [[TX(a, s), E.in === 'top' ? b.y : b.y + b.h]] : [], tail = p.r[k + 1] && !gOut ? [[TX(a, e), E.out === 'top' ? b.y : b.y + b.h]] : [];
+        thick.push({col, pts, head, tail}); if (k === 0) dots.push([col, pts[0]]); if (k === p.r.length - 1) dots.push([col, pts.at(-1)]);
+        if (gIn) brk.push([col, pts[0]]); if (gOut) brk.push([col, pts.at(-1)]); }
       const E2 = P.EDGE[i][k], inBottom = E2.in === 'bottom';
-      if (k) moves.push([prevA, a, prevOut, b ? [TX(a, s), inBottom ? b.y + b.h : b.y] : null, col, p.gap[k], s, inBottom, prevOutTop, (p.lab && p.lab[k]) || (Math.floor(s) + '年')]);   // 最後は転居のラベル（年、月が分かれば年月）
+      if (k && !(GAPBREAK && p.gap[k] && prevA === a && b)) moves.push([prevA, a, prevOut, b ? [TX(a, s), inBottom ? b.y + b.h : b.y] : null, col, p.gap[k], s, inBottom, prevOutTop, (p.lab && p.lab[k]) || (Math.floor(s) + '年')]);   // 最後は転居のラベル（年、月が分かれば年月）
       prevOut = b ? [TX(a, e), E2.out === 'top' ? b.y : b.y + b.h] : null; prevOutTop = E2.out === 'top'; prevA = a; }); });
   LASTP = []; LASTQ = []; LASTB = B; buildObs(B); let failed = 0;
   SKIP = {offscreen: 0, noEnd: [], noSnap: [], noRoute: []}; NMOVES = moves.length;
@@ -266,11 +283,18 @@ function draw(CL = null, iter = 0) { setProj(); const level = levelOf(), P = pre
     ctx.lineWidth = 2.5; ctx.beginPath(); [...head, pts[0]].forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
     ctx.beginPath(); [pts.at(-1), ...tail].forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
     ctx.lineWidth = 5; ctx.beginPath(); pts.forEach((q, n) => n ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); });
+  brk.forEach(([col, [x, y]]) => { ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); });
   dots.forEach(([col, [x, y]]) => { ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke(); });
   // 枠の名前と実際の位置の点
   ctx.font = 'bold 12px system-ui,sans-serif'; ctx.textAlign = 'left';
-  Object.keys(B).forEach(a => { const b = B[a]; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.strokeText(a, b.x + b.w + 5, b.y + b.h/2 + 4); ctx.fillStyle = '#1F4E79'; ctx.fillText(a, b.x + b.w + 5, b.y + b.h/2 + 4);
-    if (AL < 0.05) { ctx.beginPath(); ctx.arc(b.ax, b.ay, 3.5, 0, 7); ctx.fillStyle = '#1F4E79'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke(); } });
+  const lab = (t, x, y) => { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.strokeText(t, x, y); ctx.fillStyle = '#1F4E79'; ctx.fillText(t, x, y); };
+  const pt = (x, y) => { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fillStyle = '#1F4E79'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke(); };
+  Object.keys(B).forEach(a => { const b = B[a], bd = P.bands && P.bands[a];
+    if (!bd) { lab(a, b.x + b.w + 5, b.y + b.h/2 + 4); if (AL < 0.05) pt(b.ax, b.ay); return; }
+    bd.forEach(({m, r0, r1}) => { const yc = (rowY(a, r0) + rowY(a, r1))/2; lab(m, b.x + b.w + 5, yc + 4);
+      if (AL < 0.05) { const [x, y, c] = proj(...LV[level].geo[m]); if (c <= 0) return; const ty = Math.min(Math.max(y, rowY(a, r0) - ROW/2), rowY(a, r1) + ROW/2), tx = Math.min(Math.max(x, b.x), b.x + b.w);
+        if (Math.hypot(tx - x, ty - y) > 3) { ctx.strokeStyle = '#1F4E79'; ctx.lineWidth = 0.8; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.setLineDash([]); }
+        pt(x, y); ctx.font = '10px system-ui,sans-serif'; lab(m, x + 5, y - 4); ctx.font = 'bold 12px system-ui,sans-serif'; } }); });
   { const k = pxPerKm(), nice = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(v => v*k >= 70) || 5000, L = nice*k, x1 = CWp - 20, y1 = CHp - 16;   // 縮尺（画面中央の緯度での長さ）
     ctx.strokeStyle = '#333'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x1 - L, y1 - 5); ctx.lineTo(x1 - L, y1); ctx.lineTo(x1, y1); ctx.lineTo(x1, y1 - 5); ctx.stroke();
     ctx.font = '12px system-ui,sans-serif'; ctx.fillStyle = '#333'; ctx.textAlign = 'right'; ctx.fillText(`${nice} km（画面の横幅は約 ${Math.round(CWp/k).toLocaleString()} km）`, x1, y1 - 9); ctx.textAlign = 'left'; }
@@ -292,7 +316,7 @@ function buildObs(B) { GWn = Math.ceil((CWp + 2*GM)/CG) + 1; GHn = Math.ceil((CH
   if (OBS.length !== n) { OBS = new Uint8Array(n); USEDG = new Uint8Array(n); GB_ = new Float32Array(n); GP_ = new Int32Array(n); GS_ = new Uint32Array(n); GGEN = 0; } else { OBS.fill(0); USEDG.fill(0); }
   const fill = (x0, x1, y0, y1) => { const c0 = Math.max(0, Math.ceil((x0 + GM)/CG)), c1 = Math.min(GWn - 1, Math.floor((x1 + GM)/CG)), r0 = Math.max(0, Math.ceil((y0 + GM)/CG)), r1 = Math.min(GHn - 1, Math.floor((y1 + GM)/CG));
     for (let r = r0; r <= r1; r++) if (c1 >= c0) OBS.fill(1, r*GWn + c0, r*GWn + c1 + 1); };
-  Object.keys(B).forEach(a => { const b = B[a]; fill(b.x - 5, b.x + b.w + 5, b.y - 7, b.y + b.h + 7); fill(b.x + b.w, b.x + b.w + b.lw, b.y + b.h/2 - 10, b.y + b.h/2 + 8); }); }
+  Object.keys(B).forEach(a => { const b = B[a]; fill(b.x - 5, b.x + b.w + 5, b.y - 7, b.y + b.h + 7); fill(b.x + b.w, b.x + b.w + b.lw, b.band ? b.y - 2 : b.y + b.h/2 - 10, b.band ? b.y + b.h + 2 : b.y + b.h/2 + 8); }); }
 const blockedAt = (x, y) => { const c = gcx(x), r = gcy(y); return c < 0 || r < 0 || c >= GWn || r >= GHn || OBS[r*GWn + c] === 1; };
 function los(p, q) { const L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.ceil(L/4));
   for (let k = 0; k <= n; k++) if (blockedAt(p[0] + (q[0] - p[0])*k/n, p[1] + (q[1] - p[1])*k/n)) return false; return true; }
@@ -378,7 +402,7 @@ function bundleRoute(moves, B, P) {
   const cols = Math.ceil((CWp + 2*GM)/CB) + 1, rows = Math.ceil((CHp + 2*GM)/CB) + 1, n = cols*rows, obs = new Uint8Array(n), nx = c => c*CB - GM, ny = r => r*CB - GM;
   const fill = (x0, x1, y0, y1) => { for (let r = Math.max(0, Math.ceil((y0 + GM)/CB)); r <= Math.min(rows - 1, Math.floor((y1 + GM)/CB)); r++) for (let c = Math.max(0, Math.ceil((x0 + GM)/CB)); c <= Math.min(cols - 1, Math.floor((x1 + GM)/CB)); c++) obs[r*cols + c] = 1; };
   const LABH = AVOIDLAB ? 16 : 0;   // 枠の上の年の数字の帯の高さ
-  Object.keys(B).forEach(a => { const b = B[a]; fill(b.x - INFL(), b.x + b.w + INFL(), b.y - INFL() - LABH, b.y + b.h + INFL()); fill(b.x + b.w, b.x + b.w + b.lw + 6, b.y + b.h/2 - 14, b.y + b.h/2 + 12); });
+  Object.keys(B).forEach(a => { const b = B[a]; fill(b.x - INFL(), b.x + b.w + INFL(), b.y - INFL() - LABH, b.y + b.h + INFL()); fill(b.x + b.w, b.x + b.w + b.lw + 6, b.band ? b.y - 4 : b.y + b.h/2 - 14, b.band ? b.y + b.h + 4 : b.y + b.h/2 + 12); });
   const FC = FCOVERRIDE ?? frameCostA(), AK = alphaNow(), NR = Math.floor(CAP*PITCH/2/CB + 0.3);
   const snap = (pt, wantDown) => { let best = -1, bd = Infinity; const c0 = Math.round((pt[0] + GM)/CB), r0 = Math.round((pt[1] + GM)/CB);
     for (let r = r0 - 6; r <= r0 + 6; r++) for (let c = c0 - 6; c <= c0 + 6; c++) { if (r < 0 || c < 0 || r >= rows || c >= cols || (obs[r*cols + c] && FC === Infinity)) continue;
