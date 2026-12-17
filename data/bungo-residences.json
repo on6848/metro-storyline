@@ -1169,6 +1169,345 @@
      "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
     }
    ]
+  },
+  {
+   "name": "太宰治",
+   "stays": [
+    {
+     "area": "東京外",
+     "detail": "青森県北津軽郡金木村（生家。現・五所川原市金木町）",
+     "start": 1909,
+     "end": 1923,
+     "start_note": "明治42年6月19日出生",
+     "end_note": "1923年、青森中学入学のため青森市の下宿先へ移る",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx",
+     "confidence": "出典1件",
+     "town_lat": 40.92058,
+     "town_lon": 140.55191,
+     "town_source": "国土地理院 住所検索APIで現在の町（五所川原市金木町）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "青森市（県立青森中学校。下宿）",
+     "start": 1923,
+     "end": 1927,
+     "start_note": "大正12年（Wikipediaは4月）",
+     "end_note": "1927年、中学4年修了",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 40.82264,
+     "town_lon": 140.74696,
+     "town_source": "国土地理院 住所検索APIで青森市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "弘前市（官立弘前高等学校。藤田家に下宿）",
+     "start": 1927,
+     "end": 1930,
+     "start_note": "昭和2年4月",
+     "end_note": "昭和5年3月",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 40.6031,
+     "town_lon": 140.46403,
+     "town_source": "国土地理院 住所検索APIで弘前市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "戸塚町大字諏訪250【常盤館】",
+     "start": 1930,
+     "end": 1930,
+     "start_note": "昭和5年4月（東京帝大仏文科入学）",
+     "end_note": "同年11月",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "柏木",
+     "detail": "淀橋町大字柏木",
+     "start": 1932,
+     "end": 1932,
+     "start_note": "昭和7年3月",
+     "end_note": "同年6月",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "天沼",
+     "detail": "杉並区天沼（現・本天沼2丁目、稲荷神社東隣）。東京日日新聞の記者 飛島定城の一家と同居",
+     "start": 1933,
+     "end": 1933,
+     "start_note": "昭和8年2月",
+     "end_note": "同年5月に天沼3丁目へ",
+     "source": "すぎなみ学倶楽部（杉並区産業振興センター観光係の区民参加型情報サイト）「太宰治の足跡をたどる荻窪散歩」（萩原茂『太宰治 青春の終焉』を参考と明記） https://www.suginamigaku.org/2023/06/dazai-sanpo.html",
+     "confidence": "出典1件",
+     "town_lat": 35.71407,
+     "town_lon": 139.62642,
+     "town_source": "国土地理院 住所検索APIで現在の町（杉並区本天沼二丁目）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "天沼",
+     "detail": "杉並区天沼（現・天沼3丁目、杉並区立荻窪北第一自転車駐車場あたり）",
+     "start": 1933,
+     "end": 1935,
+     "start_note": "昭和8年5月",
+     "end_note": "昭和10年6月（船橋市の資料は7月1日に天沼から船橋へ転居と書く）",
+     "source": "すぎなみ学倶楽部（杉並区産業振興センター観光係の区民参加型情報サイト）「太宰治の足跡をたどる荻窪散歩」（萩原茂『太宰治 青春の終焉』を参考と明記） https://www.suginamigaku.org/2023/06/dazai-sanpo.html ／ 船橋市教育委員会文化課「太宰治と船橋」（令和4年9月） https://www.city.funabashi.lg.jp/gakushu/0005/p060240_d/fil/dazaiosamu_funabashi.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.70805,
+     "town_lon": 139.61938,
+     "town_source": "国土地理院 住所検索APIで現在の町（杉並区天沼三丁目）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "船橋",
+     "detail": "千葉県東葛飾郡船橋町五日市本宿1928番地（現・船橋市宮本1-12-9）の新築の借家",
+     "start": 1935,
+     "end": 1936,
+     "start_note": "昭和10年7月1日",
+     "end_note": "昭和11年10月13日に東京板橋の病院（武蔵野病院）に入院",
+     "source": "船橋市教育委員会文化課「太宰治と船橋」（令和4年9月） https://www.city.funabashi.lg.jp/gakushu/0005/p060240_d/fil/dazaiosamu_funabashi.pdf",
+     "confidence": "出典1件",
+     "town_lat": 35.69881,
+     "town_lon": 139.9921,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "天沼",
+     "detail": "照山荘アパート（3日間）、ついで碧雲荘（天沼3丁目、現・ウェルファーム杉並の敷地内）",
+     "start": 1936,
+     "end": 1937,
+     "start_note": "昭和11年11月12日に照山荘、11月15日に碧雲荘",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "すぎなみ学倶楽部（杉並区産業振興センター観光係の区民参加型情報サイト）「太宰治の足跡をたどる荻窪散歩」（萩原茂『太宰治 青春の終焉』を参考と明記） https://www.suginamigaku.org/2023/06/dazai-sanpo.html",
+     "confidence": "出典1件",
+     "town_lat": 35.70805,
+     "town_lon": 139.61938,
+     "town_source": "国土地理院 住所検索APIで現在の町（杉並区天沼三丁目）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "天沼",
+     "detail": "鎌滝方（天沼3丁目）",
+     "start": 1937,
+     "end": 1938,
+     "start_note": "昭和12年6月（Wikipediaは6月21日、井伏鱒二の斡旋）",
+     "end_note": "昭和13年9月",
+     "note": "すぎなみ学倶楽部は天沼3丁目、Wikipediaは天沼1丁目と書く（旧町名と現町名の違いの可能性があるが未確認）",
+     "source": "すぎなみ学倶楽部（杉並区産業振興センター観光係の区民参加型情報サイト）「太宰治の足跡をたどる荻窪散歩」（萩原茂『太宰治 青春の終焉』を参考と明記） https://www.suginamigaku.org/2023/06/dazai-sanpo.html ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "食い違いあり",
+     "town_lat": 35.70805,
+     "town_lon": 139.61938,
+     "town_source": "国土地理院 住所検索APIで現在の町（杉並区天沼三丁目）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "山梨県南都留郡河口村 御坂峠の天下茶屋（現・富士河口湖町）",
+     "start": 1938,
+     "end": 1938,
+     "start_note": "昭和13年9月、井伏鱒二の勧めで約2か月滞在",
+     "end_note": "同年11月、甲府へ転居",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx",
+     "confidence": "出典1件",
+     "town_lat": 35.49722,
+     "town_lon": 138.75501,
+     "town_source": "国土地理院 住所検索APIで富士河口湖町の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "甲府市（1939年1月の結婚後は御崎町で新婚生活）",
+     "start": 1938,
+     "end": 1939,
+     "start_note": "昭和13年11月",
+     "end_note": "昭和14年9月、三鷹へ",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 35.66223,
+     "town_lon": 138.5683,
+     "town_source": "国土地理院 住所検索APIで甲府市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "三鷹",
+     "detail": "東京府北多摩郡三鷹村下連雀の新築の借家",
+     "start": 1939,
+     "end": 1945,
+     "start_note": "昭和14年9月（Wikipediaは9月1日）",
+     "end_note": "昭和20年4月、甲府の石原家に疎開",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 三鷹市「広報みたか」2019年9月1日号1面（「昭和14（1939）年から家族と下連雀に暮らし、疎開期間を除く7年半」） https://www.city.mitaka.lg.jp/koho/2019/20190901/01.pdf ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 35.69524,
+     "town_lon": 139.57016,
+     "town_source": "国土地理院 住所検索APIで現在の町（三鷹市下連雀）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "甲府市（妻の実家 石原家に疎開）",
+     "start": 1945,
+     "end": 1945,
+     "start_note": "昭和20年4月（Wikipediaは妻子を3月・4月に疎開）",
+     "end_note": "同年7月、石原家が焼失し金木へ",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 35.66223,
+     "town_lon": 138.5683,
+     "town_source": "国土地理院 住所検索APIで甲府市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "青森県北津軽郡金木町（生家に再疎開）",
+     "start": 1945,
+     "end": 1946,
+     "start_note": "昭和20年7月",
+     "end_note": "昭和21年11月（Wikipediaは11月14日に三鷹へ帰る）",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 40.92058,
+     "town_lon": 140.55191,
+     "town_source": "国土地理院 住所検索APIで現在の町（五所川原市金木町）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "三鷹",
+     "detail": "三鷹町下連雀の自宅",
+     "start": 1946,
+     "end": 1948,
+     "start_note": "昭和21年11月",
+     "end_note": "昭和23年6月13日、玉川上水で入水",
+     "source": "青森県近代文学館「太宰治（だざい・おさむ）☆常設展示作家」（生涯・ゆかりの場所・年譜） https://www.plib.pref.aomori.lg.jp/bungakukan/uploads/5dbd01775f931.docx ／ 三鷹市「広報みたか」2019年9月1日号1面（「昭和14（1939）年から家族と下連雀に暮らし、疎開期間を除く7年半」） https://www.city.mitaka.lg.jp/koho/2019/20190901/01.pdf ／ 日本語版Wikipedia「太宰治」（記事に脚注あり。天沼・甲府・三鷹への転居の文には脚注なし） https://ja.wikipedia.org/wiki/太宰治",
+     "confidence": "確認済み",
+     "town_lat": 35.69524,
+     "town_lon": 139.57016,
+     "town_source": "国土地理院 住所検索APIで現在の町（三鷹市下連雀）の町全体の代表点を変換。旧番地の位置ではない"
+    }
+   ]
+  },
+  {
+   "name": "宮沢賢治",
+   "stays": [
+    {
+     "area": "東京外",
+     "detail": "岩手県稗貫郡花巻川口町（生家。現・花巻市）",
+     "start": 1896,
+     "end": 1909,
+     "start_note": "明治29年8月出生",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治",
+     "confidence": "出典1件",
+     "town_lat": 39.38861,
+     "town_lon": 141.1169,
+     "town_source": "国土地理院 住所検索APIで花巻市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "盛岡市（盛岡中学校の寄宿舎「自彊寮」、1913年から北山の清養院に下宿）",
+     "start": 1909,
+     "end": 1914,
+     "start_note": "明治42年4月",
+     "end_note": "1914年3月卒業。4〜5月は盛岡の岩手病院に入院",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治 ／ 田中毎実「里を二重視する自我――宮澤賢治――」『武庫川女子大学学校教育センター紀要』第6号（2021）の上京の年表 https://mukogawa.repo.nii.ac.jp/record/2144/files/P003-025.pdf",
+     "confidence": "確認済み",
+     "town_lat": 39.70207,
+     "town_lon": 141.15446,
+     "town_source": "国土地理院 住所検索APIで盛岡市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "花巻（実家で店番・養蚕の手伝い）",
+     "start": 1914,
+     "end": 1915,
+     "start_note": "1914年5月末の退院後",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治",
+     "confidence": "出典1件",
+     "town_lat": 39.38861,
+     "town_lon": 141.1169,
+     "town_source": "国土地理院 住所検索APIで花巻市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "盛岡市（盛岡高等農林学校の寄宿舎「自啓寮」）",
+     "start": 1915,
+     "end": 1918,
+     "start_note": "大正4年4月",
+     "end_note": "1918年3月15日卒業。研究生（1920年5月まで）の間の住まいは未確認",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治 ／ 田中毎実「里を二重視する自我――宮澤賢治――」『武庫川女子大学学校教育センター紀要』第6号（2021）の上京の年表 https://mukogawa.repo.nii.ac.jp/record/2144/files/P003-025.pdf",
+     "confidence": "確認済み",
+     "town_lat": 39.70207,
+     "town_lon": 141.15446,
+     "town_source": "国土地理院 住所検索APIで盛岡市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "小石川",
+     "detail": "旅館「雲台館」（東大医学部附属病院小石川分院の近く）。妹トシの看病",
+     "start": 1918,
+     "end": 1919,
+     "start_note": "大正7年12月",
+     "end_note": "1919年3月、退院したトシと花巻へ",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治 ／ 田中毎実「里を二重視する自我――宮澤賢治――」『武庫川女子大学学校教育センター紀要』第6号（2021）の上京の年表 https://mukogawa.repo.nii.ac.jp/record/2144/files/P003-025.pdf",
+     "confidence": "確認済み"
+    },
+    {
+     "area": "東京外",
+     "detail": "花巻（実家で家業を手伝う）",
+     "start": 1919,
+     "end": 1921,
+     "start_note": "1919年3月",
+     "end_note": "1921年1月23日に上京",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治",
+     "confidence": "出典1件",
+     "town_lat": 39.38861,
+     "town_lon": 141.1169,
+     "town_source": "国土地理院 住所検索APIで花巻市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷菊坂町75番地（現・本郷4-35-4）の二軒長屋に間借り。上京直後は父の知人 小林六太郎家（場所は未確認）に寄宿",
+     "start": 1921,
+     "end": 1921,
+     "start_note": "大正10年1月",
+     "end_note": "文京区は8月、紀要の年表は9月、Wikipediaは8月中旬〜9月初旬（新校本年譜による）に帰花",
+     "source": "文京区「文京ゆかりの文人 宮沢賢治」 https://www.city.bunkyo.lg.jp/b014/p003911.html ／ 日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治 ／ 田中毎実「里を二重視する自我――宮澤賢治――」『武庫川女子大学学校教育センター紀要』第6号（2021）の上京の年表 https://mukogawa.repo.nii.ac.jp/record/2144/files/P003-025.pdf",
+     "confidence": "食い違いあり",
+     "town_lat": 35.70951,
+     "town_lon": 139.75653,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "花巻（稗貫農学校・花巻農学校教諭、1926年4月から下根子桜で独居、1928年8月から実家で療養）",
+     "start": 1921,
+     "end": 1931,
+     "start_note": "1921年8〜9月",
+     "end_note": "1931年9月に上京。1926年12月2日〜年末と1928年6月にも上京・伊豆大島へ行ったが、宿と場所は出典で未確認のため stay に入れていない",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治 ／ 田中毎実「里を二重視する自我――宮澤賢治――」『武庫川女子大学学校教育センター紀要』第6号（2021）の上京の年表 https://mukogawa.repo.nii.ac.jp/record/2144/files/P003-025.pdf",
+     "confidence": "確認済み",
+     "town_lat": 39.38861,
+     "town_lon": 141.1169,
+     "town_source": "国土地理院 住所検索APIで花巻市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    },
+    {
+     "area": "神田",
+     "detail": "神田駿河台の旅館「八幡館」（高熱で倒れ遺書を書く）",
+     "start": 1931,
+     "end": 1931,
+     "start_note": "昭和6年9月20日",
+     "end_note": "9月28日に帰花",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治 ／ 田中毎実「里を二重視する自我――宮澤賢治――」『武庫川女子大学学校教育センター紀要』第6号（2021）の上京の年表 https://mukogawa.repo.nii.ac.jp/record/2144/files/P003-025.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.698,
+     "town_lon": 139.76244,
+     "town_source": "国土地理院 住所検索APIで現在の町（千代田区神田駿河台）の町全体の代表点を変換。旧番地の位置ではない"
+    },
+    {
+     "area": "東京外",
+     "detail": "花巻（実家で療養）",
+     "start": 1931,
+     "end": 1933,
+     "start_note": "1931年9月28日",
+     "end_note": "1933年9月21日没",
+     "source": "日本語版Wikipedia「宮沢賢治」（記事に脚注あり） https://ja.wikipedia.org/wiki/宮沢賢治",
+     "confidence": "出典1件",
+     "town_lat": 39.38861,
+     "town_lon": 141.1169,
+     "town_source": "国土地理院 住所検索APIで花巻市の代表点（市役所・町役場の位置）を変換。居住地の位置ではない"
+    }
+   ]
   }
  ],
  "areas": {
@@ -1279,6 +1618,30 @@
    "lon": 139.72965,
    "ward_now": "大田区",
    "source": "大田区大森北の町の代表点。「大森谷中」の現在地は未確認の置き値"
+  },
+  "柏木": {
+   "lat": 35.69949,
+   "lon": 139.69388,
+   "ward_now": "新宿区",
+   "source": "新宿区北新宿の町の代表点（国土地理院 住所検索API）。旧淀橋町大字柏木と現在の町の対応は未確認の置き値"
+  },
+  "天沼": {
+   "lat": 35.70805,
+   "lon": 139.61938,
+   "ward_now": "杉並区",
+   "source": "杉並区天沼三丁目の町の代表点（国土地理院 住所検索API）。本天沼を含む"
+  },
+  "三鷹": {
+   "lat": 35.69524,
+   "lon": 139.57016,
+   "ward_now": "三鷹市",
+   "source": "三鷹市下連雀の町の代表点（国土地理院 住所検索API）"
+  },
+  "船橋": {
+   "lat": 35.69872,
+   "lon": 139.99199,
+   "ward_now": "千葉県船橋市",
+   "source": "船橋市宮本一丁目の町の代表点（国土地理院 住所検索API）。東京府外だが近郊のため地域として置く"
   },
   "東京外": {
    "lat": null,
@@ -1702,7 +2065,7 @@
   }
  ],
  "meta": {
-  "period": "おおむね1885〜1930年",
+  "period": "おおむね1885〜1948年",
   "note": "stays の start/end は西暦年。null は出典で確認できない（未確認）。end_basis がある stay は、出典に転出の記載がなく次の居住の開始で終了を置いたもの",
   "built": "2026-12-17"
  }
