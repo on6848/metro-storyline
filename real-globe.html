@@ -187,6 +187,7 @@ function draw() { setProj(); const level = levelOf(), P = prep(level); document.
       if (k) { const back = RETMODE === 'same' && prevA === a; moves.push([prevA, a, prevOut, b ? [TX(a, s), back ? b.y + b.h : b.y] : null, col, p.gap[k], s, back]); }
       prevOut = b ? [TX(a, e), b.y + b.h] : null; prevA = a; }); });
   LASTP = []; LASTQ = []; LASTB = B; buildObs(B); let failed = 0;
+  SKIP = {offscreen: 0, noEnd: [], noSnap: [], noRoute: []}; NMOVES = moves.length;
   let rest = moves; RAILN = 0;
   if (PROJ === 'merc' && RAILMODE && AL === 0 && !MOVING && RAIL.paths[level]) { rest = []; moves.forEach(m => { if (railRoute(m, B, P, level)) RAILN++; else rest.push(m); }); }
   if (PROJ === 'merc' && ((BUNDLE && !MOVING) || AL > 0)) failed = bundleRoute(rest, B, P); else rest.forEach(m => { if (!move(m[0], m[1], m[2], m[3], m[4], m[5], P, m[7])) failed++; });
@@ -243,11 +244,15 @@ function route(S, G) { const sx = gcx(S[0]), sy = gcy(S[1]), tx = gcx(G[0]), ty 
       const ng = g + (d < 4 ? 1 : 1.4142) + USEDG[k]*1.2;
       if (GS_[k] !== GGEN || ng < GB_[k]) { GS_[k] = GGEN; GB_[k] = ng; GP_[k] = kk; gpush(ng + h(nx, ny), k); } } }
   return null; }
+// 2点 qa→qb を結ぶ直線を、画面と周りの余白の範囲で切り取り、10px ごとの点を返す（相手の枠が遠くても、画面の中の点を必ず取る）
+function clipSamples(qa, qb) { const x0 = -GM + CG + 1, x1 = CWp + GM - CG - 1, y0 = -GM + CG + 1, y1 = CHp + GM - CG - 1, dx = qb[0] - qa[0], dy = qb[1] - qa[1]; let t0 = 0, t1 = 1;
+  for (const [p, q] of [[-dx, qa[0] - x0], [dx, x1 - qa[0]], [-dy, qa[1] - y0], [dy, y1 - qa[1]]]) { if (p === 0) { if (q < 0) return []; continue; } const r = q/p; if (p < 0) { if (r > t1) return []; if (r > t0) t0 = r; } else { if (r < t0) return []; if (r < t1) t1 = r; } }
+  const L = Math.hypot(dx, dy)*(t1 - t0), n = Math.max(1, Math.min(600, Math.ceil(L/10))), out = []; for (let k = 0; k <= n; k++) { const t = t0 + (t1 - t0)*k/n; out.push([qa[0] + dx*t, qa[1] + dy*t]); } return out; }
 // 転居の線：旧居 a の出口 p1（枠の下の縁）から新居 b の入口 p2（枠の上の縁）へ。描けたら true
 function move(a, b, p1, p2, col, gap, P, back) {
   // 大円を等分して写した点（見える部分だけ）
   let arcs = [];
-  if (a !== b && PROJ === 'merc') { const qa = proj(...P.geo[a]), qb = proj(...P.geo[b]), cur = []; for (let k = 0; k <= 24; k++) cur.push([qa[0] + (qb[0] - qa[0])*k/24, qa[1] + (qb[1] - qa[1])*k/24]); arcs.push(cur); }
+  if (a !== b && PROJ === 'merc') { const cur = clipSamples(p1 || proj(...P.geo[a]), p2 || proj(...P.geo[b])); if (cur.length > 1) arcs.push(cur); }
   else if (a !== b) { const A = P.vec[a], Bv = P.vec[b], w = Math.acos(Math.max(-1, Math.min(1, A[0]*Bv[0] + A[1]*Bv[1] + A[2]*Bv[2]))), sw = Math.sin(w) || 1;
     const n = Math.max(12, Math.min(200, Math.ceil(w/(1.5*D2R)))); let cur = [];
     for (let k = 0; k <= n; k++) { const t = k/n, sa = w < 1e-9 ? 1 - t : Math.sin((1 - t)*w)/sw, sb = w < 1e-9 ? t : Math.sin(t*w)/sw;
@@ -259,7 +264,8 @@ function move(a, b, p1, p2, col, gap, P, back) {
   const flat = arcs.flat().filter(v => inGrid(v) && !blockedAt(v[0], v[1]));   // 枠の中に入る点は、出発点・到着点にしない
   const S = on1 ? [p1[0], p1[1] + 12] : flat[0], G = on2 ? [p2[0], p2[1] + (back ? 12 : -12)] : flat.at(-1);
   if ((on1 && blockedAt(S[0], S[1])) || (on2 && blockedAt(G[0], G[1]))) return false;   // 出入りの点がほかの枠に入るときは描かない（枠をずらす処理で通常は起きない）
-  if (!S || !G || (!on1 && !on2 && flat.length < 2)) return true;   // 画面に入らない線
+  if (!S || !G) return !(on1 || on2);   // 両方の枠が画面の外なら描かない（数えない）。片方の枠が画面にあるのに出口が見つからないときは「描けなかった線」に数える
+  if (!on1 && !on2 && flat.length < 2) return true;
   // まず大円の曲線（両端を出入りの点に合わせてずらす）。障害物に当たらなければそのまま使う
   let path = null;
   if (a !== b && arcs.length === 1 && arcs[0].length > 1) { const q = arcs[0], d1 = on1 ? [S[0] - q[0][0], S[1] - q[0][1]] : [0, 0], d2 = on2 ? [G[0] - q.at(-1)[0], G[1] - q.at(-1)[1]] : [0, 0];
@@ -311,13 +317,14 @@ function bundleRoute(moves, B, P) {
       if (d < bd && (FC !== Infinity || los(pt, [nx(c), ny(r)]))) { bd = d; best = r*cols + c; } } return best; };
   // 出発点・到着点
   const items = []; let failed = 0;
-  moves.forEach(([a, b, p1, p2, col, gap, year, back]) => { const on1 = p1 && inGrid(p1), on2 = p2 && inGrid(p2); let flat = [];
+  const fb = [];   // 束ねる経路が作れなかった線（あとで、束ねない描き方で描く）
+  moves.forEach(mv => { const [a, b, p1, p2, col, gap, year, back] = mv, on1 = p1 && inGrid(p1), on2 = p2 && inGrid(p2); let flat = [];
     if (a !== b) { const qa = p1 || proj(...P.geo[a]), qb = p2 || proj(...P.geo[b]);   // 画面の外の枠へ向かう線は、枠の出入りの点（α で動いた後の位置）へ向かう直線が画面に入る点を端にする
-      for (let k = 0; k <= 40; k++) { const v = [qa[0] + (qb[0] - qa[0])*k/40, qa[1] + (qb[1] - qa[1])*k/40]; if (inGrid(v) && (FC !== Infinity || !blockedAt(v[0], v[1]))) flat.push(v); } }
+      flat = clipSamples(qa, qb).filter(v => inGrid(v) && (FC !== Infinity || !blockedAt(v[0], v[1]))); }
     const S = on1 ? [p1[0], p1[1] + 12] : flat[0], G = on2 ? (back ? [p2[0], p2[1] + 12] : [p2[0], p2[1] - 12 - (AVOIDLAB ? 10 : 0)]) : flat.at(-1);   // 年の数字をよけるときは、上の縁の出入りの点を数字の帯の上まで離す
-    if (!S || !G || (!on1 && !on2 && flat.length < 2)) return;
-    const s = snap(S, on1 ? 1 : 0), g = snap(G, on2 ? (back ? 1 : -1) : 0); if (s < 0 || g < 0) { failed++; return; }
-    items.push({a, b, p1: on1 ? p1 : null, p2: on2 ? p2 : null, col, gap, year, S, G, s, g, len: Math.abs(S[0] - G[0]) + Math.abs(S[1] - G[1]), marks: [], nodes: null}); });
+    if (!S || !G || (!on1 && !on2 && flat.length < 2)) { if (on1 || on2) { SKIP.noEnd.push([a, b]); fb.push(mv); } else SKIP.offscreen++; return; }
+    const s = snap(S, on1 ? 1 : 0), g = snap(G, on2 ? (back ? 1 : -1) : 0); if (s < 0 || g < 0) { fb.push(mv); SKIP.noSnap.push([a, b, s < 0 ? '出る側' : '入る側']); return; }
+    items.push({mv, a, b, p1: on1 ? p1 : null, p2: on2 ? p2 : null, col, gap, year, S, G, s, g, len: Math.abs(S[0] - G[0]) + Math.abs(S[1] - G[1]), marks: [], nodes: null}); });
   const useH = new Array(n), useV = new Array(n), DX = [1, -1, 0, 0], DY = [0, 0, 1, -1];
   const compat = (arr, y) => { if (!arr) return false; for (const v of arr) if (TDELTA < 0 || Math.abs(v - y) <= TDELTA) return true; return false; };
   const best = new Float32Array(n*4), prev = new Int32Array(n*4), stamp = new Uint32Array(n*4); let gen = 0;
@@ -344,7 +351,7 @@ function bundleRoute(moves, B, P) {
     if (it.nodes) mark(it, 1); });
   // 通路の中の並び順と間隔
   const chan = new Map();
-  items.forEach(it => { if (!it.nodes) { failed++; return; } const N = it.nodes, runs = []; let i0 = 0;
+  items.forEach(it => { if (!it.nodes) { fb.push(it.mv); SKIP.noRoute.push([it.a, it.b]); return; } const N = it.nodes, runs = []; let i0 = 0;
     for (let k = 1; k < N.length; k++) { const hor = Math.abs(N[k] - N[k-1]) === 1, last = k === N.length - 1, nextHor = last ? null : Math.abs(N[k+1] - N[k]) === 1;
       if (last || nextHor !== hor) { const c0 = N[i0] % cols, r0 = (N[i0] - c0)/cols, c1 = N[k] % cols, r1 = (N[k] - c1)/cols;
         runs.push({hor, line: hor ? r0 : c0, a0: hor ? Math.min(c0, c1) : Math.min(r0, r1), a1: hor ? Math.max(c0, c1) : Math.max(r0, r1), sg: hor ? Math.sign(c1 - c0) : Math.sign(r1 - r0), off: 0, it}); i0 = k; } }
@@ -421,7 +428,8 @@ function bundleRoute(moves, B, P) {
     const q = [pts[0]]; for (let k = 1; k < pts.length - 1; k++) { const a = pts[k - 1], b = pts[k], c = pts[k + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), r = Math.min(7, l1/2, l2/2);
       if (r < 0.5) { q.push(b); continue; } q.push([b[0] - (b[0] - a[0])/l1*r, b[1] - (b[1] - a[1])/l1*r], [b[0] + (c[0] - b[0])/l2*r, b[1] + (c[1] - b[1])/l2*r]); } q.push(pts.at(-1));
     LASTP.push(q); const full = [...(it.p1 ? [it.p1] : []), ...q, ...(it.p2 ? [it.p2] : [])]; LASTQ.push([it.col, full]); it.full = full; });
-  live.forEach(it => drawLine(it.full, it.col, it.gap, 1)); live.forEach(it => drawLine(it.full, it.col, it.gap, 2));   // 白い縁を全部先に描き、そのあと色の線を描く（帯の中の線の間に白いすき間を作らない）
+  live.forEach(it => drawLine(it.full, it.col, it.gap, 1)); live.forEach(it => drawLine(it.full, it.col, it.gap, 2));
+  fb.forEach(m => { if (!move(m[0], m[1], m[2], m[3], m[4], m[5], P, m[7])) failed++; });   // 白い縁を全部先に描き、そのあと色の線を描く（帯の中の線の間に白いすき間を作らない）
   return failed; }
 function drawLine(q, col, gap, part) {   // part：1＝白い縁だけ、2＝色の線だけ、なし＝両方
   const len = [0]; for (let k = 1; k < q.length; k++) len.push(len[k-1] + Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1])); const L = len.at(-1) || 1;
@@ -447,7 +455,7 @@ function countCross(Q) { let c = 0; const o = (p, q, r) => Math.sign((q[0] - p[0
 
 // ---- 線路に沿わせる（日本の中の転居）：現在の鉄道網の上の最短経路に沿って線を描く。同じ線路を通る線は、人物ごとに決まった量だけ横にずらして並べる
 // 注意：経路は現在の鉄道網で求めた模式的なもので、当時の路線や実際の移動の経路ではない
-let LASTITEMS = [];
+let LASTITEMS = [], SKIP = {offscreen: 0, noEnd: [], noSnap: [], noRoute: []}, NMOVES = 0;
 // 計測：遠回りの比（線の長さ÷出入りの点の間の直線距離）と、交差の内訳（同じ束を通る2本の交差か、別の束どうしの交差か）
 function bundleStats() { const o = (p, q, r) => Math.sign((q[0] - p[0])*(r[1] - p[1]) - (q[1] - p[1])*(r[0] - p[0])), L = LASTITEMS, det = [];
   L.forEach(it => { const q = it.full || it.pts; let len = 0; for (let k = 1; k < q.length; k++) len += Math.hypot(q[k][0] - q[k-1][0], q[k][1] - q[k-1][1]); const d = Math.hypot(q.at(-1)[0] - q[0][0], q.at(-1)[1] - q[0][1]), mh = Math.abs(q.at(-1)[0] - q[0][0]) + Math.abs(q.at(-1)[1] - q[0][1]); it.ratio = len/Math.max(30, mh); det.push([+(it.ratio).toFixed(2), it.a, it.b, Math.round(len), Math.round(mh)]); });
