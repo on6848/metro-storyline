@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地図の上のストーリーライン（架空のデータ）</title>
+<style>
+ body{font-family:"Noto Sans JP",sans-serif;background:#fff;margin:24px;color:#222}
+ h1{font-size:20px;margin:0 0 6px} .lead{font-size:13px;color:#555;margin:0 0 10px;max-width:1000px}
+ .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;margin:6px 0;white-space:nowrap}
+ .ctrl input[type=range]{width:460px} .ctrl b{color:#1F4E79;font-size:16px}
+ svg{background:#FAFAFB;border-radius:10px;max-width:100%;height:auto} text{font-size:12px}
+ .row{display:flex;gap:12px;flex-wrap:wrap} .row figure{margin:0} figcaption{font-size:12px;color:#555;text-align:center}
+ .legend span{display:inline-block;margin-right:14px;font-size:12px} .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+ @media (max-width:760px){body{margin:10px} .ctrl input[type=range]{width:100%}}
+</style>
+<h1>地図の上のストーリーライン</h1>
+<p class="lead">下地＝山手線・中央線・皇居（位置の手がかり）。黒枠の駅＝文豪の地域で、実際の緯度・経度の位置に置く（座標は概略）。線＝人物の転居の順。角丸の囲み＝同じ時期に同じ駅にいた人物のまとまり（セッション）と、その期間。スライダーで年を選ぶと、各人物がその年にいる駅を大きな点で示し、その年に成立しているセッションを濃くする。実線＝選んだ年までの経路、点線＝その後の経路。作家A〜Eは架空の人物。</p>
+<div class="legend" id="legend"></div>
+<div class="ctrl"><span>1890</span><input id="t" type="range" min="1890" max="1929" step="1" value="1906"><span>1929</span><b id="tv"></b><button id="play">再生</button></div>
+<svg id="main" width="1000" height="690" viewBox="0 0 1000 690"></svg>
+<h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">年ごとに並べた図</h2>
+<div class="row" id="multi"></div>
+<script>
+// ---- 架空のデータ（他の試作と同じ） ----
+// 地域の位置：最寄り駅の緯度・経度（概略）
+const areas = { '田端':[35.738,139.761], '千駄木':[35.727,139.763], '本郷':[35.707,139.761], '牛込':[35.704,139.736], '早稲田':[35.709,139.720], '麻布':[35.656,139.736] };
+// 位置の手がかり：山手線・中央線の主な駅と皇居（概略の座標）
+const ST = { 東京:[35.681,139.767], 上野:[35.714,139.777], 日暮里:[35.728,139.771], 田端駅:[35.738,139.761], 駒込:[35.736,139.747], 池袋:[35.729,139.711],
+  高田馬場:[35.712,139.704], 新宿:[35.690,139.700], 渋谷:[35.658,139.702], 恵比寿:[35.647,139.710], 品川:[35.628,139.739], 浜松町:[35.655,139.757],
+  新橋:[35.666,139.758], 御茶ノ水:[35.700,139.765], 飯田橋:[35.702,139.745], 四ツ谷:[35.686,139.730] };
+const YAMANOTE = ['東京','上野','日暮里','田端駅','駒込','池袋','高田馬場','新宿','渋谷','恵比寿','品川','浜松町','新橋','東京'];
+const CHUO = ['東京','御茶ノ水','飯田橋','四ツ谷','新宿'];
+const LABELED = ['東京','上野','池袋','新宿','渋谷','品川','御茶ノ水','四ツ谷'];
+const people = [
+  {n:'作家A', c:'#E4572E', r:[['牛込',1890,1900],['本郷',1900,1907],['早稲田',1907,1916]]},
+  {n:'作家B', c:'#1F77B4', r:[['本郷',1892,1904],['千駄木',1904,1922]]},
+  {n:'作家C', c:'#8E44AD', r:[['麻布',1895,1905],['本郷',1905,1910],['田端',1910,1927]]},
+  {n:'作家D', c:'#2CA02C', r:[['早稲田',1898,1908],['牛込',1908,1915],['田端',1915,1925]]},
+  {n:'作家E', c:'#D08C00', r:[['千駄木',1900,1912],['麻布',1912,1930]]},
+];
+const names = Object.keys(areas), GAP = 16;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+document.getElementById('legend').innerHTML = people.map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('');
+
+// 駅ごとの居住とセッション（2人以上が同時にいる、人の組が変わらない最大の期間）
+const stays = {}; names.forEach(a => stays[a] = []);
+people.forEach((p, i) => p.r.forEach(([a, s, e]) => stays[a].push({i, s, e})));
+const sessions = {};
+names.forEach(a => { const ts = [...new Set(stays[a].flatMap(x => [x.s, x.e]))].sort((u, v) => u-v), out = [];
+  for (let k = 0; k+1 < ts.length; k++) { const m = stays[a].filter(x => x.s <= ts[k] && ts[k+1] <= x.e).map(x => x.i).sort();
+    const last = out[out.length-1];
+    if (last && last.m.join() === m.join() && last.e === ts[k]) last.e = ts[k+1]; else out.push({m, s:ts[k], e:ts[k+1]}); }
+  sessions[a] = out.filter(x => x.m.length >= 2); });
+
+// 駅の中の停車点の順：セッションの仲間が隣どうしになる順を総当たりで選ぶ
+const perms = a => a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i+1)]).map(p => [x, ...p]));
+const order = {};
+names.forEach(a => { const ids = [...new Set(stays[a].map(x => x.i))].sort();
+  const cost = o => sessions[a].reduce((c, s) => { const pos = s.m.map(i => o.indexOf(i)); return c + Math.max(...pos) - Math.min(...pos) - (s.m.length-1); }, 0);
+  order[a] = perms(ids).reduce((b, o) => cost(o) < cost(b) ? o : b, ids); });
+
+// 座標：駅の中心と、人物ごとの停車点（縦に並べる）
+const K = 5200, P = ([lat, lon]) => [330 + (lon-139.70)*K*Math.cos(35.7*Math.PI/180), 40 + (35.745-lat)*K];
+const stop = (a, i) => { const [cx, cy] = P(areas[a]), o = order[a], k = o.indexOf(i); return [cx, cy + (k - (o.length-1)/2)*GAP]; };
+const at = (i, t) => people[i].r.find(([, s, e]) => s <= t && t < e);
+
+// 路線図の形の接続線：水平・垂直・45° のみ
+function octi([x1, y1], [x2, y2]) {
+  const dx = x2-x1, dy = y2-y1, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+  if (Math.abs(dx) >= Math.abs(dy)) { const h = (Math.abs(dx)-d)/2; return [[x1, y1], [x1+sx*h, y1], [x1+sx*(h+d), y2], [x2, y2]]; }
+  const v = (Math.abs(dy)-d)/2; return [[x1, y1], [x1, y1+sy*v], [x1+sx*d, y1+sy*(v+d)], [x2, y2]];
+}
+const pts = q => q.map(p => p.join(',')).join(' ');
+
+function render(svg, T, small) {
+  svg.innerHTML = '';
+  // 下地：皇居、山手線、中央線、主な駅
+  const [kx, ky] = P([35.6852, 139.7528]);
+  el(svg, 'ellipse', {cx:kx, cy:ky, rx:30, ry:26, fill:'#DCEBDD'});
+  el(svg, 'text', {x:kx, y:ky+4, 'text-anchor':'middle', fill:'#6C9A70', style: small ? 'font-size:18px' : ''}, '皇居');
+  el(svg, 'polyline', {points: pts(YAMANOTE.map(n => P(ST[n]))), fill:'none', stroke:'#B9D98A', 'stroke-width':9, 'stroke-linejoin':'round'});
+  el(svg, 'polyline', {points: pts(CHUO.map(n => P(ST[n]))), fill:'none', stroke:'#F2C38F', 'stroke-width':7, 'stroke-linejoin':'round'});
+  LABELED.forEach(n => { const [x, y] = P(ST[n]); el(svg, 'circle', {cx:x, cy:y, r:4, fill:'#fff', stroke:'#999', 'stroke-width':1.5});
+    el(svg, 'text', {x:x+7, y:y+14, fill:'#999', style: small ? 'font-size:17px' : 'font-size:11px'}, n); });
+  if (!small) { el(svg, 'text', {x:20, y:640, fill:'#8DB35A', 'font-weight':700}, '━ 山手線');
+    el(svg, 'text', {x:20, y:662, fill:'#E0A05C', 'font-weight':700}, '━ 中央線'); }
+  // 駅の枠
+  names.forEach(a => { const o = order[a], [cx, cy] = P(areas[a]), h = o.length*GAP + 10;
+    el(svg, 'rect', {x:cx-14, y:cy-h/2, width:28, height:h, rx:14, fill:'#fff', stroke:'#333', 'stroke-width':2});
+    el(svg, 'text', {x:cx, y:cy-h/2-6, 'text-anchor':'middle', 'font-weight':700, fill:'#1F4E79', style: small ? 'font-size:18px' : 'font-size:13px', 'paint-order':'stroke', stroke:'#FAFAFB', 'stroke-width':4}, a); });
+  // 人物の線（過去＝実線、未来＝点線）
+  people.forEach((p, i) => p.r.forEach(([a, s], k) => { if (!k) return;
+    const [pa, , pe] = p.r[k-1], past = T >= s;
+    el(svg, 'polyline', {points: pts(octi(stop(pa, i), stop(a, i))), fill:'none', stroke:p.c, 'stroke-width': past ? 5 : 3,
+      'stroke-dasharray': past ? '' : '4 4', opacity: past ? 1 : 0.45, 'stroke-linejoin':'round'}); }));
+  // セッションの囲み
+  names.forEach(a => sessions[a].forEach(ss => { const ys = ss.m.map(i => stop(a, i)[1]), [cx] = P(areas[a]);
+    const on = ss.s <= T && T < ss.e, x = cx + 18 + 0;
+    el(svg, 'rect', {x:cx-11, y:Math.min(...ys)-7, width:22, height:Math.max(...ys)-Math.min(...ys)+14, rx:10,
+      fill:'none', stroke: on ? '#1F4E79' : '#9AA3AF', 'stroke-width': on ? 3 : 1.2, 'stroke-dasharray': on ? '' : '3 2'});
+    if (!small || on) el(svg, 'text', {x:cx+16, y:(Math.min(...ys)+Math.max(...ys))/2+4, fill: on ? '#1F4E79' : '#888',
+      'font-weight': on ? 700 : 400, style: small ? 'font-size:16px' : ''}, `${ss.s}–${ss.e}`); }));
+  // 停車点：その年にいる駅は大きな点＋名前、それ以外は小さい白丸
+  people.forEach((p, i) => p.r.forEach(([a, s, e]) => { const [x, y] = stop(a, i), now = s <= T && T < e;
+    el(svg, 'circle', {cx:x, cy:y, r: now ? 7 : 3.5, fill: now ? p.c : '#fff', stroke:p.c, 'stroke-width':2});
+    if (now && !small) el(svg, 'text', {x:x-11, y:y-8, 'text-anchor':'end', fill:p.c, 'font-weight':700, style:'font-size:11px', 'paint-order':'stroke', stroke:'#fff', 'stroke-width':3}, p.n); }));
+  el(svg, 'text', {x:980, y:40, 'text-anchor':'end', fill:'#1F4E79', 'font-weight':700, style:'font-size:28px'}, T + ' 年');
+}
+
+const main = document.getElementById('main'), inp = document.getElementById('t');
+const update = () => { render(main, +inp.value); document.getElementById('tv').textContent = inp.value + ' 年'; };
+inp.oninput = update; update();
+document.getElementById('play').onclick = () => { let t = 1890; const id = setInterval(() => { inp.value = t; update(); if (++t > 1929) clearInterval(id); }, 120); };
+// 年ごとの静止した図（セッションが変わる年）
+[1895, 1902, 1906, 1912, 1918, 1926].forEach(T => { const f = document.createElement('figure');
+  f.innerHTML = `<svg width="300" height="207" viewBox="0 0 1000 690"></svg><figcaption>${T} 年</figcaption>`;
+  document.getElementById('multi').appendChild(f); render(f.querySelector('svg'), T, true); });
+</script>

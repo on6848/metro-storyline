@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路線図 ⇄ ストーリーライン（α で補間、架空のデータ）</title>
+<style>
+ body{font-family:"Noto Sans JP",sans-serif;background:#fff;margin:24px;color:#222}
+ h1{font-size:20px;margin:0 0 6px} .lead{font-size:13px;color:#555;margin:0 0 10px}
+ .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;margin:6px 0;white-space:nowrap}
+ .ctrl input[type=range]{width:380px} .ctrl b{color:#1F4E79;width:60px;display:inline-block}
+ svg{background:#FAFAFB;border-radius:10px} text{font-size:12px}
+ .row{display:flex;gap:16px} .row figure{margin:0} figcaption{font-size:12px;color:#555;text-align:center}
+ .legend span{display:inline-block;margin-right:14px;font-size:12px} .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+svg{max-width:100%;height:auto}
+@media (max-width:760px){body{margin:10px} .grid{grid-template-columns:1fr!important} .row{flex-direction:column} .ctrl input[type=range]{width:100%}}
+</style>
+<h1>路線図 ⇄ ストーリーライン：α で連続的に補間する</h1>
+<p class="lead">α＝0：模式地図の駅に共通尺度の年表を置いた図（駅＝地域の位置）。α＝1：横軸＝年、縦の行＝地域のストーリーライン（左に地理の索引）。灰色の帯＝同じ時期に同じ地域にいた期間。作家A〜Eは架空の人物。</p>
+<div class="legend" id="legend"></div>
+<div class="ctrl"><span>路線図寄り</span><input id="a" type="range" min="0" max="1" step="0.01" value="0"><span>ストーリーライン寄り</span><b id="av">α＝0.00</b>
+ <button id="play">再生</button>
+ <label><input id="two" type="checkbox" checked> 2段の遷移（先に縦を行へ、次に横を年の軸へ）</label></div>
+<svg id="main" width="1000" height="560" viewBox="0 0 1000 560"></svg>
+<h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">両端と中間を並べた図</h2>
+<div class="row">
+ <figure><svg id="s0" width="460" height="258" viewBox="0 0 1000 560"></svg><figcaption>α＝0（路線図寄り）</figcaption></figure>
+ <figure><svg id="s5" width="460" height="258" viewBox="0 0 1000 560"></svg><figcaption>α＝0.5</figcaption></figure>
+ <figure><svg id="s1" width="460" height="258" viewBox="0 0 1000 560"></svg><figcaption>α＝1（ストーリーライン寄り）</figcaption></figure>
+</div>
+<script>
+// ---- 架空のデータ（geo.html と同じ） ----
+const areas = { '田端':[3.2,0.0], '千駄木':[3.0,1.2], '本郷':[2.6,2.2], '牛込':[1.2,2.6], '早稲田':[0.2,2.2], '麻布':[1.4,4.6] };
+const people = [
+  {n:'作家A', c:'#E4572E', r:[['牛込',1890,1900],['本郷',1900,1907],['早稲田',1907,1916]]},
+  {n:'作家B', c:'#1F77B4', r:[['本郷',1892,1904],['千駄木',1904,1922]]},
+  {n:'作家C', c:'#8E44AD', r:[['麻布',1895,1905],['本郷',1905,1910],['田端',1910,1927]]},
+  {n:'作家D', c:'#2CA02C', r:[['早稲田',1898,1908],['牛込',1908,1915],['田端',1915,1925]]},
+  {n:'作家E', c:'#D08C00', r:[['千駄木',1900,1912],['麻布',1912,1930]]},
+];
+// ストーリーラインの行の順：北から南（同じなら西から）。1段目の遷移で縦の動きが小さく、順序も崩れない
+const order = Object.keys(areas).sort((a, b) => areas[a][1]-areas[b][1] || areas[a][0]-areas[b][0]);
+const Y0 = 1890, Y1 = 1930, GW = 140, ROW = 10;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+document.getElementById('legend').innerHTML = people.map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('');
+
+// 地域ごとの居住者・人物のスロット・共在期間
+const stays = {}; order.forEach(a => stays[a] = []);
+people.forEach((p, i) => p.r.forEach(([a, s, e]) => stays[a].push({i, s, e})));
+const slot = {}; order.forEach(a => slot[a] = Object.fromEntries([...new Set(stays[a].map(s => s.i))].sort().map((id, k) => [id, k])));
+const overlaps = a => { const o = [], L = stays[a];
+  for (let i = 0; i < L.length; i++) for (let j = i+1; j < L.length; j++) {
+    const s = Math.max(L[i].s, L[j].s), e = Math.min(L[i].e, L[j].e); if (s < e) o.push([s, e]); } return o; };
+
+// 2つの配置での枠（駅の年表 ⇄ 地域の行）
+const boxH = a => Object.keys(slot[a]).length*ROW + 22;
+const mapBox = {}, storyBox = {};
+let yy = 40;
+order.forEach(a => { const [x, y] = areas[a], h = boxH(a);
+  mapBox[a] = {x: 160 + x*190 - GW/2, y: 50 + y*98 - h/2, w: GW, h};
+  storyBox[a] = {x: 250, y: yy, w: 730, h}; yy += h + 24; });
+const AXIS_Y = yy - 10;
+const lerp = (u, v, t) => u + (v-u)*t;
+const ease = t => t*t*(3-2*t);   // 端でゆっくり動かす
+const clamp = v => Math.max(0, Math.min(1, v));
+// 2段の遷移：α 0→0.5 で縦だけ行の位置へ（東西の位置は保つ）、0.5→1 で横を年の共通の軸へ伸ばす
+const boxAt = (a, alpha) => { const m = mapBox[a], s = storyBox[a];
+  const two = document.getElementById('two')?.checked ?? true;
+  const ty = ease(two ? clamp(alpha*2) : alpha), tx = ease(two ? clamp(alpha*2-1) : alpha);
+  return {x: lerp(m.x, s.x, tx), y: lerp(m.y, s.y, ty), w: lerp(m.w, s.w, tx), h: m.h}; };
+// 路線図の形の接続線：水平・垂直・45°のみ。斜めの区間を中央に置き、残りを前後に分ける
+function octi([x1, y1], [x2, y2]) {
+  const dx = x2-x1, dy = y2-y1, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+  if (Math.abs(dx) >= Math.abs(dy)) { const h = (Math.abs(dx)-d)/2;   // 横長：水平→45°→水平
+    return [[x1+sx*h, y1], [x1+sx*(h+d), y2]]; }
+  const v = (Math.abs(dy)-d)/2;                                         // 縦長：45°→垂直→45°
+  return [[x1+sx*d/2, y1+sy*d/2], [x1+sx*d/2, y1+sy*(d/2+2*v)]];
+}
+
+function render(svg, alpha) {
+  svg.innerHTML = '';
+  const t = alpha, B = Object.fromEntries(order.map(a => [a, boxAt(a, alpha)]));
+  const TX = (b, yr) => b.x + 6 + (yr-Y0)/(Y1-Y0)*(b.w-12);
+  const SY = (a, i) => B[a].y + 8 + slot[a][i]*ROW + 3;
+
+  // α が大きいときだけ出す：共通の年の目盛り、左の地理の索引と引き出し線
+  const g = el(svg, 'g', {opacity: Math.max(0, (t-0.5)*2)});
+  for (let yr = Y0; yr <= Y1; yr += 10) { const x = TX(storyBox['田端'], yr);
+    el(g, 'line', {x1:x, x2:x, y1:30, y2:AXIS_Y, stroke:'#C8CCD2', 'stroke-dasharray':'2 3'});
+    el(g, 'text', {x, y:AXIS_Y+16, 'text-anchor':'middle', fill:'#555'}, yr); }
+  const mini = a => [20 + areas[a][0]*48, 60 + areas[a][1]*90];
+  [['田端','千駄木'],['千駄木','本郷'],['本郷','牛込'],['牛込','早稲田'],['牛込','麻布']].forEach(([a, b]) => {
+    const [x1, y1] = mini(a), [x2, y2] = mini(b); el(g, 'line', {x1, y1, x2, y2, stroke:'#9AA3AF', 'stroke-width':1.5}); });
+  order.forEach(a => { const [x, y] = mini(a), b = B[a];
+    el(g, 'path', {d:`M${x},${y} C${x+60},${y} ${b.x-60},${b.y+b.h/2} ${b.x-4},${b.y+b.h/2}`, fill:'none', stroke:'#D0D4DA'});
+    el(g, 'circle', {cx:x, cy:y, r:4, fill:'#1F4E79'}); });
+
+  // 枠（駅／地域の行）と共在の帯
+  order.forEach(a => { const b = B[a];
+    el(svg, 'rect', {x:b.x, y:b.y, width:b.w, height:b.h, rx:8, fill:'#fff', stroke:'#555', 'stroke-width':1.2});
+    overlaps(a).forEach(([s, e]) => el(svg, 'rect', {x:TX(b, s), y:b.y+3, width:TX(b, e)-TX(b, s), height:b.h-15, fill:'#DADDE2'}));
+    [1900, 1910, 1920].forEach(yr => el(svg, 'line', {x1:TX(b, yr), x2:TX(b, yr), y1:b.y+3, y2:b.y+b.h-12, stroke:'#bbb', 'stroke-dasharray':'1 2'}));
+    [1900, 1920].forEach(yr => el(svg, 'text', {x:TX(b, yr), y:b.y+b.h-2, 'text-anchor':'middle', style:'font-size:9px', fill:'#888'}, yr));
+    el(svg, 'text', {x:b.x+2, y:b.y-5, 'font-weight':700, fill:'#1F4E79'}, a); });
+
+  // 人物の線：居住区間は枠の中の水平線、転居は区間の端どうしを直線で結ぶ
+  const lines = people.map((p, i) => { const pts = [];
+    p.r.forEach(([a, s, e], k) => { const y = SY(a, i), q1 = [TX(B[a], s), y];
+      if (k) pts.push(...octi(pts[pts.length-1], q1));
+      pts.push(q1, [TX(B[a], e), y]); });
+    const pl = el(svg, 'polyline', {points: pts.map(q => q.join(',')).join(' '), fill:'none', stroke:p.c, 'stroke-width':4, 'stroke-linejoin':'round', 'stroke-linecap':'round', style:'cursor:pointer'});
+    el(pl, 'title', {}, p.n);
+    return pl; });
+  // マウスを乗せた人物だけ強調し、他を薄くする
+  lines.forEach((pl, i) => { pl.onmouseenter = () => lines.forEach((o, j) => { o.setAttribute('opacity', i === j ? 1 : 0.15); o.setAttribute('stroke-width', i === j ? 6 : 4); });
+    pl.onmouseleave = () => lines.forEach(o => { o.setAttribute('opacity', 1); o.setAttribute('stroke-width', 4); }); });
+}
+
+const main = document.getElementById('main'), inp = document.getElementById('a'), av = document.getElementById('av');
+const update = () => { render(main, +inp.value); av.textContent = 'α＝' + (+inp.value).toFixed(2); };
+inp.oninput = update; document.getElementById('two').onchange = () => { update(); renderSmall(); }; update();
+document.getElementById('play').onclick = () => { const v0 = +inp.value < 0.5 ? 0 : 1, t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now-t0)/1500); inp.value = v0 ? 1-k : k; update(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); };
+const renderSmall = () => { render(document.getElementById('s0'), 0); render(document.getElementById('s5'), 0.5); render(document.getElementById('s1'), 1); };
+renderSmall();
+</script>

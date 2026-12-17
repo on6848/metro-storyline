@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>α で案1（地理寄り）⇄ストーリーラインを行き来する：出入りの決まりつき（架空のデータ）</title>
+<style>
+ body{font-family:"Noto Sans JP",sans-serif;background:#fff;margin:24px;color:#222}
+ h1{font-size:20px;margin:0 0 6px} .lead{font-size:13px;color:#555;margin:0 0 10px;max-width:1300px}
+ svg{background:#FAFAFB;border-radius:10px;max-width:100%;height:auto} text{font-size:12px}
+ .row{display:flex;gap:16px;flex-wrap:wrap} .row figure{margin:0} figcaption{font-size:13px;color:#333;text-align:center;margin-top:4px}
+ .legend span{display:inline-block;margin-right:14px;font-size:12px} .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+ @media (max-width:760px){body{margin:10px}}
+ #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} #grid svg{width:100%;height:auto}
+ @media (max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h1>α で案1（地理寄り）⇄普通のストーリーラインを行き来する</h1>
+<p class="lead">α＝0 は模式地図の位置に駅の年表を置く案1、α＝1 は全駅の年表を1列に積んだ普通のストーリーライン（Geo-Storylines の統一時間軸に近い形）。途中の α は、年表の枠の中心と幅を線形に補間する。枠の中は Tanahashi &amp; Ma 2012 の設計原則に従う小さなストーリーライン（同じ時期に同じ地域にいる線は隣り合わせる、合流・分岐のとき以外は段を変えない、上から来る線は束の上・下から来る線は束の下に付ける、初出の線は出ていく側の端に置く）。丸＝人物の線の始点と終点。灰色の帯＝同じ時期に同じ地域にいた期間。下の5枚は α を固定した図で、つまみを動かさずに見比べられる。作家A〜Eは架空の人物。</p>
+<div class="legend" id="legend"></div>
+<div class="ctrl" style="font-size:14px;margin:6px 0 10px">α：<b>案1（地理寄り）</b> <input id="al" type="range" min="0" max="1" step="0.05" value="0.5" style="width:320px;vertical-align:middle"> <b>ストーリーライン</b>　<span id="alv"></span>
+　出入りの縁：<label><input type="radio" name="mode" value="dir" checked>方角つき</label> <label><input type="radio" name="mode" value="bottom">入るのは上・出るのは下</label></div>
+<figure style="margin:0"><svg id="main" width="1000" height="620" viewBox="0 0 1000 620" style="max-width:100%;height:auto"></svg><figcaption id="cmain"></figcaption></figure>
+<h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">α を固定した5枚（方角つき。回り込みが横切りに変わる途中を見るため 0・0.5・0.7・0.85・1）</h2>
+<div id="grid"></div>
+<script>
+const areas = { '田端':[3.2,0.0], '千駄木':[3.0,1.2], '本郷':[2.6,2.2], '牛込':[1.2,2.6], '早稲田':[0.2,2.2], '麻布':[1.4,4.6] };
+const people = [
+  {n:'作家A', c:'#E4572E', r:[['牛込',1890,1900],['本郷',1900,1907],['早稲田',1907,1916]]},
+  {n:'作家B', c:'#1F77B4', r:[['本郷',1892,1904],['千駄木',1904,1922]]},
+  {n:'作家C', c:'#8E44AD', r:[['麻布',1895,1905],['本郷',1905,1910],['田端',1910,1927]]},
+  {n:'作家D', c:'#2CA02C', r:[['早稲田',1898,1908],['牛込',1908,1915],['田端',1915,1925]]},
+  {n:'作家E', c:'#D08C00', r:[['千駄木',1900,1912],['麻布',1912,1930]]},
+];
+const names = Object.keys(areas), Y0 = 1890, Y1 = 1930, GW = 130, ROW = 9;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+document.getElementById('legend').innerHTML = people.map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('');
+
+const stays = {}; names.forEach(a => stays[a] = []);
+people.forEach((p, i) => p.r.forEach(([a, s, e], k) => stays[a].push({a, i, s, e, prev: p.r[k-1]?.[0], next: p.r[k+1]?.[0]})));
+const overlaps = a => { const o = [], L = stays[a];
+  for (let i = 0; i < L.length; i++) for (let j = i+1; j < L.length; j++) {
+    const s = Math.max(L[i].s, L[j].s), e = Math.min(L[i].e, L[j].e); if (s < e) o.push([s, e]); } return o; };
+const maxPresent = a => Math.max(...stays[a].map(x => stays[a].filter(y => y.s <= x.s && x.s < y.e).length));
+// 駅を東西の位置で K 本の列に寄せる（列内の東西の分散の和が最小になる分け方）。列の中は南北の順で、間隔は最低 34px
+const CW = 1000, CH = 620, LEFT = 20, RIGHT = 900, TOP = 30, BOTTOM = 560, CGAP = 90;
+function columns(K) {
+  const byX = [...names].sort((a, b) => areas[a][0] - areas[b][0]), n = byX.length; let best = null;
+  const sse = g => { const m = g.reduce((s, a) => s + areas[a][0], 0)/g.length; return g.reduce((s, a) => s + (areas[a][0]-m)**2, 0); };
+  const rec = (st, k, acc) => { if (k === 1) { const parts = [...acc, byX.slice(st)], c = parts.reduce((s, g) => s + sse(g), 0);
+      if (!best || c < best.c) best = {parts, c}; return; }
+    for (let e = st+1; e <= n-k+1; e++) rec(e, k-1, [...acc, byX.slice(st, e)]); };
+  rec(0, K, []); return best.parts; }
+const B = {};
+function setLayout(K) {
+  const cols = columns(K), W = (RIGHT - LEFT - (K-1)*CGAP)/K, yMax = Math.max(...names.map(a => areas[a][1]));
+  cols.forEach((g, c) => { const x = LEFT + c*(W + CGAP); let prev = null;
+    [...g].sort((a, b) => areas[a][1] - areas[b][1]).forEach(a => { const h = hOf(a);
+      let y = TOP + areas[a][1]/yMax*(BOTTOM - TOP - 60); if (prev) y = Math.max(y, B[prev].y + B[prev].h + 34);
+      B[a] = {x, y, w: W, h, cx: x + W/2, cy: y + h/2}; prev = a; }); });
+}
+const TX = (a, t) => B[a].x + 8 + (t-Y0)/(Y1-Y0)*(B[a].w-16);
+const above = (a, b) => areas[b][1] < areas[a][1] || (areas[b][1] === areas[a][1] && names.indexOf(b) < names.indexOf(a));   // 南北が同じなら並べる順（names の順）で決める   // 同じ高さなら上の縁を使う   // b は a より上にあるか
+
+// MODE='bottom'：入るのは上・出るのは下（決まり1〜3）。MODE='dir'：相手の地域がある側（上下）の縁から出入りする
+let MODE = 'bottom';
+const sideIn = x => !x.prev ? sideOut(x) : MODE === 'bottom' || above(x.a, x.prev) ? 'top' : 'bottom';   // 初出は出ていく側の端
+const sideOut = x => MODE === 'dir' && x.next && above(x.a, x.next) ? 'top' : 'bottom';
+// 枠の中の小さなストーリーライン。Tanahashi & Ma 2012（10.1109/TVCG.2012.212）の3つの設計原則と5.3節の並べ方に従う。
+//  原則1・2：同じ時期に同じ地域にいる人物＝1つのセッション。線は隙間なく隣り合わせる
+//  原則3：線は、ほかの線と合流・分岐するとき以外はずらさない（残る線は段を保つ＝static lines）
+//  5.3節：上から合流する線は束の一番上の上、下から合流する線は一番下の下に付ける。
+//         初出の線（emerging）は、将来ずれる向き（出ていく縁の側）の端に付ける
+//  抜けた線の隙間は、動く線の少ない側を寄せて詰める（分岐に伴うずれなので原則3の範囲）
+// ponytail: 同じ年に同じ縁から2本以上入る場合の並べ順（論文の「前の時刻の y 順」）は未実装。データが増えたら足す
+const span = {};
+function innerStory(a) {
+  const ev = []; stays[a].forEach(x => { x.edgeOut = sideOut(x); x.edgeIn = sideIn(x); ev.push({t: x.s, type: 'in', x}); ev.push({t: x.e, type: 'out', x}); });
+  const times = [...new Set(ev.map(v => v.t))].sort((u, v) => u - v), pos = {}, seg = {};
+  let lo = 0, hi = 0;
+  times.forEach(t => {
+    const pre = {...pos}, outs = ev.filter(v => v.t === t && v.type === 'out'), ins = ev.filter(v => v.t === t && v.type === 'in');
+    outs.forEach(({x}) => { const y = pos[x.i]; delete pos[x.i]; (seg[x.i] ??= []).push([t, pre[x.i]]);   // 出る線は今の段のまま縁へ出る
+      const up = Object.keys(pos).filter(i => pos[i] < y), dn = Object.keys(pos).filter(i => pos[i] > y);
+      if (up.length <= dn.length) up.forEach(i => pos[i]++); else dn.forEach(i => pos[i]--); });
+    Object.keys(pos).forEach(i => { (seg[i] ??= []).push([t, pre[i]]); if (pre[i] !== pos[i]) seg[i].push([t + 0.6, pos[i]]); });
+    ins.forEach(({x}) => { const ys = Object.values(pos);
+      pos[x.i] = !ys.length ? 0 : x.edgeIn === 'top' ? Math.min(...ys) - 1 : Math.max(...ys) + 1;
+      (seg[x.i] ??= []).push([t, pos[x.i]]); });
+    Object.values(pos).forEach(y => { lo = Math.min(lo, y); hi = Math.max(hi, y); });
+  });
+  span[a] = {lo, hi};
+  return seg;
+}
+const hOf = a => (span[a].hi - span[a].lo + 1)*ROW + 14;
+let inner;
+const rowY = (a, k) => B[a].y + 8 + (k - span[a].lo)*ROW;
+
+// 転居の線：縁から垂直に出て、渡る高さ ym で横に渡り、垂直に入る（角は 45° の面取り）
+function bridge([x1, y1], [x2, y2], ym) {
+  const c1 = Math.min(8, Math.abs(ym-y1), Math.abs(x2-x1)/2), c2 = Math.min(8, Math.abs(y2-ym), Math.abs(x2-x1)/2), sx = Math.sign(x2-x1) || 1;
+  return [[x1, y1], [x1, ym - Math.sign(ym-y1)*c1], [x1 + sx*c1, ym], [x2 - sx*c2, ym], [x2, ym + Math.sign(y2-ym)*c2], [x2, y2]];
+}
+// 枠を障害物とした格子上の経路探索（A*）。費用＝距離＋曲がり＋ほかの線との重なり
+// ponytail: 5px 格子の A*。大きな図では可視グラフ（orthogonal visibility graph）へ
+const CELL = 5, GWID = Math.ceil(CW/CELL), GHEI = Math.ceil(CH/CELL), used = new Map();
+// 駅名と図の外は常に通れない。枠は α で扱いを変える：α＝0 は路線図の規則で通れない障害物、
+// α＝1 は Tanahashi & Ma 7.2節の「場所の帯（背景）」で、転居の線は帯を縦に横切る（通るたびに費用 2＝論文の wiggle の数え方に近い）
+const blocked = (cx, cy) => { const x = cx*CELL, y = cy*CELL;
+  return x < 0 || y < 0 || x >= CW || y >= CH || names.some(a => { const b = B[a];
+    return x > b.x + b.w && x < b.x + b.w + 10 + a.length*13 && y > b.cy - 12 && y < b.cy + 8; }); };   // 駅名の文字
+const inFrame = (cx, cy) => { const x = cx*CELL, y = cy*CELL;
+  return names.some(a => { const b = B[a]; return x > b.x - 8 && x < b.x + b.w + 8 && y > b.y - 6 && y < b.y + b.h + 6; }); };
+// 枠を1マス通る費用 c(α)＝12(1−α)/α。枠を縦に横切る費用（枠の高さ 8 マス前後×c）が回り込みの遠回り（マス数）より
+// 小さくなった転居から順に、回り込みが横切りに変わる。遠回りの長い転居ほど小さい α で切り替わるので、α≈0.5〜0.95 の間で1本ずつ変わる
+const frameCost = () => curA <= 0.001 ? 1e6 : 12*(1 - curA)/curA;   // α＝1 で 0：普通のストーリーラインでは帯を横切っても費用がかからない
+function astar(g1, g2, sd, td) {   // sd, td：出発・到着の向き（2＝下向き、3＝上向き）
+  const s = [Math.round(g1[0]/CELL), Math.round(g1[1]/CELL)], t = [Math.round(g2[0]/CELL), Math.round(g2[1]/CELL)];
+  const D = [[1,0],[-1,0],[0,1],[0,-1]], key = (x, y, d) => (y*GWID + x)*4 + d, best = new Map(), prev = new Map();
+  const open = [[0, s[0], s[1], sd]]; best.set(key(s[0], s[1], sd), 0);
+  while (open.length) {
+    let bi = 0; for (let k = 1; k < open.length; k++) if (open[k][0] < open[bi][0]) bi = k;
+    const [f, x, y, d] = open.splice(bi, 1)[0], g = best.get(key(x, y, d));
+    if (x === t[0] && y === t[1] && d === td) { const out = []; let k = key(x, y, d);   // 下向きに到着
+      while (k !== undefined) { const c = Math.floor(k/4); out.unshift([(c % GWID)*CELL, Math.floor(c/GWID)*CELL]); k = prev.get(k); }
+      return out; }
+    D.forEach(([dx, dy], nd) => { const nx = x+dx, ny = y+dy;
+      if ((blocked(nx, ny) && !(nx === t[0] && ny === t[1])) || (dx === -D[d][0] && dy === -D[d][1])) return;
+      const ng = g + 1 + (nd !== d ? 6 : 0) + (used.get(ny*GWID+nx) || 0)*8 + (inFrame(nx, ny) && !(nx === t[0] && ny === t[1]) ? frameCost() : 0), k = key(nx, ny, nd);
+      if (ng < (best.get(k) ?? Infinity)) { best.set(k, ng); prev.set(k, key(x, y, d)); open.push([ng + Math.abs(t[0]-nx) + Math.abs(t[1]-ny), nx, ny, nd]); } });
+  }
+  return [g1, g2];
+}
+const corners = q => q.filter((p, k) => k === 0 || k === q.length-1 || (p[0]-q[k-1][0])*(q[k+1][1]-p[1]) !== (p[1]-q[k-1][1])*(q[k+1][0]-p[0]));
+function link(g1, g2, sd, td) { const q = astar(g1, g2, sd, td);
+  q.forEach(([x, y]) => { const c = (y/CELL)*GWID + x/CELL; used.set(c, (used.get(c) || 0) + 1); });
+  return corners([g1, ...q.slice(1, -1), g2]); }
+// 直交の折れ線の角を 45° で面取りする
+function chamfer(q) { const out = [q[0]];
+  for (let k = 1; k < q.length-1; k++) { const [a, b, c] = [q[k-1], q[k], q[k+1]];
+    const l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]), r = Math.min(7, l1/2, l2/2);
+    if (r < 0.5) { out.push(b); continue; }
+    out.push([b[0] - (b[0]-a[0])/l1*r, b[1] - (b[1]-a[1])/l1*r], [b[0] + (c[0]-b[0])/l2*r, b[1] + (c[1]-b[1])/l2*r]); }
+  out.push(q[q.length-1]); return out; }
+function octi([x1, y1], [x2, y2]) {
+  const dx = x2-x1, dy = y2-y1, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+  if (Math.abs(dx) >= Math.abs(dy)) { const h = (Math.abs(dx)-d)/2; return [[x1, y1], [x1+sx*h, y1], [x1+sx*(h+d), y2], [x2, y2]]; }
+  const v = (Math.abs(dy)-d)/2; return [[x1, y1], [x1, y1+sy*v], [x1+sx*d, y1+sy*(v+d)], [x2, y2]];
+}
+const segsOf = q => q.slice(1).map((p, k) => [q[k], p]);
+function inter([a, b], [c, d]) { const o = (p, q, r) => Math.sign((q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]));
+  return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; }
+const crossings = paths => { let c = 0;
+  for (let i = 0; i < paths.length; i++) for (let j = i+1; j < paths.length; j++)
+    for (const s of segsOf(paths[i])) for (const t of segsOf(paths[j])) if (inter(s, t)) c++; return c; };
+
+// 人物の経路（右の図）。thick[i] は枠の中の部分（住んだ期間）
+let thick = {};
+function pathOf(i) {
+  const pts = [], p = people[i]; let sd = 2;
+  p.r.forEach(([a, s, e], k) => { const x = stays[a].find(y => y.i === i && y.s === s), b = B[a];
+    const inY = x.edgeIn === 'top' ? b.y : b.y + b.h, outY = x.edgeOut === 'top' ? b.y : b.y + b.h;
+    // 入る：縁の外から入居年の位置で垂直に
+    const up = x.edgeIn === 'top';
+    if (k) { const from = pts[pts.length-1], gate = [TX(a, s), inY + (up ? -12 : 12)];
+      pts.push(...chamfer(link(from, gate, sd, up ? 2 : 3)).slice(1)); }
+    if (k) pts.push([TX(a, s), inY]);   // 初出は縁から入らず、段の上の丸から始める
+    // 枠の中：段の位置をたどる（段が変わるところは短い斜線）
+    const inPts = [[TX(a, s), rowY(a, inner[a][i].find(([t]) => t >= s)[1])]];
+    inner[a][i].filter(([t]) => t >= s && t <= e).forEach(([t, kk]) => inPts.push([TX(a, t), rowY(a, kk)]));
+    pts.push(...inPts); (thick[i] ??= []).push(inPts);
+    // 出る：転居年の位置で垂直に縁の外へ
+    if (p.r[k+1]) { const gx = Math.round(TX(a, e)/CELL)*CELL, top = x.edgeOut === 'top'; sd = top ? 3 : 2;
+      pts.push([TX(a, e), outY], [gx, outY], [gx, top ? Math.floor((outY - 12)/CELL)*CELL : Math.ceil((outY + 12)/CELL)*CELL]); }
+  });
+  // 格子（5px）に丸めたために生じる 5px 未満の横ずれを消し、縦の区間をまっすぐにする
+  for (let k = 1; k < pts.length; k++) if (Math.abs(pts[k][0] - pts[k-1][0]) < CELL && Math.abs(pts[k][1] - pts[k-1][1]) > 0.01) pts[k] = [pts[k-1][0], pts[k][1]];
+  return pts.filter((q, k) => !k || Math.hypot(q[0]-pts[k-1][0], q[1]-pts[k-1][1]) > 0.01);
+}
+
+let TICKLAB = null;
+// α＝1 では全部の枠の年の位置がそろうので、数字のラベルは一番上と一番下の帯だけに付ける
+const markTickBoxes = () => { const ord = [...names].sort((u, v) => B[u].y - B[v].y); TICKLAB = curA >= 0.999 ? new Set([ord[0], ord.at(-1)]) : null; };
+function drawBox(svg, a, bandH) { const b = B[a], X = t => TX(a, t);
+  el(svg, 'rect', {x:b.x, y:b.y, width:b.w, height:b.h, rx:6, fill:'#fff', stroke:'#333', 'stroke-width':1.3 - 0.7*curA, 'stroke-opacity':1 - 0.6*curA});   // α＝1 では背景の帯として薄く
+  overlaps(a).forEach(([s, e]) => el(svg, 'rect', {x:X(s), y:b.y+3, width:X(e)-X(s), height:b.h-6, fill:'#E2E5E9'}));
+  // 時間軸の目盛り：10年ごとに点線と縁の外の短い目盛り、数字のラベル（枠が狭いときは20年ごと）。TICKLAB があれば、その枠だけにラベルを付ける
+  const d0 = Math.ceil(Y0/10)*10, step = b.w >= 250 ? 10 : 20, vert = typeof VERT !== 'undefined' && VERT;
+  for (let t = d0; t <= Y1; t += 10) {
+    el(svg, 'line', {x1:X(t), x2:X(t), y1:b.y+2, y2:b.y+b.h-2, stroke:'#ccc', 'stroke-dasharray':'1 2'});
+    el(svg, 'line', {x1:X(t), x2:X(t), y1:b.y-3, y2:b.y, stroke:'#888', 'stroke-width':0.8});
+    if ((t - d0) % step || (TICKLAB && !TICKLAB.has(a))) continue;
+    if (vert) el(LROOT, 'text', {x:b.y-4, y:X(t)+3, 'text-anchor':'end', fill:'#666', style:'font-size:9px'}, t);
+    else el(svg, 'text', {x:X(t), y:b.y-5, 'text-anchor':'middle', fill:'#666', style:'font-size:9px'}, t); }
+  el(svg, 'text', {x:b.x+b.w+5, y:b.cy+4, 'font-weight':700, fill:'#1F4E79'}, a); }
+function axisNote(svg) { el(svg, 'text', {x:20, y:605, fill:'#777', style:'font-size:11px'}, '各枠の横幅＝1890〜1930年（目盛りは10年ごと、数字は年）'); }
+
+// 右と下：上下の縁から出入りする（決まりは MODE で切り替える）
+// α＝0：地理寄りの案1（模式地図の位置、枠の幅 130px）。α＝1：普通のストーリーライン（全駅が1列、幅いっぱい、南北の順）
+// 途中の α は、枠の中心と幅を線形に補間する。重なる枠は下へ押して 34px 空ける
+let curA = 0;
+function layoutAlpha(al) {
+  setLayout(1); const S = Object.fromEntries(names.map(a => [a, {...B[a]}])), lerp = (u, v) => u + (v - u)*al;
+  // α＝1 の端：Tanahashi & Ma 5.4節に従い、帯の間は一定の余白だけ残して詰める（緯度に比例した余白は「関係の遠さ」と誤読されうる）
+  let yy = TOP; [...names].sort((a, b) => areas[a][1] - areas[b][1] || names.indexOf(a) - names.indexOf(b)).forEach(a => { S[a].y = yy; S[a].cy = yy + S[a].h/2; yy += S[a].h + 30; });
+  [...names].sort((a, b) => lerp(75 + areas[a][1]*92, S[a].cy) - lerp(75 + areas[b][1]*92, S[b].cy)).forEach((a, k, ord) => {
+    const w = lerp(130, S[a].w), h = hOf(a), cx = lerp(130 + areas[a][0]*165, S[a].cx);
+    let y = lerp(75 + areas[a][1]*92, S[a].cy) - h/2;
+    ord.slice(0, k).forEach(b => { const o = B[b]; if (cx - w/2 < o.x + o.w + 70 && o.x < cx + w/2 + 70) y = Math.max(y, o.y + o.h + 34); });
+    B[a] = {x: cx - w/2, y, w, h, cx, cy: y + h/2}; });
+}
+const relayout = () => layoutAlpha(curA);
+const drawPorts = (id, cap, mode, label) => { MODE = mode; used.clear(); thick = {};
+  inner = Object.fromEntries(names.map(a => [a, innerStory(a)])); relayout(); markTickBoxes();
+  const svg = document.getElementById(id), paths = people.map((_, i) => pathOf(i));
+  names.forEach(a => drawBox(svg, a));
+  paths.forEach((q, i) => { const pts = q.map(v => v.join(',')).join(' ');
+    el(svg, 'polyline', {points: pts, fill:'none', stroke:'#fff', 'stroke-width':6, 'stroke-linejoin':'round'});
+    el(svg, 'polyline', {points: pts, fill:'none', stroke:people[i].c, 'stroke-width':2.5, 'stroke-linejoin':'round'}); });
+  // 住んだ期間（枠の中の部分）は太く重ねる
+  people.forEach((p, i) => (thick[i] || []).forEach(q => el(svg, 'polyline', {points: q.map(v => v.join(',')).join(' '), fill:'none', stroke:p.c, 'stroke-width':5, 'stroke-linejoin':'round', 'stroke-linecap':'round'})));
+  // 初出と最後は丸で示す
+  people.forEach((p, i) => { const q = thick[i], a = q[0][0], z = q[q.length-1].at(-1);
+    [a, z].forEach(([cx, cy]) => el(svg, 'circle', {cx, cy, r:4.5, fill:p.c, stroke:'#fff', 'stroke-width':1.5})); });
+  axisNote(svg);
+  document.getElementById(cap).textContent = `${label}：線どうしの交差 ${crossings(paths)} 回`; };
+const strip = document.getElementById('grid'), clearSvg = id => document.getElementById(id).replaceChildren();
+[0, 0.5, 0.7, 0.85, 1].forEach(al => { const f = document.createElement('figure'), id = 's' + al*100;
+  f.innerHTML = `<svg id="${id}" width="380" height="236" viewBox="0 0 ${CW} ${CH}"></svg><figcaption id="c${id}"></figcaption>`;
+  strip.appendChild(f); curA = al; drawPorts(id, 'c' + id, 'dir', `α＝${al}${al === 0 ? '（案1）' : al === 1 ? '（ストーリーライン）' : ''}`); });
+let pending = false;
+const show = () => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false;
+  curA = +document.getElementById('al').value; document.getElementById('alv').textContent = curA.toFixed(2);
+  clearSvg('main'); drawPorts('main', 'cmain', document.querySelector('input[name=mode]:checked').value, `α＝${curA.toFixed(2)}`); }); };
+document.getElementById('al').oninput = show; document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = show); show();
+</script>

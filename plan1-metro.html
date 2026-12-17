@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案1に路線図のバンドリングと交差の削減を入れる（架空のデータ）</title>
+<style>
+ body{font-family:"Noto Sans JP",sans-serif;background:#fff;margin:24px;color:#222}
+ h1{font-size:20px;margin:0 0 6px} .lead{font-size:13px;color:#555;margin:0 0 10px;max-width:1300px}
+ svg{background:#FAFAFB;border-radius:10px;max-width:100%;height:auto} text{font-size:12px}
+ .row{display:flex;gap:16px;flex-wrap:wrap} .row figure{margin:0} figcaption{font-size:13px;color:#333;text-align:center;margin-top:4px}
+ .legend span{display:inline-block;margin-right:14px;font-size:12px} .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+ @media (max-width:760px){body{margin:10px}}
+</style>
+<h1>案1に、路線図のバンドリングと交差の削減を入れる</h1>
+<p class="lead">左：工夫を入れる前の案1（住んだ期間の棒の端どうしを直線で結ぶ）。右：隣り合う地域を結ぶ区間（灰色の太線）を下地の路線網とし、転居の線はこの区間をたどる。同じ区間を通る線は間隔を空けて並走させ（束の中の順序は全区間で同じ）、枠の上の接続点から出入りする。束の順序と枠の中の段の順序は、線どうしの交差が最少になるものを総当たりで選ぶ。灰色の帯＝同じ時期に同じ地域にいた期間。作家A〜Eは架空の人物。</p>
+<div class="legend" id="legend"></div>
+<div class="row">
+ <figure><svg id="before" width="640" height="520" viewBox="0 0 760 560"></svg><figcaption id="cb"></figcaption></figure>
+ <figure><svg id="after" width="640" height="520" viewBox="0 0 760 560"></svg><figcaption id="ca"></figcaption></figure>
+</div>
+<script>
+const areas = { '田端':[3.2,0.0], '千駄木':[3.0,1.2], '本郷':[2.6,2.2], '牛込':[1.2,2.6], '早稲田':[0.2,2.2], '麻布':[1.4,4.6] };
+const people = [
+  {n:'作家A', c:'#E4572E', r:[['牛込',1890,1900],['本郷',1900,1907],['早稲田',1907,1916]]},
+  {n:'作家B', c:'#1F77B4', r:[['本郷',1892,1904],['千駄木',1904,1922]]},
+  {n:'作家C', c:'#8E44AD', r:[['麻布',1895,1905],['本郷',1905,1910],['田端',1910,1927]]},
+  {n:'作家D', c:'#2CA02C', r:[['早稲田',1898,1908],['牛込',1908,1915],['田端',1915,1925]]},
+  {n:'作家E', c:'#D08C00', r:[['千駄木',1900,1912],['麻布',1912,1930]]},
+];
+// 下地の路線網：隣り合う地域を結ぶ区間
+const corridors = [['田端','千駄木'], ['千駄木','本郷'], ['本郷','牛込'], ['牛込','早稲田'], ['牛込','麻布']];
+const names = Object.keys(areas), Y0 = 1890, Y1 = 1930, GW = 120, ROW = 9, GAP = 5;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+document.getElementById('legend').innerHTML = people.map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('');
+
+const stays = {}; names.forEach(a => stays[a] = []);
+people.forEach((p, i) => p.r.forEach(([a, s, e]) => stays[a].push({i, s, e})));
+const ids = a => [...new Set(stays[a].map(x => x.i))].sort();
+const overlaps = a => { const o = [], L = stays[a];
+  for (let i = 0; i < L.length; i++) for (let j = i+1; j < L.length; j++) {
+    const s = Math.max(L[i].s, L[j].s), e = Math.min(L[i].e, L[j].e); if (s < e) o.push([s, e]); } return o; };
+const P = ([x, y]) => [130 + x*165, 70 + y*92];
+const boxOf = a => { const [cx, cy] = P(areas[a]), h = ids(a).length*ROW + 20; return {x: cx-GW/2, y: cy-h/2, w: GW, h, cx, cy}; };
+const B = Object.fromEntries(names.map(a => [a, boxOf(a)]));
+const TX = (a, t) => B[a].x + 8 + (t-Y0)/(Y1-Y0)*(GW-16);
+const hub = a => [B[a].cx, B[a].y - 14];
+
+// ---- 幾何の道具 ----
+function octi([x1, y1], [x2, y2]) {
+  const dx = x2-x1, dy = y2-y1, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+  if (Math.abs(dx) >= Math.abs(dy)) { const h = (Math.abs(dx)-d)/2; return [[x1, y1], [x1+sx*h, y1], [x1+sx*(h+d), y2], [x2, y2]]; }
+  const v = (Math.abs(dy)-d)/2; return [[x1, y1], [x1, y1+sy*v], [x1+sx*d, y1+sy*(v+d)], [x2, y2]];
+}
+const dedup = pts => pts.filter((p, k) => !k || Math.hypot(p[0]-pts[k-1][0], p[1]-pts[k-1][1]) > 0.01);
+// 折れ線を法線方向に d だけずらす（角は留め継ぎ）
+function offset(pts, d) {
+  pts = dedup(pts); if (pts.length < 2 || !d) return pts;
+  const nrm = (a, b) => { const l = Math.hypot(b[0]-a[0], b[1]-a[1]); return [-(b[1]-a[1])/l, (b[0]-a[0])/l]; };
+  return pts.map((p, k) => {
+    const n1 = k > 0 ? nrm(pts[k-1], p) : null, n2 = k < pts.length-1 ? nrm(p, pts[k+1]) : null;
+    if (!n1) return [p[0]+n2[0]*d, p[1]+n2[1]*d]; if (!n2) return [p[0]+n1[0]*d, p[1]+n1[1]*d];
+    const m = [n1[0]+n2[0], n1[1]+n2[1]], ml = Math.hypot(...m), c = (n1[0]*m[0]+n1[1]*m[1]) / ml;
+    return [p[0] + m[0]/ml*d/c, p[1] + m[1]/ml*d/c]; });
+}
+// 区間の基準の形：上の接続点どうしを八方向で結ぶ。下へ向かうときは枠の横を回る
+function corridorPath(u, v) {
+  const hu = hub(u), hv = hub(v), pts = [hu];
+  let cur = hu;
+  if (hv[1] > B[u].y + B[u].h) { const sx = hv[0] < hu[0] ? B[u].x - 14 : B[u].x + GW + 14;
+    pts.push([sx, hu[1]], [sx, B[u].y + B[u].h + 14]); cur = pts[pts.length-1]; }
+  if (cur[1] > B[v].y + B[v].h) { const sx = cur[0] < hv[0] ? B[v].x - 14 : B[v].x + GW + 14, w = [sx, B[v].y + B[v].h + 14];
+    pts.push(...octi(cur, w).slice(1), [sx, hv[1]], hv); }
+  else pts.push(...octi(cur, hv).slice(1));
+  return dedup(pts);
+}
+const segsOf = q => q.slice(1).map((p, k) => [q[k], p]);
+function inter([a, b], [c, d]) {
+  const o = (p, q, r) => Math.sign((q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]));
+  return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0;
+}
+const crossings = paths => { let c = 0;
+  for (let i = 0; i < paths.length; i++) for (let j = i+1; j < paths.length; j++)
+    for (const s of segsOf(paths[i])) for (const t of segsOf(paths[j])) if (inter(s, t)) c++;
+  return c; };
+
+// 区間の経路探索（路線網の上の最短経路）
+const adj = {}; names.forEach(a => adj[a] = []);
+corridors.forEach(([u, v]) => { const d = Math.hypot(P(areas[u])[0]-P(areas[v])[0], P(areas[u])[1]-P(areas[v])[1]); adj[u].push([v, d]); adj[v].push([u, d]); });
+function route(s, t) { const dist = {[s]: 0}, prev = {}, todo = new Set(names);
+  while (todo.size) { const u = [...todo].reduce((a, b) => (dist[a] ?? 1e9) <= (dist[b] ?? 1e9) ? a : b); todo.delete(u);
+    adj[u].forEach(([v, w]) => { if ((dist[u] + w) < (dist[v] ?? 1e9)) { dist[v] = dist[u] + w; prev[v] = u; } }); }
+  const path = [t]; while (path[0] !== s) path.unshift(prev[path[0]]); return path; }
+const moves = people.flatMap((p, i) => p.r.slice(1).map(([a, s], k) => ({i, from: p.r[k][0], to: a, tEnd: p.r[k][2], tStart: s, path: route(p.r[k][0], a)})));
+const key = (u, v) => [u, v].sort().join('|');
+const usage = {}; moves.forEach(m => m.path.slice(1).forEach((v, k) => (usage[key(m.path[k], v)] ??= new Set()).add(m.i)));
+
+// ---- 配置の評価（段の順序 rows、束の順序 order） ----
+function build(rows, order) {
+  const rowY = (a, i) => B[a].y + 10 + rows[a].indexOf(i)*ROW + 1;
+  return people.map((p, i) => {
+    const pts = [];
+    p.r.forEach(([a, s, e], k) => { const y = rowY(a, i);
+      if (k) { const m = moves.find(m => m.i === i && m.tStart === s), side = B[a].x - 6;
+        // 前の駅から：束の中の位置へ → 区間をたどる → 到着の枠の左の縁から自分の段へ
+        m.path.slice(1).forEach((v, j) => { const u = m.path[j], [c1, c2] = [u, v].sort(), base = corridorPath(c1, c2);
+          const users = [...usage[key(u, v)]].sort((x, y) => order.indexOf(x) - order.indexOf(y));
+          let q = offset(base, (users.indexOf(i) - (users.length-1)/2) * GAP); if (u !== c1) q = [...q].reverse();
+          pts.push(...q); });
+        pts.push([side, pts[pts.length-1][1]], [side, y], [TX(a, s), y]); }
+      else pts.push([TX(a, s), y]);
+      pts.push([TX(a, e), y]);
+      const nx = p.r[k+1]; if (nx) pts.push([B[a].x + GW + 6, y], [B[a].x + GW + 6, hub(a)[1] + 6]); });
+    return dedup(pts); });
+}
+const perms = a => a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i+1)]).map(p => [x, ...p]));
+let rows = Object.fromEntries(names.map(a => [a, ids(a)])), order = people.map((_, i) => i);
+const naive = crossings(build(rows, order));
+// 座標降下：束の順序（5! 通り）→ 各駅の段の順序 → もう一度束の順序
+// ponytail: 総当たりの座標降下。人物が 8 人を超えたら ILP（LOOM の方式）へ
+const bestOrder = () => { order = perms(order).reduce((b, o) => crossings(build(rows, o)) < crossings(build(rows, b)) ? o : b, order); };
+const bestRows = () => names.forEach(a => { rows[a] = perms(rows[a]).reduce((b, o) => {
+  const t = {...rows, [a]: o}, u = {...rows, [a]: b}; return crossings(build(t, order)) < crossings(build(u, order)) ? o : b; }, rows[a]); });
+bestOrder(); bestRows(); bestOrder();
+const optimized = crossings(build(rows, order));
+
+function drawGlyphs(svg, rowsUsed) {
+  names.forEach(a => { const b = B[a], X = t => TX(a, t), rowY = i => b.y + 10 + rowsUsed[a].indexOf(i)*ROW + 1;
+    el(svg, 'rect', {x:b.x, y:b.y, width:b.w, height:b.h, rx:6, fill:'#fff', stroke:'#333', 'stroke-width':1.3});
+    overlaps(a).forEach(([s, e]) => el(svg, 'rect', {x:X(s), y:b.y+3, width:X(e)-X(s), height:b.h-14, fill:'#DADDE2'}));
+    [1900, 1910, 1920].forEach(t => el(svg, 'line', {x1:X(t), x2:X(t), y1:b.y+3, y2:b.y+b.h-11, stroke:'#bbb', 'stroke-dasharray':'1 2'}));
+    [1900, 1920].forEach(t => el(svg, 'text', {x:X(t), y:b.y+b.h-2, 'text-anchor':'middle', style:'font-size:8px', fill:'#888'}, t));
+    el(svg, 'text', {x:b.x+b.w+4, y:b.y+10, 'font-weight':700, fill:'#1F4E79'}, a);
+    stays[a].forEach(s => el(svg, 'line', {x1:X(s.s), x2:X(s.e), y1:rowY(s.i), y2:rowY(s.i), stroke:people[s.i].c, 'stroke-width':5, 'stroke-linecap':'round'})); });
+}
+// 左：工夫を入れる前（棒の端どうしを直線で結ぶ）
+(() => { const svg = document.getElementById('before'), r0 = Object.fromEntries(names.map(a => [a, ids(a)]));
+  const rowY = (a, i) => B[a].y + 10 + r0[a].indexOf(i)*ROW + 1;
+  const paths = people.map((p, i) => p.r.map(([a, s, e]) => [[TX(a, s), rowY(a, i)], [TX(a, e), rowY(a, i)]]).flat());
+  drawGlyphs(svg, r0);
+  paths.forEach((q, i) => el(svg, 'polyline', {points: q.map(v => v.join(',')).join(' '), fill:'none', stroke:people[i].c, 'stroke-width':2.5, opacity:.9}));
+  document.getElementById('cb').textContent = `工夫を入れる前：線どうしの交差 ${crossings(paths)} 回`; })();
+// 右：路線網＋並走の束＋交差の最少化
+(() => { const svg = document.getElementById('after'), paths = build(rows, order);
+  corridors.forEach(([u, v]) => { const [c1, c2] = [u, v].sort();
+    el(svg, 'polyline', {points: corridorPath(c1, c2).map(q => q.join(',')).join(' '), fill:'none', stroke:'#E3E6EA', 'stroke-width':26, 'stroke-linejoin':'round', 'stroke-linecap':'round'}); });
+  drawGlyphs(svg, rows);
+  paths.forEach((q, i) => { const pts = q.map(v => v.join(',')).join(' ');
+    el(svg, 'polyline', {points: pts, fill:'none', stroke:'#fff', 'stroke-width':5, 'stroke-linejoin':'round'});
+    el(svg, 'polyline', {points: pts, fill:'none', stroke:people[i].c, 'stroke-width':2.5, 'stroke-linejoin':'round'}); });
+  names.forEach(a => { const [x, y] = hub(a); el(svg, 'circle', {cx:x, cy:y, r:4, fill:'#fff', stroke:'#333', 'stroke-width':1.5}); });
+  document.getElementById('ca').textContent = `路線網＋並走の束＋順序の最適化：線どうしの交差 ${optimized} 回（最適化の前は ${naive} 回）`; })();
+</script>

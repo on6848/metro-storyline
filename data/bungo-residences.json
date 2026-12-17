@@ -1,0 +1,1709 @@
+{
+ "people": [
+  {
+   "name": "夏目漱石",
+   "stays": [
+    {
+     "area": "小石川",
+     "detail": "小石川白山御殿町23番地（現・白山3-1-23）新福寺の2階で自炊",
+     "start": 1884,
+     "end": 1885,
+     "start_note": "明治17年",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "文京区「文京ゆかりの文人 夏目漱石」 https://www.city.bunkyo.lg.jp/bunka/kanko/bunjin/soseki.html ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石",
+     "confidence": "確認済み",
+     "town_lat": 35.71775,
+     "town_lon": 139.74524,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "神田",
+     "detail": "猿楽町の末富屋に下宿",
+     "start": 1885,
+     "end": 1886,
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石",
+     "confidence": "出典1件",
+     "town_lat": 35.69844,
+     "town_lon": 139.76036,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（神田猿楽町一丁目）"
+    },
+    {
+     "area": "本所",
+     "detail": "本所の江東義塾の寄宿舎",
+     "start": 1886,
+     "end": 1887,
+     "end_note": "1887年に病気のため自宅へ戻る。自宅の住所は記載なし",
+     "source": "日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川表町73番地（現・小石川3-5-4）法蔵院に間借り",
+     "start": 1894,
+     "end": 1895,
+     "start_note": "明治27年10月",
+     "end_basis": "次の東京外の開始年（松山赴任、Wikipedia）",
+     "source": "文京区「文京ゆかりの文人 夏目漱石」 https://www.city.bunkyo.lg.jp/bunka/kanko/bunjin/soseki.html",
+     "confidence": "出典1件",
+     "town_lat": 35.71258,
+     "town_lon": 139.7458,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "松山（1895）・熊本（1896〜）・ロンドン（1900年10月末〜1902年12月）",
+     "start": 1895,
+     "end": 1903,
+     "end_note": "1903年1月に東京（矢来町）に住む",
+     "source": "日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "矢来町3中ノ丸",
+     "start": 1903,
+     "end": 1903,
+     "start_note": "明治36年1月",
+     "end_note": "同年3月",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件",
+     "town_lat": 35.70211,
+     "town_lon": 139.73224,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "千駄木",
+     "detail": "本郷駒込千駄木町57番地（現・向丘2-20-7）",
+     "start": 1903,
+     "end": 1906,
+     "start_note": "明治36年3月（Wikipediaは3月3日）",
+     "end_note": "明治39年12月",
+     "source": "文京区「文京ゆかりの文人 夏目漱石」 https://www.city.bunkyo.lg.jp/bunka/kanko/bunjin/soseki.html ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石 ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "確認済み",
+     "town_lat": 35.7218,
+     "town_lon": 139.75833,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "森鷗外が1890〜1892年に住んだ家と同じ（文京区「文京ゆかりの文人 森鴎外」）"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷駒込西片10番ろノ7（現・西片1-12-8）",
+     "start": 1906,
+     "end": 1907,
+     "start_note": "明治39年12月",
+     "end_note": "1907年9月",
+     "source": "文京区「文京ゆかりの文人 夏目漱石」 https://www.city.bunkyo.lg.jp/bunka/kanko/bunjin/soseki.html ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石",
+     "confidence": "確認済み",
+     "town_lat": 35.71418,
+     "town_lon": 139.7532,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "早稲田南町7（漱石山房）",
+     "start": 1907,
+     "end": 1916,
+     "start_note": "明治40年9月",
+     "end_note": "大正5年12月9日没",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石 ／ 新宿区「新宿区指定文化財一覧（令和8年5月1日現在）」 https://www.city.shinjuku.lg.jp/content/000360399.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.70437,
+     "town_lon": 139.72325,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（番地まで一致せず町の代表点）"
+    }
+   ]
+  },
+  {
+   "name": "森鷗外",
+   "stays": [
+    {
+     "area": "東京外",
+     "detail": "ドイツ留学（ライプツィヒ・ドレスデン・ミュンヘン・ベルリン）",
+     "start": 1884,
+     "end": 1888,
+     "end_note": "Wikipediaではベルリン滞在が1888年7月まで",
+     "source": "日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外 ／ 文京区「森鷗外」紹介ページ https://www.city.bunkyo.lg.jp/b014/p004367.html",
+     "confidence": "確認済み"
+    },
+    {
+     "area": "下谷・根岸",
+     "detail": "上野花園町（番地は出典に記載なし）",
+     "start": 1888,
+     "end": 1890,
+     "start_note": "帰国後（帰国年1888はWikipediaと文京区ページの留学期間による）",
+     "end_note": "1890年10月に千駄木町57番地へ",
+     "source": "文京区「森鷗外」紹介ページ https://www.city.bunkyo.lg.jp/b014/p004367.html",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込千駄木町57番地（現・向丘2-20-7）（千朶山房）",
+     "start": 1890,
+     "end": 1892,
+     "start_note": "明治23年10月（月はWikipedia）",
+     "end_note": "明治25年1月",
+     "source": "文京区「文京ゆかりの文人 森鴎外」 https://www.city.bunkyo.lg.jp/b014/p003918/index.html ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外 ／ 文京区「森鷗外」紹介ページ https://www.city.bunkyo.lg.jp/b014/p004367.html",
+     "confidence": "確認済み",
+     "town_lat": 35.7218,
+     "town_lon": 139.75833,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込千駄木町21番地（現・千駄木1-23-4）観潮楼",
+     "start": 1892,
+     "end": 1894,
+     "start_note": "明治25年1月",
+     "end_note": "1894年8月 日清戦争で広島へ",
+     "source": "文京区「文京ゆかりの文人 森鴎外」 https://www.city.bunkyo.lg.jp/b014/p003918/index.html ／ 東京都教育委員会「東京文化財ウィーク2016 文化財めぐり 千駄木・谷中界隈」 https://www.syougai.metro.tokyo.lg.jp/bunkazai/pro2016/sendagijp.pdf ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "確認済み",
+     "town_lat": 35.725,
+     "town_lon": 139.76065,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "日清戦争従軍（広島・大連・台湾）",
+     "start": 1894,
+     "end": 1895,
+     "start_note": "1894年8月",
+     "end_note": "1895年10月まで台湾総督府",
+     "source": "日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込千駄木町21番地 観潮楼",
+     "start": 1895,
+     "end": 1899,
+     "end_note": "1899年6月 小倉赴任",
+     "source": "文京区「文京ゆかりの文人 森鴎外」 https://www.city.bunkyo.lg.jp/b014/p003918/index.html ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "出典1件",
+     "town_lat": 35.725,
+     "town_lon": 139.76065,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "帰京の月は未確認"
+    },
+    {
+     "area": "東京外",
+     "detail": "小倉（第12師団軍医部長）",
+     "start": 1899,
+     "end": 1902,
+     "start_note": "1899年6月19日",
+     "end_note": "1902年3月26日",
+     "source": "日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込千駄木町21番地 観潮楼",
+     "start": 1902,
+     "end": 1904,
+     "start_note": "1902年3月 第1師団軍医部長として東京へ",
+     "end_note": "1904年4月 日露戦争に出征",
+     "source": "文京区「文京ゆかりの文人 森鴎外」 https://www.city.bunkyo.lg.jp/b014/p003918/index.html ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "出典1件",
+     "town_lat": 35.725,
+     "town_lon": 139.76065,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "日露戦争従軍（第2軍軍医部長）",
+     "start": 1904,
+     "end": 1906,
+     "start_note": "1904年4月",
+     "end_note": "1906年1月帰国",
+     "source": "日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込千駄木町21番地 観潮楼",
+     "start": 1906,
+     "end": 1922,
+     "start_note": "1906年1月",
+     "end_note": "大正11年7月9日 同地で没",
+     "source": "文京区「文京ゆかりの文人 森鴎外」 https://www.city.bunkyo.lg.jp/b014/p003918/index.html ／ 東京都教育委員会「東京文化財ウィーク2016 文化財めぐり 千駄木・谷中界隈」 https://www.syougai.metro.tokyo.lg.jp/bunkazai/pro2016/sendagijp.pdf ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+     "confidence": "確認済み",
+     "town_lat": 35.725,
+     "town_lon": 139.76065,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    }
+   ]
+  },
+  {
+   "name": "樋口一葉",
+   "stays": [
+    {
+     "area": "本郷",
+     "detail": "本郷菊坂町70番地（現・本郷4-32）",
+     "start": 1890,
+     "end": 1892,
+     "start_note": "明治23年9月",
+     "end_note": "明治25年5月",
+     "source": "文京区「文京ゆかりの文人 樋口一葉」 https://www.city.bunkyo.lg.jp/b014/p003900.html ／ 日本語版Wikipedia「樋口一葉」（記事に脚注あり） https://ja.wikipedia.org/wiki/樋口一葉 ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "確認済み",
+     "town_lat": 35.70948,
+     "town_lon": 139.75621,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷菊坂町69番地（現・本郷4-31）",
+     "start": 1892,
+     "end": 1893,
+     "start_note": "明治25年5月",
+     "end_note": "1893年7月（Wikipedia）",
+     "source": "文京区「文京ゆかりの文人 樋口一葉」 https://www.city.bunkyo.lg.jp/b014/p003900.html ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "確認済み",
+     "town_lat": 35.70984,
+     "town_lon": 139.75572,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "下谷・根岸",
+     "detail": "下谷龍泉寺町（現・台東区竜泉1丁目）雑貨店を開業",
+     "start": 1893,
+     "end": 1894,
+     "start_note": "1893年7月",
+     "end_note": "Wikipediaは1894年5月に転居、神奈川新聞は「翌年4月」まで",
+     "source": "日本語版Wikipedia「樋口一葉」（記事に脚注あり） https://ja.wikipedia.org/wiki/樋口一葉 ／ 神奈川新聞 カナロコ 記事（一葉の龍泉寺町時代） https://www.kanaloco.jp/news/culture/bunka/article-726879.html",
+     "confidence": "食い違いあり",
+     "town_lat": 35.7235,
+     "town_lon": 139.78911,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（竜泉一丁目）"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷丸山福山町4番地（現・西片1-17-18）",
+     "start": 1894,
+     "end": 1896,
+     "start_note": "明治27年5月",
+     "end_note": "明治29年11月23日没",
+     "source": "文京区「文京ゆかりの文人 樋口一葉」 https://www.city.bunkyo.lg.jp/b014/p003900.html ／ 日本語版Wikipedia「樋口一葉」（記事に脚注あり） https://ja.wikipedia.org/wiki/樋口一葉 ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "食い違いあり",
+     "town_lat": 35.71467,
+     "town_lon": 139.75288,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "現住所が文京区の人物ページでは西片1-17-18、施設一覧では「樋口一葉終焉の地 西片1-17-8」"
+    }
+   ]
+  },
+  {
+   "name": "正岡子規",
+   "stays": [
+    {
+     "area": "本郷",
+     "detail": "本郷真砂町18番地（現・本郷4-10-1）常盤会寄宿舎（炭団坂上）",
+     "start": 1888,
+     "end": 1891,
+     "start_note": "明治21年（Wikipediaは1888年9月に寄宿舎入り）",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "文京区「文京ゆかりの文人 正岡子規」 https://www.city.bunkyo.lg.jp/b014/p003927.html ／ 日本語版Wikipedia「正岡子規」（記事に脚注あり） https://ja.wikipedia.org/wiki/正岡子規",
+     "confidence": "確認済み",
+     "town_lat": 35.70908,
+     "town_lon": 139.75607,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "文京区の施設一覧では「坪内逍遥旧居跡」も本郷4-10-1"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷駒込追分町30番地（現・向丘2-9付近）",
+     "start": 1891,
+     "end": 1892,
+     "start_note": "明治24年",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "文京区「文京ゆかりの文人 正岡子規」 https://www.city.bunkyo.lg.jp/b014/p003927.html",
+     "confidence": "出典1件",
+     "town_lat": 35.71971,
+     "town_lon": 139.75819,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "下谷・根岸",
+     "detail": "上根岸（現・台東区根岸）",
+     "start": 1892,
+     "end": 1894,
+     "start_note": "明治25年",
+     "end_basis": "次の居住（子規庵）の開始年",
+     "source": "新宿区「漱石ゆかりの人物たち」 https://www.city.shinjuku.lg.jp/kanko/bunka01_000103.html",
+     "confidence": "出典1件",
+     "note": "番地は出典に記載なし"
+    },
+    {
+     "area": "下谷・根岸",
+     "detail": "上根岸の子規庵（陸羯南邸の隣）",
+     "start": 1894,
+     "end": 1895,
+     "start_note": "明治27年",
+     "end_note": "1895年4月 日清戦争の従軍記者として渡航（Wikipedia）",
+     "source": "東京都教育委員会「東京文化財ウィーク2016 文化財めぐり 千駄木・谷中界隈」 https://www.syougai.metro.tokyo.lg.jp/bunkazai/pro2016/sendagijp.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "東京外",
+     "detail": "日清戦争従軍（遼東半島）・神戸病院・須磨保養院・松山で漱石の下宿に同宿",
+     "start": 1895,
+     "end": 1895,
+     "start_note": "1895年4月",
+     "end_note": "1895年10月 再上京（Wikipedia）",
+     "source": "日本語版Wikipedia「正岡子規」（記事に脚注あり） https://ja.wikipedia.org/wiki/正岡子規 ／ 新宿区「漱石ゆかりの人物たち」 https://www.city.shinjuku.lg.jp/kanko/bunka01_000103.html",
+     "confidence": "確認済み"
+    },
+    {
+     "area": "下谷・根岸",
+     "detail": "上根岸の子規庵",
+     "start": 1895,
+     "end": 1902,
+     "start_note": "1895年10月",
+     "end_note": "明治35年9月19日 上根岸で没",
+     "source": "東京都教育委員会「東京文化財ウィーク2016 文化財めぐり 千駄木・谷中界隈」 https://www.syougai.metro.tokyo.lg.jp/bunkazai/pro2016/sendagijp.pdf ／ 日本語版Wikipedia「正岡子規」（記事に脚注あり） https://ja.wikipedia.org/wiki/正岡子規",
+     "confidence": "確認済み"
+    }
+   ]
+  },
+  {
+   "name": "坪内逍遥",
+   "stays": [
+    {
+     "area": "本郷",
+     "detail": "炭団坂の上の家（永富謙八の出資で新築した寄宿舎向きの家）",
+     "start": 1884,
+     "end": 1887,
+     "start_note": "明治17年ごろ",
+     "end_note": "明治20年",
+     "source": "文京区「文京ゆかりの文人 坪内逍遥」 https://www.city.bunkyo.lg.jp/b014/p003939.html ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "出典1件",
+     "town_lat": 35.70908,
+     "town_lon": 139.75607,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（文京区施設一覧の「坪内逍遥旧居跡 本郷4-10-1」）",
+     "note": "旧居跡の所在地を炭団坂上の家に当てたのは施設一覧の記載による。どちらの家の跡かは出典に明記なし"
+    },
+    {
+     "area": "本郷",
+     "detail": "真砂町内の家（番地は記載なし）",
+     "start": 1887,
+     "end": 1889,
+     "start_note": "明治20年",
+     "end_basis": "次の居住（余丁町）の開始年月",
+     "source": "文京区「文京ゆかりの文人 坪内逍遥」 https://www.city.bunkyo.lg.jp/b014/p003939.html",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "大久保",
+     "detail": "大久保余丁町112",
+     "start": 1889,
+     "end": 1920,
+     "start_note": "明治22年6月",
+     "end_note": "新宿区の一覧は在住期間を「明治22年6月〜昭和10年2月」とする。熱海の双柿舎は1920年建築（観光情報サイト）",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf ／ 新宿区「新宿区指定文化財一覧（令和8年5月1日現在）」 https://www.city.shinjuku.lg.jp/content/000360399.pdf",
+     "confidence": "食い違いあり",
+     "town_lat": 35.69707,
+     "town_lon": 139.71426,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（区指定史跡「坪内逍遙旧居跡」の所在地 余丁町7の先）"
+    },
+    {
+     "area": "東京外",
+     "detail": "熱海 双柿舎",
+     "start": 1920,
+     "end": 1935,
+     "start_note": "大正9年（建築年、観光情報サイトのみ）",
+     "end_note": "昭和10年2月28日 双柿舎で没（Wikipedia）",
+     "source": "るるぶ&more「双柿舎」（観光情報サイト） https://rurubu.jp/andmore/spot/80022100 ／ 日本語版Wikipedia「坪内逍遥」（記事に脚注あり。冒頭に出典不足の注意書き） https://ja.wikipedia.org/wiki/坪内逍遥",
+     "confidence": "食い違いあり",
+     "note": "移住の年を公的機関の出典で確認できていない"
+    }
+   ]
+  },
+  {
+   "name": "尾崎紅葉",
+   "stays": [
+    {
+     "area": "牛込・早稲田",
+     "detail": "牛込北町41",
+     "start": 1889,
+     "end": 1891,
+     "start_note": "明治22年12月",
+     "end_note": "明治24年3月",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "食い違いあり",
+     "town_lat": 35.69995,
+     "town_lon": 139.73503,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（北町）",
+     "note": "文京区は明治23年9月に本郷森川町に住んだとする（同時期の別住所）"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷森川町1番地宮裏297号（現・本郷6-14）",
+     "start": 1890,
+     "end": 1891,
+     "start_note": "明治23年9月",
+     "end_basis": "次の居住（横寺町、新宿区の資料）の開始年月",
+     "source": "文京区「文京ゆかりの文人 尾崎紅葉」 https://www.city.bunkyo.lg.jp/b014/p003893.html",
+     "confidence": "食い違いあり",
+     "town_lat": 35.71288,
+     "town_lon": 139.75784,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "新宿区の資料では同時期に牛込北町41"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "牛込横寺町47",
+     "start": 1891,
+     "end": 1903,
+     "start_note": "明治24年3月",
+     "end_note": "明治36年10月30日 同地で没",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf ／ 新宿区「新宿区指定文化財一覧（令和8年5月1日現在）」 https://www.city.shinjuku.lg.jp/content/000360399.pdf ／ 文京区「文京ゆかりの文人 尾崎紅葉」 https://www.city.bunkyo.lg.jp/b014/p003893.html",
+     "confidence": "確認済み",
+     "town_lat": 35.70096,
+     "town_lon": 139.73415,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    }
+   ]
+  },
+  {
+   "name": "石川啄木",
+   "stays": [
+    {
+     "area": "小石川",
+     "detail": "小石川区小日向台町3丁目93番地（現・音羽1-6-1）大館みつ方",
+     "start": 1902,
+     "end": 1903,
+     "start_note": "明治35年11月",
+     "end_note": "1903年2月 父の迎えで帰郷（Wikipedia）",
+     "source": "文京区「文京ゆかりの文人 石川啄木」 https://www.city.bunkyo.lg.jp/b014/p003886.html ／ 日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+     "confidence": "確認済み",
+     "town_lat": 35.71307,
+     "town_lon": 139.73143,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "岩手（故郷で療養）",
+     "start": 1903,
+     "end": 1904,
+     "start_note": "1903年2月",
+     "end_note": "1904年10月31日 再上京",
+     "source": "日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷区向ヶ岡弥生町3番地（現・弥生2-15）村井方",
+     "start": 1904,
+     "end": 1905,
+     "start_note": "明治37年10月",
+     "end_note": "1905年5月19日 東京を離れる（Wikipedia）",
+     "source": "文京区「文京ゆかりの文人 石川啄木」 https://www.city.bunkyo.lg.jp/b014/p003886.html ／ 日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+     "confidence": "確認済み",
+     "town_lat": 35.71692,
+     "town_lon": 139.76331,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "仙台・盛岡・渋民村・函館・札幌・小樽・釧路",
+     "start": 1905,
+     "end": 1908,
+     "start_note": "1905年5月",
+     "end_note": "1908年4月24日 上京。4月28日から千駄ヶ谷の新詩社に一時滞在",
+     "source": "日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷区菊坂町82番地（現・本郷5-5-16）赤心館",
+     "start": 1908,
+     "end": 1908,
+     "start_note": "明治41年5月（Wikipediaは5月4日）",
+     "end_note": "1908年9月",
+     "source": "文京区「文京ゆかりの文人 石川啄木」 https://www.city.bunkyo.lg.jp/b014/p003886.html ／ 日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+     "confidence": "確認済み",
+     "town_lat": 35.70932,
+     "town_lon": 139.7574,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷区森川町1番地新坂359番地（現・本郷6-10-12）蓋平館別荘",
+     "start": 1908,
+     "end": 1909,
+     "start_note": "明治41年9月",
+     "end_note": "1909年6月",
+     "source": "文京区「文京ゆかりの文人 石川啄木」 https://www.city.bunkyo.lg.jp/b014/p003886.html ／ 日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+     "confidence": "確認済み",
+     "town_lat": 35.71197,
+     "town_lon": 139.7565,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "本郷",
+     "detail": "本郷区弓町2丁目17番地（現・本郷2-38-9）喜之床",
+     "start": 1909,
+     "end": 1911,
+     "start_note": "明治42年6月",
+     "end_note": "1911年8月",
+     "source": "文京区「文京ゆかりの文人 石川啄木」 https://www.city.bunkyo.lg.jp/b014/p003886.html ／ 日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木 ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "確認済み",
+     "town_lat": 35.70717,
+     "town_lon": 139.75821,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川区久堅町74番地46号（現・小石川5-11-7）",
+     "start": 1911,
+     "end": 1912,
+     "start_note": "明治44年8月",
+     "end_note": "明治45年4月13日 同地で没",
+     "source": "文京区「文京ゆかりの文人 石川啄木」 https://www.city.bunkyo.lg.jp/b014/p003886.html ／ 日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木 ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "確認済み",
+     "town_lat": 35.71694,
+     "town_lon": 139.74106,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    }
+   ]
+  },
+  {
+   "name": "北原白秋",
+   "stays": [
+    {
+     "area": "牛込・早稲田",
+     "detail": "牛込下戸塚町41【清致館】",
+     "start": 1904,
+     "end": 1905,
+     "start_note": "明治37年9月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "高田馬場",
+     "start": 1905,
+     "end": 1906,
+     "start_note": "明治38年3月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "戸塚村大字源兵衛",
+     "start": 1906,
+     "end": 1907,
+     "start_note": "明治39年夏",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "牛込北山伏町",
+     "start": 1907,
+     "end": 1908,
+     "start_note": "明治40年",
+     "end_note": "明治41年10月",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件",
+     "town_lat": 35.70008,
+     "town_lon": 139.7301,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（北山伏町）"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "牛込神楽町2",
+     "start": 1908,
+     "end": 1909,
+     "start_note": "明治41年10月",
+     "end_note": "明治42年10月",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込動坂町364（現・千駄木5-47-6）",
+     "start": 1909,
+     "end": 1910,
+     "start_note": "明治42年10月",
+     "end_note": "1910年2月に牛込へ（文京区・新宿区とも）",
+     "source": "文京区「文京ゆかりの文人 北原白秋」 https://www.city.bunkyo.lg.jp/b014/p003905.html",
+     "confidence": "食い違いあり",
+     "town_lat": 35.72957,
+     "town_lon": 139.75851,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "文京区のページは「1909年から8年間千駄木に住んだ」とも書くが、同じページと新宿区の資料が1910年2月の牛込転居を記す"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "新小川町3-34（牛込新小川町3丁目）",
+     "start": 1910,
+     "end": 1910,
+     "start_note": "明治43年2月",
+     "end_note": "明治43年9月（新宿区）",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf ／ 文京区「文京ゆかりの文人 北原白秋」 https://www.city.bunkyo.lg.jp/b014/p003905.html",
+     "confidence": "確認済み",
+     "town_lat": 35.70624,
+     "town_lon": 139.74219,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（新小川町）"
+    },
+    {
+     "area": "原宿",
+     "detail": "原宿（番地は記載なし）",
+     "start": 1910,
+     "end": 1913,
+     "end_basis": "次の東京外（三崎移住）の開始年",
+     "source": "日本語版Wikipedia「北原白秋」（記事に脚注あり。居住の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/北原白秋",
+     "confidence": "出典1件",
+     "note": "転居の月は未確認"
+    },
+    {
+     "area": "東京外",
+     "detail": "三浦三崎（約9か月）・小笠原父島",
+     "start": 1913,
+     "end": 1914,
+     "start_note": "1913年5月 三崎へ移住",
+     "end_note": "1914年 小笠原へ移住し、ほどなく帰京",
+     "source": "日本語版Wikipedia「北原白秋」（記事に脚注あり。居住の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/北原白秋",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "小岩",
+     "detail": "小岩町 紫烟草舎",
+     "start": 1916,
+     "end": 1917,
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「北原白秋」（記事に脚注あり。居住の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/北原白秋",
+     "confidence": "出典1件",
+     "note": "1914年の帰京から1916年までの住所は未確認"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込動坂町364（現・千駄木5-47-6）",
+     "start": 1917,
+     "end": 1918,
+     "start_note": "大正6年8月",
+     "end_note": "大正7年2月 小田原へ",
+     "source": "文京区「文京ゆかりの文人 北原白秋」 https://www.city.bunkyo.lg.jp/b014/p003905.html",
+     "confidence": "出典1件",
+     "town_lat": 35.72957,
+     "town_lon": 139.75851,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "東京外",
+     "detail": "神奈川県小田原（御幸浜、のち伝肇寺境内「木菟の家」）",
+     "start": 1918,
+     "end": 1926,
+     "start_note": "大正7年2月",
+     "end_note": "1926年 東京・谷中へ転居（Wikipedia）",
+     "source": "文京区「文京ゆかりの文人 北原白秋」 https://www.city.bunkyo.lg.jp/b014/p003905.html ／ 日本語版Wikipedia「北原白秋」（記事に脚注あり。居住の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/北原白秋",
+     "confidence": "確認済み"
+    }
+   ]
+  },
+  {
+   "name": "芥川龍之介",
+   "stays": [
+    {
+     "area": "本所",
+     "detail": "本所区小泉町（現・墨田区両国）芥川家",
+     "start": 1892,
+     "end": 1910,
+     "start_note": "生後7か月ごろ（1892年）",
+     "end_basis": "次の居住（内藤新宿）の開始年",
+     "source": "日本語版Wikipedia「芥川龍之介」（記事に脚注あり） https://ja.wikipedia.org/wiki/芥川龍之介",
+     "confidence": "出典1件",
+     "town_lat": 35.69411,
+     "town_lon": 139.78986,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（両国）"
+    },
+    {
+     "area": "新宿",
+     "detail": "内藤新宿2-71",
+     "start": 1910,
+     "end": 1914,
+     "start_note": "明治43年秋",
+     "end_note": "大正3年",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "田端",
+     "detail": "田端435（現・北区田端1-20）一家で新築転入",
+     "start": 1914,
+     "end": null,
+     "start_note": "大正3年",
+     "end_note": "未確認（鎌倉へ移った年月を出典で確認できていない）",
+     "source": "田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+     "confidence": "食い違いあり",
+     "town_lat": 35.73684,
+     "town_lon": 139.76048,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（田端文士村記念館の記念誌「田端435（現1-20）」）",
+     "note": "記念誌の年表は居住期間を「〜没年」とし、鎌倉居住を区切っていない"
+    },
+    {
+     "area": "東京外",
+     "detail": "鎌倉",
+     "start": null,
+     "end": 1919,
+     "start_note": "未確認",
+     "end_note": "1919年（大正8年）に鎌倉から田端（滝野川町）へ戻る",
+     "source": "日本語版Wikipedia「芥川龍之介」（記事に脚注あり） https://ja.wikipedia.org/wiki/芥川龍之介",
+     "confidence": "食い違いあり",
+     "note": "鎌倉に移った年月は出典で確認できていない"
+    },
+    {
+     "area": "田端",
+     "detail": "田端435（現・北区田端1-20）",
+     "start": 1919,
+     "end": 1927,
+     "end_note": "昭和2年7月24日 自宅で没",
+     "source": "日本語版Wikipedia「芥川龍之介」（記事に脚注あり） https://ja.wikipedia.org/wiki/芥川龍之介 ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.73684,
+     "town_lon": 139.76048,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（田端文士村記念館の記念誌「田端435（現1-20）」）"
+    }
+   ]
+  },
+  {
+   "name": "室生犀星",
+   "stays": [
+    {
+     "area": "下谷・根岸",
+     "detail": "下谷根岸 赤倉家に止宿",
+     "start": 1910,
+     "end": 1910,
+     "start_note": "1910年5月",
+     "end_note": "1910年7月",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "千駄木",
+     "detail": "本郷根津片町に下宿",
+     "start": 1910,
+     "end": 1911,
+     "start_note": "1910年7月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "出典1件",
+     "note": "この間に金沢へ戻った期間があるかは未確認"
+    },
+    {
+     "area": "千駄木",
+     "detail": "駒込千駄木町に下宿",
+     "start": 1911,
+     "end": 1913,
+     "start_note": "1911年10月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "出典1件",
+     "note": "この間に金沢へ戻った期間があるかは未確認"
+    },
+    {
+     "area": "千駄木",
+     "detail": "根津神社裏に下宿",
+     "start": 1913,
+     "end": 1915,
+     "start_note": "1913年2月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "出典1件",
+     "note": "1914年2〜3月に前橋に滞在（萩原朔太郎訪問）。金沢へ戻った期間は未確認"
+    },
+    {
+     "area": "千駄木",
+     "detail": "本郷千駄木町に下宿",
+     "start": 1915,
+     "end": 1916,
+     "start_note": "1915年5月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "田端",
+     "detail": "田端163（現・田端3-4）（Wikipediaは「田端（沢田方）」）、のち田端571（現・田端6-4）・田端523（現・田端5-5）",
+     "start": 1916,
+     "end": 1923,
+     "start_note": "大正5年（Wikipediaは1916年7月）",
+     "end_note": "1923年10月 金沢へ（Wikipedia）",
+     "source": "田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf ／ 日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "食い違いあり",
+     "town_lat": 35.73474,
+     "town_lon": 139.75476,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（記念誌「田端163（現3-4）」、最初の住所）",
+     "note": "Wikipediaは1919年10月に田端571へ転居とする。菊池寛のページ（文京区）は1923年9月に「田端523番地室生犀星宅へ避難」とし、記念誌は菊池が「犀星転出の空家」の523に転入としている。記念誌は田端の居住期間を1916〜1928年と通算し、金沢の期間を区切っていない"
+    },
+    {
+     "area": "東京外",
+     "detail": "金沢（池田町・上本多町・川岸町）",
+     "start": 1923,
+     "end": 1925,
+     "start_note": "1923年10月",
+     "end_note": "1925年1月 田端へ戻る",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "食い違いあり",
+     "note": "記念誌の年表はこの期間を区切っていない"
+    },
+    {
+     "area": "田端",
+     "detail": "田端613番地→608番地→523番地",
+     "start": 1925,
+     "end": 1928,
+     "start_note": "1925年1〜4月",
+     "end_note": "1928年9月 金沢、同年11月 大森へ（Wikipedia）。記念誌も田端の居住を「〜1928」とする",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星 ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.73747,
+     "town_lon": 139.75655,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（523番地＝記念誌「現5-5」、最後の住所）"
+    },
+    {
+     "area": "大森",
+     "detail": "大森谷中",
+     "start": 1928,
+     "end": 1932,
+     "start_note": "1928年11月",
+     "end_note": "1932年4月 馬込町東に新築転居",
+     "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+     "confidence": "出典1件"
+    }
+   ]
+  },
+  {
+   "name": "菊池寛",
+   "stays": [
+    {
+     "area": "東京外",
+     "detail": "京都（京都帝国大学英文科）",
+     "start": null,
+     "end": 1916,
+     "start_note": "入学年は出典に記載なし",
+     "end_note": "1916年7月卒業後に上京し時事新報記者",
+     "source": "日本語版Wikipedia「菊池寛」（記事に脚注あり） https://ja.wikipedia.org/wiki/菊池寛",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川武島町（現・水道2-）三須方",
+     "start": 1917,
+     "end": 1918,
+     "start_note": "大正6年秋",
+     "end_note": "大正7年3月",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html",
+     "confidence": "出典1件",
+     "town_lat": 35.70975,
+     "town_lon": 139.73694,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（水道二丁目）",
+     "note": "1916年の上京から1917年秋までの住所は未確認"
+    },
+    {
+     "area": "牛込・早稲田",
+     "detail": "牛込榎町",
+     "start": 1918,
+     "end": 1918,
+     "start_note": "大正7年3月",
+     "end_note": "大正7年9月",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html ／ 新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.70515,
+     "town_lon": 139.72772,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（榎町）"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川中富坂3番地（現・小石川2-4-12）",
+     "start": 1918,
+     "end": 1920,
+     "start_note": "大正7年9月",
+     "end_note": "大正9年2月",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html",
+     "confidence": "出典1件",
+     "town_lat": 35.70895,
+     "town_lon": 139.75064,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川中富坂17番地（現・小石川2-4-3）",
+     "start": 1920,
+     "end": 1922,
+     "start_note": "大正9年2月",
+     "end_note": "大正11年秋",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html",
+     "confidence": "出典1件",
+     "town_lat": 35.7101,
+     "town_lon": 139.75055,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "千駄木",
+     "detail": "小石川林町19番地（現・千石2-）",
+     "start": 1922,
+     "end": 1923,
+     "start_note": "大正11年秋",
+     "end_note": "大正12年夏",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html",
+     "confidence": "出典1件",
+     "town_lat": 35.7237,
+     "town_lon": 139.74052,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（千石二丁目）"
+    },
+    {
+     "area": "千駄木",
+     "detail": "本郷駒込神明町（現・本駒込5-）",
+     "start": 1923,
+     "end": 1923,
+     "start_note": "大正12年夏",
+     "end_note": "1923年9月 震災で田端へ",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html",
+     "confidence": "出典1件",
+     "town_lat": 35.7328,
+     "town_lon": 139.75165,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（本駒込五丁目）"
+    },
+    {
+     "area": "田端",
+     "detail": "田端523（現・田端5-5）",
+     "start": 1923,
+     "end": 1923,
+     "start_note": "大正12年9月（文京区ページは「大正9月」と誤植）",
+     "end_note": "記念誌は居住期間を「約3ヶ月」とする",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+     "confidence": "食い違いあり",
+     "town_lat": 35.73747,
+     "town_lon": 139.75655,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "文京区は「室生犀星宅へ避難」、記念誌は「室生犀星転出の空家に転入」"
+    },
+    {
+     "area": "雑司ヶ谷",
+     "detail": "豊島区雑司ヶ谷町1丁目392番地（現・雑司が谷1-32-5）",
+     "start": null,
+     "end": 1948,
+     "start_note": "大正末（年は特定できない）",
+     "end_note": "昭和23年3月6日 同地で没",
+     "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html",
+     "confidence": "出典1件",
+     "town_lat": 35.71902,
+     "town_lon": 139.72218,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "1924年から大正末までの住所は未確認"
+    }
+   ]
+  },
+  {
+   "name": "永井荷風",
+   "stays": [
+    {
+     "area": "下谷・根岸",
+     "detail": "下谷竹町の鷲津家に預けられる",
+     "start": 1883,
+     "end": 1886,
+     "start_note": "1883年2月",
+     "end_basis": "次の居住（文京区の記載）の開始年",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川金富町45番地（現・春日2-20-24・25付近）",
+     "start": 1886,
+     "end": 1890,
+     "start_note": "明治19年",
+     "end_basis": "次の居住（麹町官舎、Wikipedia）の開始年",
+     "source": "文京区「文京ゆかりの文人 永井荷風」 https://www.city.bunkyo.lg.jp/b014/p003912.html ／ 文京区「旧居跡・墓・史跡・旧跡など（地図で施設を探す）」 https://www.city.bunkyo.lg.jp/b003/p006766.html",
+     "confidence": "食い違いあり",
+     "town_lat": 35.71041,
+     "town_lon": 139.74474,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換",
+     "note": "Wikipediaは1891年6月に「小石川の本邸に戻る」とし、それ以前は下谷竹町・麹町とする"
+    },
+    {
+     "area": "麹町",
+     "detail": "麹町区一丁目の官舎",
+     "start": 1890,
+     "end": 1891,
+     "end_note": "1891年6月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "小石川",
+     "detail": "小石川金富町45番地（本邸）",
+     "start": 1891,
+     "end": 1893,
+     "start_note": "1891年6月（文京区は明治24年）",
+     "end_note": "1893年11月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風 ／ 文京区「文京ゆかりの文人 永井荷風」 https://www.city.bunkyo.lg.jp/b014/p003912.html",
+     "confidence": "確認済み",
+     "town_lat": 35.71041,
+     "town_lon": 139.74474,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    },
+    {
+     "area": "麹町",
+     "detail": "麹町区飯田町三丁目（黐ノ木坂中途）の借家",
+     "start": 1893,
+     "end": 1894,
+     "start_note": "1893年11月",
+     "end_note": "1894年10月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "麹町",
+     "detail": "麹町区一番町42番地の借家",
+     "start": 1894,
+     "end": 1902,
+     "start_note": "1894年10月",
+     "end_note": "1902年5月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件",
+     "town_lat": 35.68735,
+     "town_lon": 139.74152,
+     "town_source": "国土地理院 住所検索APIで現在の同名の町（町全体の代表点）を変換。旧番地と現番地は一致しない（一番町）"
+    },
+    {
+     "area": "大久保",
+     "detail": "牛込区大久保余丁町（一家で転居）",
+     "start": 1902,
+     "end": 1903,
+     "start_note": "1902年5月",
+     "end_note": "1903年 渡米",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "食い違いあり",
+     "note": "新宿区の資料は荷風の余丁町在住を1908年8月からとする"
+    },
+    {
+     "area": "東京外",
+     "detail": "アメリカ（タコマ・カラマズー・ニューヨーク・ワシントン）、フランス（リヨン・パリ）",
+     "start": 1903,
+     "end": 1908,
+     "end_note": "フランスは1907年7月〜1908年",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "大久保",
+     "detail": "大久保余丁町79",
+     "start": 1908,
+     "end": 1915,
+     "start_note": "明治41年8月",
+     "end_note": "1915年5月 築地へ（Wikipedia）。新宿区の資料は在住期間を「〜大正7年12月」と通算",
+     "source": "新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf ／ 新宿区「新宿区指定文化財一覧（令和8年5月1日現在）」 https://www.city.shinjuku.lg.jp/content/000360399.pdf ／ 日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "食い違いあり",
+     "town_lat": 35.69529,
+     "town_lon": 139.71699,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（区指定史跡「永井荷風旧居跡」の所在地 余丁町14-3・4）"
+    },
+    {
+     "area": "京橋",
+     "detail": "京橋区築地一丁目の借家",
+     "start": 1915,
+     "end": 1916,
+     "start_note": "1915年5月",
+     "end_note": "1916年1月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "浅草",
+     "detail": "浅草旅籠町一丁目13番地 米田方",
+     "start": 1916,
+     "end": 1916,
+     "start_note": "1916年1月",
+     "end_note": "1916年5月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "大久保",
+     "detail": "大久保余丁町の本邸（断腸亭）",
+     "start": 1916,
+     "end": 1917,
+     "start_note": "1916年5月",
+     "end_note": "1917年9月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風 ／ 新宿区「新宿区内に在住した文学者たち」（区作成PDF。凡例に全集・伝記・『日本近代文学大事典』等を参考と明記） https://www.city.shinjuku.lg.jp/content/000459526.pdf",
+     "confidence": "確認済み",
+     "town_lat": 35.69529,
+     "town_lon": 139.71699,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換（区指定史跡「永井荷風旧居跡」の所在地）"
+    },
+    {
+     "area": "京橋",
+     "detail": "木挽町九丁目の借家（無用庵）に仮住まい",
+     "start": 1917,
+     "end": 1918,
+     "start_note": "1917年9月",
+     "end_basis": "次の居住の開始年月（出典に転出の記載なし）",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "京橋",
+     "detail": "京橋区築地二丁目30番地",
+     "start": 1918,
+     "end": 1920,
+     "start_note": "1918年12月",
+     "end_note": "1920年5月",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+     "confidence": "出典1件"
+    },
+    {
+     "area": "麻布",
+     "detail": "麻布区市兵衛町一丁目6番地 偏奇館（現・港区六本木1-6）",
+     "start": 1920,
+     "end": 1945,
+     "start_note": "1920年5月（港区は大正9年）",
+     "end_note": "昭和20年3月 空襲で焼失",
+     "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風 ／ 港区「港区ゆかりの文豪」（広報） https://www.city.minato.tokyo.jp/kouhou/kuse/koho/bungou/",
+     "confidence": "確認済み",
+     "town_lat": 35.66454,
+     "town_lon": 139.73949,
+     "town_source": "国土地理院 住所検索API（msearch.gsi.go.jp）で、出典に書かれた現住所を変換"
+    }
+   ]
+  }
+ ],
+ "areas": {
+  "本郷": {
+   "lat": 35.70945,
+   "lon": 139.75523,
+   "ward_now": "文京区",
+   "source": "文京区本郷四丁目の町の代表点（国土地理院 住所検索API）。菊坂・真砂町・森川町・弓町・西片・弥生・追分町を含む"
+  },
+  "千駄木": {
+   "lat": 35.7229,
+   "lon": 139.76187,
+   "ward_now": "文京区",
+   "source": "文京区千駄木二丁目の町の代表点（国土地理院 住所検索API）。駒込千駄木町・動坂町・根津・林町・駒込神明町を含む"
+  },
+  "小石川": {
+   "lat": 35.71314,
+   "lon": 139.74786,
+   "ward_now": "文京区",
+   "source": "文京区小石川三丁目の町の代表点（国土地理院 住所検索API）。小日向・久堅町・表町・中富坂・武島町・金富町・白山御殿町を含む"
+  },
+  "下谷・根岸": {
+   "lat": 35.72488,
+   "lon": 139.77582,
+   "ward_now": "台東区",
+   "source": "台東区根岸二丁目の町の代表点（国土地理院 住所検索API）。上根岸・上野花園町・龍泉寺町・下谷竹町を含む"
+  },
+  "牛込・早稲田": {
+   "lat": 35.70515,
+   "lon": 139.72772,
+   "ward_now": "新宿区",
+   "source": "新宿区榎町の町の代表点（国土地理院 住所検索API）。横寺町・北町・矢来町・北山伏町・神楽町・新小川町・早稲田南町・下戸塚町・高田馬場・戸塚村を含む。榎町は早稲田南町と横寺町のほぼ中間にあるため代表点とした"
+  },
+  "大久保": {
+   "lat": 35.69636,
+   "lon": 139.71568,
+   "ward_now": "新宿区",
+   "source": "新宿区余丁町の町の代表点（国土地理院 住所検索API）。大久保余丁町のみ"
+  },
+  "新宿": {
+   "lat": 35.69006,
+   "lon": 139.70839,
+   "ward_now": "新宿区",
+   "source": "新宿区新宿二丁目の町の代表点（国土地理院 住所検索API）。内藤新宿2-71の現在地は未確認のため町名のみで代表点とした"
+  },
+  "田端": {
+   "lat": 35.73584,
+   "lon": 139.75546,
+   "ward_now": "北区",
+   "source": "北区田端三丁目の町の代表点（国土地理院 住所検索API）"
+  },
+  "麻布": {
+   "lat": 35.66454,
+   "lon": 139.73949,
+   "ward_now": "港区",
+   "source": "港区六本木1-6（旧麻布市兵衛町一丁目、港区の広報による）"
+  },
+  "京橋": {
+   "lat": 35.6693,
+   "lon": 139.77074,
+   "ward_now": "中央区",
+   "source": "中央区築地一丁目の町の代表点（国土地理院 住所検索API）。築地・木挽町を含む。現在の町との対応は未確認"
+  },
+  "浅草": {
+   "lat": 35.71228,
+   "lon": 139.79491,
+   "ward_now": "台東区",
+   "source": "台東区浅草一丁目の町の代表点。旧浅草旅籠町の現在地は未確認のため、浅草の地名で代表点とした"
+  },
+  "本所": {
+   "lat": 35.69411,
+   "lon": 139.78986,
+   "ward_now": "墨田区",
+   "source": "墨田区両国の町の代表点（Wikipedia「本所区小泉町（現：墨田区両国）」による）"
+  },
+  "神田": {
+   "lat": 35.69844,
+   "lon": 139.76036,
+   "ward_now": "千代田区",
+   "source": "千代田区神田猿楽町一丁目の町の代表点"
+  },
+  "麹町": {
+   "lat": 35.68735,
+   "lon": 139.74152,
+   "ward_now": "千代田区",
+   "source": "千代田区一番町の町の代表点。飯田町・官舎の現在地は未確認"
+  },
+  "原宿": {
+   "lat": 35.67155,
+   "lon": 139.70531,
+   "ward_now": "渋谷区",
+   "source": "渋谷区神宮前一丁目の町の代表点。明治の「原宿」と現在の町との対応は未確認の置き値"
+  },
+  "小岩": {
+   "lat": 35.7202,
+   "lon": 139.88519,
+   "ward_now": "江戸川区",
+   "source": "江戸川区南小岩の町の代表点。紫烟草舎の旧所在地との対応は未確認の置き値"
+  },
+  "雑司ヶ谷": {
+   "lat": 35.71902,
+   "lon": 139.72218,
+   "ward_now": "豊島区",
+   "source": "豊島区雑司が谷1-32-5（文京区の菊池寛ページ記載の現住所）"
+  },
+  "大森": {
+   "lat": 35.58728,
+   "lon": 139.72965,
+   "ward_now": "大田区",
+   "source": "大田区大森北の町の代表点。「大森谷中」の現在地は未確認の置き値"
+  },
+  "東京外": {
+   "lat": null,
+   "lon": null,
+   "ward_now": null,
+   "source": "東京府外。地図には置かない"
+  }
+ },
+ "groups": [
+  {
+   "name": "硯友社",
+   "members": [
+    "尾崎紅葉"
+   ],
+   "start": 1885,
+   "end": 1903,
+   "source": "日本語版Wikipedia「硯友社」（脚注24件） https://ja.wikipedia.org/wiki/硯友社",
+   "note": "1885年2月結成、1903年10月の紅葉の死で解体"
+  },
+  {
+   "name": "根岸短歌会（子規庵歌会）",
+   "members": [
+    "正岡子規"
+   ],
+   "start": 1899,
+   "end": 1902,
+   "source": "文京区「文京ゆかりの文人 正岡子規」 https://www.city.bunkyo.lg.jp/b014/p003927.html ／ 日本語版Wikipedia「正岡子規」（記事に脚注あり） https://ja.wikipedia.org/wiki/正岡子規",
+   "note": "開始は文京区ページ（明治32年に子規庵歌会、のち根岸短歌会）。終了は子規の没年（1902年9月）で代用"
+  },
+  {
+   "name": "観潮楼歌会",
+   "members": [
+    "森鷗外",
+    "北原白秋",
+    "石川啄木"
+   ],
+   "start": 1907,
+   "end": 1910,
+   "source": "文京区 報道発表「文京区立森鷗外記念館 特別展『観潮楼歌会―鷗外の歌壇観測』〈事前PR〉」 https://www.city.bunkyo.lg.jp/b003/p008281.html ／ 東京都教育委員会「東京文化財ウィーク2016 文化財めぐり 千駄木・谷中界隈」 https://www.syougai.metro.tokyo.lg.jp/bunkazai/pro2016/sendagijp.pdf ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+   "member_periods": {
+    "森鷗外": [
+     1907,
+     1910
+    ],
+    "北原白秋": [
+     1907,
+     null
+    ],
+    "石川啄木": [
+     1908,
+     null
+    ]
+   },
+   "note": "1907年3月〜1910年4月（Wikipedia）。東京都の資料は明治40〜43年"
+  },
+  {
+   "name": "木曜会（漱石山房）",
+   "members": [
+    "夏目漱石",
+    "芥川龍之介",
+    "菊池寛"
+   ],
+   "start": 1906,
+   "end": 1916,
+   "source": "日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石 ／ 新宿区「文士達」（漱石山房に集まった門下生） https://www.city.shinjuku.lg.jp/kanko/file03_01_00029.html ／ 日本語版Wikipedia「菊池寛」（記事に脚注あり） https://ja.wikipedia.org/wiki/菊池寛",
+   "member_periods": {
+    "夏目漱石": [
+     1906,
+     1916
+    ],
+    "芥川龍之介": [
+     1915,
+     1916
+    ],
+    "菊池寛": [
+     1916,
+     1916
+    ]
+   },
+   "note": "1906年10月11日から木曜会と呼ばれる（Wikipedia、本文脚注なし）。終了は漱石の没年（1916年12月）で代用。芥川の入門は1915年（新宿区）・1915年12月（Wikipedia略年譜）、菊池の出席は1916年（Wikipedia）"
+  },
+  {
+   "name": "第3次『新思潮』",
+   "members": [
+    "芥川龍之介",
+    "菊池寛"
+   ],
+   "start": 1914,
+   "end": 1914,
+   "source": "日本語版Wikipedia「新思潮」（第3次・第4次の項目に直接の脚注なし） https://ja.wikipedia.org/wiki/新思潮 ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+   "note": "1914年2月〜9月"
+  },
+  {
+   "name": "第4次『新思潮』",
+   "members": [
+    "芥川龍之介",
+    "菊池寛"
+   ],
+   "start": 1916,
+   "end": 1917,
+   "source": "日本語版Wikipedia「新思潮」（第3次・第4次の項目に直接の脚注なし） https://ja.wikipedia.org/wiki/新思潮 ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+   "note": "1916年2月〜1917年3月"
+  },
+  {
+   "name": "『スバル』",
+   "members": [
+    "森鷗外",
+    "石川啄木",
+    "北原白秋"
+   ],
+   "start": 1909,
+   "end": 1913,
+   "source": "日本語版Wikipedia「スバル (文芸雑誌)」（脚注2件） https://ja.wikipedia.org/wiki/スバル_(文芸雑誌)",
+   "note": "1909年1月〜1913年12月。啄木は創刊から1年間発行名義人"
+  },
+  {
+   "name": "パンの会",
+   "members": [
+    "北原白秋",
+    "永井荷風"
+   ],
+   "start": 1908,
+   "end": 1913,
+   "source": "日本語版Wikipedia「パンの会」（脚注あり） https://ja.wikipedia.org/wiki/パンの会",
+   "note": "1908年12月に第1回、1913年ごろまで。荷風は「ときおり参会」"
+  },
+  {
+   "name": "『朱欒』",
+   "members": [
+    "北原白秋",
+    "室生犀星"
+   ],
+   "start": 1911,
+   "end": 1913,
+   "source": "日本語版Wikipedia「北原白秋」（記事に脚注あり。居住の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/北原白秋 ／ 日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+   "member_periods": {
+    "北原白秋": [
+     1911,
+     1913
+    ],
+    "室生犀星": [
+     1913,
+     1913
+    ]
+   },
+   "note": "白秋が1911年創刊、1913年廃刊。犀星は1913年1月から廃刊まで毎号寄稿"
+  },
+  {
+   "name": "『感情』（感情詩社）",
+   "members": [
+    "室生犀星"
+   ],
+   "start": 1916,
+   "end": 1919,
+   "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星 ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+   "note": "1916年6月創刊、1919年11月終刊。萩原朔太郎と2人で創刊（朔太郎は人物集合の外）"
+  },
+  {
+   "name": "『三田文学』（慶應義塾）",
+   "members": [
+    "永井荷風"
+   ],
+   "start": 1910,
+   "end": 1916,
+   "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風",
+   "note": "1910年5月創刊・主宰、1916年3月に手を引く"
+  }
+ ],
+ "interactions": [
+  {
+   "people": [
+    "夏目漱石",
+    "正岡子規"
+   ],
+   "year": 1889,
+   "end": 1889,
+   "kind": "会合",
+   "detail": "互いを知る（新宿区は「22歳の時」、Wikipediaは1889年1月）",
+   "source": "新宿区「漱石ゆかりの人物たち」 https://www.city.shinjuku.lg.jp/kanko/bunka01_000103.html ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石",
+   "confidence": "確認済み"
+  },
+  {
+   "people": [
+    "夏目漱石",
+    "正岡子規"
+   ],
+   "year": 1895,
+   "end": 1895,
+   "kind": "同居",
+   "detail": "松山で漱石が下宿の部屋（愚陀仏庵）を病身の子規に貸し同宿（Wikipediaは52日間）",
+   "source": "新宿区「漱石ゆかりの人物たち」 https://www.city.shinjuku.lg.jp/kanko/bunka01_000103.html ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石 ／ 日本語版Wikipedia「正岡子規」（記事に脚注あり） https://ja.wikipedia.org/wiki/正岡子規",
+   "confidence": "確認済み"
+  },
+  {
+   "people": [
+    "夏目漱石",
+    "正岡子規"
+   ],
+   "year": 1901,
+   "end": 1901,
+   "kind": "書簡",
+   "detail": "子規がロンドンの漱石に再度の便りを求める手紙を送る",
+   "source": "新宿区「漱石ゆかりの人物たち」 https://www.city.shinjuku.lg.jp/kanko/bunka01_000103.html",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "森鷗外",
+    "正岡子規"
+   ],
+   "year": 1895,
+   "end": 1895,
+   "kind": "訪問",
+   "detail": "1895年5月、帰国前の子規が第2軍兵站部軍医部長の森林太郎に挨拶（交際が続いたとの記述は要出典）",
+   "source": "日本語版Wikipedia「正岡子規」（記事に脚注あり） https://ja.wikipedia.org/wiki/正岡子規",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "森鷗外",
+    "坪内逍遥"
+   ],
+   "year": 1891,
+   "end": 1891,
+   "kind": "会合",
+   "detail": "没理想論争（誌上の論争）",
+   "source": "日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "森鷗外",
+    "樋口一葉"
+   ],
+   "year": 1896,
+   "end": 1896,
+   "kind": "会合",
+   "detail": "『たけくらべ』を鷗外（と幸田露伴）が『めさまし草』で高く評価（誌上の評価で面会ではない）",
+   "source": "日本語版Wikipedia「樋口一葉」（記事に脚注あり） https://ja.wikipedia.org/wiki/樋口一葉",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "森鷗外",
+    "永井荷風"
+   ],
+   "year": 1910,
+   "end": 1910,
+   "kind": "師弟",
+   "detail": "鷗外が荷風を慶應義塾文学科の教授に推薦",
+   "source": "日本語版Wikipedia「永井荷風」（記事に脚注あり。年譜部分による） https://ja.wikipedia.org/wiki/永井荷風 ／ 日本語版Wikipedia「森鷗外」（記事に脚注あり） https://ja.wikipedia.org/wiki/森鷗外",
+   "confidence": "確認済み"
+  },
+  {
+   "people": [
+    "森鷗外",
+    "北原白秋"
+   ],
+   "year": 1907,
+   "end": 1907,
+   "kind": "会合",
+   "detail": "鷗外が白秋を観潮楼歌会に招く",
+   "source": "日本語版Wikipedia「北原白秋」（記事に脚注あり。居住の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/北原白秋 ／ 文京区 報道発表「文京区立森鷗外記念館 特別展『観潮楼歌会―鷗外の歌壇観測』〈事前PR〉」 https://www.city.bunkyo.lg.jp/b003/p008281.html",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "森鷗外",
+    "石川啄木"
+   ],
+   "year": 1908,
+   "end": 1908,
+   "kind": "会合",
+   "detail": "1908年5月2日、与謝野鉄幹に連れられ観潮楼歌会に出席",
+   "source": "日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木 ／ 文京区 報道発表「文京区立森鷗外記念館 特別展『観潮楼歌会―鷗外の歌壇観測』〈事前PR〉」 https://www.city.bunkyo.lg.jp/b003/p008281.html ／ 文京区「森鷗外」紹介ページ https://www.city.bunkyo.lg.jp/b014/p004367.html",
+   "confidence": "確認済み"
+  },
+  {
+   "people": [
+    "石川啄木",
+    "北原白秋"
+   ],
+   "year": 1908,
+   "end": 1908,
+   "kind": "会合",
+   "detail": "1908年5月2日の観潮楼歌会に同席",
+   "source": "日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "石川啄木",
+    "北原白秋"
+   ],
+   "year": 1912,
+   "end": 1912,
+   "kind": "会合",
+   "detail": "1912年4月15日の啄木の葬儀に白秋が参列",
+   "source": "日本語版Wikipedia「石川啄木」（記事に脚注あり） https://ja.wikipedia.org/wiki/石川啄木",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "北原白秋",
+    "室生犀星"
+   ],
+   "year": 1910,
+   "end": 1910,
+   "kind": "訪問",
+   "detail": "1910年5月、犀星が白秋を訪問",
+   "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "北原白秋",
+    "室生犀星"
+   ],
+   "year": 1912,
+   "end": 1912,
+   "kind": "訪問",
+   "detail": "1912年1月、犀星が白秋を訪問",
+   "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "北原白秋",
+    "室生犀星"
+   ],
+   "year": 1917,
+   "end": 1917,
+   "kind": "訪問",
+   "detail": "1917年3月、犀星が南葛飾の白秋を訪問",
+   "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "夏目漱石",
+    "芥川龍之介"
+   ],
+   "year": 1915,
+   "end": 1916,
+   "kind": "師弟",
+   "detail": "1915年に級友の紹介で漱石門下に入る（Wikipedia略年譜は1915年12月）。1916年に漱石が『鼻』を絶賛",
+   "source": "新宿区「文士達」（漱石山房に集まった門下生） https://www.city.shinjuku.lg.jp/kanko/file03_01_00029.html ／ 日本語版Wikipedia「夏目漱石」（記事に脚注あり。略年譜部分は脚注なし） https://ja.wikipedia.org/wiki/夏目漱石 ／ 日本語版Wikipedia「芥川龍之介」（記事に脚注あり） https://ja.wikipedia.org/wiki/芥川龍之介",
+   "confidence": "確認済み"
+  },
+  {
+   "people": [
+    "夏目漱石",
+    "菊池寛"
+   ],
+   "year": 1916,
+   "end": 1916,
+   "kind": "会合",
+   "detail": "芥川・久米正雄と木曜会に出席",
+   "source": "日本語版Wikipedia「菊池寛」（記事に脚注あり） https://ja.wikipedia.org/wiki/菊池寛",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "芥川龍之介",
+    "菊池寛"
+   ],
+   "year": 1910,
+   "end": 1910,
+   "kind": "会合",
+   "detail": "第一高等学校に同期入学",
+   "source": "日本語版Wikipedia「菊池寛」（記事に脚注あり） https://ja.wikipedia.org/wiki/菊池寛",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "芥川龍之介",
+    "菊池寛"
+   ],
+   "year": 1919,
+   "end": 1919,
+   "kind": "訪問",
+   "detail": "1919年5月、長崎へ旅行",
+   "source": "日本語版Wikipedia「芥川龍之介」（記事に脚注あり） https://ja.wikipedia.org/wiki/芥川龍之介 ／ 日本語版Wikipedia「菊池寛」（記事に脚注あり） https://ja.wikipedia.org/wiki/菊池寛",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "芥川龍之介",
+    "室生犀星"
+   ],
+   "year": 1918,
+   "end": 1918,
+   "kind": "会合",
+   "detail": "知り合う",
+   "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "芥川龍之介",
+    "室生犀星"
+   ],
+   "year": 1924,
+   "end": 1924,
+   "kind": "訪問",
+   "detail": "1924年5月、犀星が金沢に芥川を迎える",
+   "source": "日本語版Wikipedia「室生犀星」（記事に脚注あり。転居の記述の多くは脚注なし） https://ja.wikipedia.org/wiki/室生犀星",
+   "confidence": "出典1件"
+  },
+  {
+   "people": [
+    "菊池寛",
+    "室生犀星"
+   ],
+   "year": 1923,
+   "end": 1923,
+   "kind": "訪問",
+   "detail": "1923年9月の関東大震災で菊池が田端523の犀星宅へ避難（文京区）。記念誌は「犀星転出の空家」に転入とする",
+   "source": "文京区「文京ゆかりの文人 菊池寛」 https://www.city.bunkyo.lg.jp/b014/p003902.html ／ 田端文士村記念館（北区文化振興財団）『開館20周年記念誌』所収「田端文士芸術家年表」「田端ゆかりの文士芸術家たち」 https://kitabunka.or.jp/system/wp-content/themes/html5blank-stable/img/tabata/about/book20.pdf",
+   "confidence": "食い違いあり"
+  }
+ ],
+ "meta": {
+  "period": "おおむね1885〜1930年",
+  "note": "stays の start/end は西暦年。null は出典で確認できない（未確認）。end_basis がある stay は、出典に転出の記載がなく次の居住の開始で終了を置いたもの",
+  "built": "2026-12-17"
+ }
+}

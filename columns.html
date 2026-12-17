@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>駅の年表を列にそろえる（架空のデータ）</title>
+<style>
+ body{font-family:"Noto Sans JP",sans-serif;background:#fff;margin:24px;color:#222}
+ h1{font-size:20px;margin:0 0 6px} .lead{font-size:13px;color:#555;margin:0 0 10px;max-width:1000px}
+ .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;margin:6px 0}
+ .ctrl button{padding:3px 12px;border:1px solid #1F4E79;background:#fff;color:#1F4E79;border-radius:4px;cursor:pointer}
+ .ctrl button.on{background:#1F4E79;color:#fff}
+ svg{background:#FAFAFB;border-radius:10px;max-width:100%;height:auto} text{font-size:12px}
+ .row{display:flex;gap:12px;flex-wrap:wrap} .row figure{margin:0} figcaption{font-size:12px;color:#555;text-align:center}
+ .legend span{display:inline-block;margin-right:14px;font-size:12px} .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+ @media (max-width:760px){body{margin:10px}}
+</style>
+<h1>駅の年表を列にそろえる</h1>
+<p class="lead">駅＝地域。駅を東西の位置で K 本の縦の列に寄せ、列の中では南北の位置の順に並べる。同じ列の年表は左端と幅が同じなので、同じ年は同じ横位置になり、10年ごとの目盛り線が列を縦に貫く。枠の中の横棒＝住んだ期間、灰色の帯＝同じ時期に同じ駅にいた期間、線＝転居（同じ列の中では垂直、列をまたぐときは 45°）。作家A〜Eは架空の人物。</p>
+<div class="legend" id="legend"></div>
+<div class="ctrl" id="ctrl">列の数 K：</div>
+<svg id="main" width="1000" height="560" viewBox="0 0 1000 560"></svg>
+<h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">トレードオフ：列の数 K と2つの指標</h2>
+<p class="lead">時間軸のそろい方＝駅の組のうち、同じ列にあって同じ年が同じ横位置になる組の割合。地理の保存＝駅の組について、東西・南北の向きの関係が地理と一致する割合（路線図の「相対位置」の基準）。</p>
+<svg id="trade" width="620" height="300" viewBox="0 0 620 300"></svg>
+<h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">列の数を変えて並べた図</h2>
+<div class="row" id="multi"></div>
+<script>
+const areas = { '田端':[35.738,139.761], '千駄木':[35.727,139.763], '本郷':[35.707,139.761], '牛込':[35.704,139.736], '早稲田':[35.709,139.720], '麻布':[35.656,139.736] };
+const people = [
+  {n:'作家A', c:'#E4572E', r:[['牛込',1890,1900],['本郷',1900,1907],['早稲田',1907,1916]]},
+  {n:'作家B', c:'#1F77B4', r:[['本郷',1892,1904],['千駄木',1904,1922]]},
+  {n:'作家C', c:'#8E44AD', r:[['麻布',1895,1905],['本郷',1905,1910],['田端',1910,1927]]},
+  {n:'作家D', c:'#2CA02C', r:[['早稲田',1898,1908],['牛込',1908,1915],['田端',1915,1925]]},
+  {n:'作家E', c:'#D08C00', r:[['千駄木',1900,1912],['麻布',1912,1930]]},
+];
+const names = Object.keys(areas), Y0 = 1890, Y1 = 1930, ROW = 9, TOP = 40, BOTTOM = 500, LEFT = 30, RIGHT = 970, CGAP = 70;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+document.getElementById('legend').innerHTML = people.map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('');
+
+const stays = {}; names.forEach(a => stays[a] = []);
+people.forEach((p, i) => p.r.forEach(([a, s, e]) => stays[a].push({i, s, e})));
+const slot = {}; names.forEach(a => slot[a] = Object.fromEntries([...new Set(stays[a].map(s => s.i))].sort().map((id, k) => [id, k])));
+const H = a => Object.keys(slot[a]).length*ROW + 22;
+const overlaps = a => { const o = [], L = stays[a];
+  for (let i = 0; i < L.length; i++) for (let j = i+1; j < L.length; j++) {
+    const s = Math.max(L[i].s, L[j].s), e = Math.min(L[i].e, L[j].e); if (s < e) o.push([s, e]); } return o; };
+
+// 列への割り当て：経度の順に並べ、列の中の経度のばらつき（平方和）が最小になる区切りを総当たりで選ぶ
+// ponytail: 総当たりは駅が十数個まで。増えたら 1 次元の k-means（動的計画法）へ
+function columns(K) {
+  const byLon = [...names].sort((a, b) => areas[a][1] - areas[b][1]), n = byLon.length;
+  const sse = g => { const m = g.reduce((s, a) => s + areas[a][1], 0) / g.length; return g.reduce((s, a) => s + (areas[a][1]-m)**2, 0); };
+  let best = null;
+  const rec = (start, k, acc) => { if (k === 1) { const parts = [...acc, byLon.slice(start)], c = parts.reduce((s, g) => s + sse(g), 0);
+      if (!best || c < best.c) best = {parts, c}; return; }
+    for (let e = start+1; e <= n-k+1; e++) rec(e, k-1, [...acc, byLon.slice(start, e)]); };
+  rec(0, K, []);
+  return best.parts;
+}
+
+function layout(K) {
+  const cols = columns(K), W = (RIGHT - LEFT - (K-1)*CGAP) / K, box = {};
+  const latMax = Math.max(...names.map(a => areas[a][0])), latMin = Math.min(...names.map(a => areas[a][0]));
+  cols.forEach((g, c) => { const x = LEFT + c*(W + CGAP);
+    // 列の中：北から南へ、緯度に比例した位置（枠が重ならないよう最小の間隔で押し下げる）
+    const order = [...g].sort((a, b) => areas[b][0] - areas[a][0]);
+    let prev = null;
+    order.forEach(a => { let y = TOP + (latMax - areas[a][0]) / (latMax - latMin) * (BOTTOM - TOP - 60);
+      if (prev) y = Math.max(y, box[prev].y + box[prev].h + 26);
+      box[a] = {x, y, w: W, h: H(a), col: c}; prev = a; }); });
+  return {cols, W, box};
+}
+
+function octi([x1, y1], [x2, y2]) {
+  const dx = x2-x1, dy = y2-y1, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+  if (Math.abs(dx) >= Math.abs(dy)) { const h = (Math.abs(dx)-d)/2; return [[x1, y1], [x1+sx*h, y1], [x1+sx*(h+d), y2], [x2, y2]]; }
+  const v = (Math.abs(dy)-d)/2; return [[x1, y1], [x1, y1+sy*v], [x1+sx*d, y1+sy*(v+d)], [x2, y2]];
+}
+
+function render(svg, K, small) {
+  svg.innerHTML = '';
+  const {cols, W, box} = layout(K);
+  const TX = (b, t) => b.x + 8 + (t-Y0)/(Y1-Y0)*(b.w-16);
+  const SY = (a, i) => box[a].y + 6 + slot[a][i]*ROW + 3;
+  const bottom = Math.max(...names.map(a => box[a].y + box[a].h));
+  const fs = small ? 'font-size:22px' : '';
+  // 列ごとの共通の目盛り：10年ごとの線を列の上から下まで通す
+  cols.forEach((g, c) => { const b = {x: LEFT + c*(W + CGAP), w: W};
+    for (let t = Y0; t <= Y1; t += 10) { const x = TX(b, t);
+      el(svg, 'line', {x1:x, x2:x, y1:TOP-14, y2:bottom+6, stroke:'#C8CCD2', 'stroke-dasharray':'2 3'});
+      if (!small || t % 20 === 10) { el(svg, 'text', {x, y:TOP-18, 'text-anchor':'middle', fill:'#666', style:fs}, t);
+        el(svg, 'text', {x, y:bottom+22, 'text-anchor':'middle', fill:'#666', style:fs}, t); } } });
+  // 方角
+  if (!small) { el(svg, 'text', {x:LEFT, y:bottom+44, fill:'#777'}, '← 西　　列は東西の順、列の中は北（上）から南（下）の順　　東 →'); }
+  // 駅の枠と共在の帯、住んだ期間の棒
+  names.forEach(a => { const b = box[a];
+    el(svg, 'rect', {x:b.x, y:b.y, width:b.w, height:b.h, rx:7, fill:'#fff', stroke:'#444', 'stroke-width':1.3});
+    overlaps(a).forEach(([s, e]) => el(svg, 'rect', {x:TX(b, s), y:b.y+3, width:TX(b, e)-TX(b, s), height:b.h-6, fill:'#DADDE2'}));
+    el(svg, 'text', {x:b.x+4, y:b.y-5, 'font-weight':700, fill:'#1F4E79', style: small ? 'font-size:22px' : 'font-size:13px'}, a); });
+  // 転居の線（白い縁取りで、通過する枠の上を横切ることを示す）
+  people.forEach((p, i) => p.r.forEach(([a, s], k) => { if (!k) return; const [pa, , pe] = p.r[k-1];
+    const q = octi([TX(box[pa], pe), SY(pa, i)], [TX(box[a], s), SY(a, i)]).map(v => v.join(',')).join(' ');
+    el(svg, 'polyline', {points:q, fill:'none', stroke:'#fff', 'stroke-width':7, 'stroke-linejoin':'round'});
+    el(svg, 'polyline', {points:q, fill:'none', stroke:p.c, 'stroke-width':3, 'stroke-linejoin':'round'}); }));
+  people.forEach((p, i) => p.r.forEach(([a, s, e]) => { const b = box[a];
+    el(svg, 'line', {x1:TX(b, s), x2:TX(b, e), y1:SY(a, i), y2:SY(a, i), stroke:p.c, 'stroke-width':6, 'stroke-linecap':'round'}); }));
+}
+
+const ctrl = document.getElementById('ctrl'), main = document.getElementById('main');
+let K = 3;
+[1, 2, 3, 4, 6].forEach(k => { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { K = k; show(); }; ctrl.appendChild(b); });
+const show = () => { render(main, K); [...ctrl.querySelectorAll('button')].forEach(b => b.classList.toggle('on', +b.textContent === K)); };
+show();
+// 2つの指標
+function metrics(K) { const {box} = layout(K), pairs = [];
+  names.forEach((a, i) => names.slice(i+1).forEach(b => pairs.push([a, b])));
+  const cx = a => box[a].x + box[a].w/2, cy = a => box[a].y + box[a].h/2;
+  const time = pairs.filter(([a, b]) => box[a].col === box[b].col).length / pairs.length;
+  let ok = 0; pairs.forEach(([a, b]) => {
+    if (Math.sign(areas[a][1]-areas[b][1]) === Math.sign(cx(a)-cx(b))) ok++;      // 東西
+    if (Math.sign(areas[a][0]-areas[b][0]) === -Math.sign(cy(a)-cy(b))) ok++; });  // 南北（上が北）
+  return {time, geo: ok / (2*pairs.length)}; }
+(() => { const svg = document.getElementById('trade'), Ks = [1, 2, 3, 4, 5, 6], M = Ks.map(metrics);
+  const X = k => 70 + (k-1)*90, Y = v => 250 - v*200;
+  [0, 0.5, 1].forEach(v => { el(svg, 'line', {x1:60, x2:530, y1:Y(v), y2:Y(v), stroke:'#ddd'}); el(svg, 'text', {x:52, y:Y(v)+4, 'text-anchor':'end', fill:'#666'}, Math.round(v*100) + '%'); });
+  Ks.forEach(k => el(svg, 'text', {x:X(k), y:272, 'text-anchor':'middle', fill:'#666'}, k));
+  el(svg, 'text', {x:300, y:294, 'text-anchor':'middle', fill:'#444'}, '列の数 K（← ストーリーライン寄り　　路線図寄り →）');
+  [['time', '#1F4E79', '時間軸のそろい方'], ['geo', '#C0504D', '地理の保存']].forEach(([key, c, label]) => {
+    el(svg, 'polyline', {points: Ks.map((k, i) => X(k) + ',' + Y(M[i][key])).join(' '), fill:'none', stroke:c, 'stroke-width':2.5});
+    Ks.forEach((k, i) => { el(svg, 'circle', {cx:X(k), cy:Y(M[i][key]), r:4, fill:c});
+      el(svg, 'text', {x:X(k), y:Y(M[i][key]) + (key === 'time' ? -9 : 17), 'text-anchor':'middle', fill:c, style:'font-size:10px'}, Math.round(M[i][key]*100)); });
+    const last = M[M.length-1][key]; el(svg, 'text', {x:X(6)+10, y:Y(last)+4, fill:c, 'font-weight':700}, label); });
+  console.log(JSON.stringify(M)); })();
+[1, 2, 3, 6].forEach(k => { const f = document.createElement('figure');
+  f.innerHTML = `<svg width="330" height="185" viewBox="0 0 1000 560"></svg><figcaption>K＝${k}${k === 1 ? '（ストーリーライン）' : k === 6 ? '（駅ごとに1列）' : ''}</figcaption>`;
+  document.getElementById('multi').appendChild(f); render(f.querySelector('svg'), k, true); });
+</script>

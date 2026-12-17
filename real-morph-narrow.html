@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実データ：文豪12人の東京の居住（α で案1⇄ストーリーライン）</title>
+<style>
+ body{font-family:"Noto Sans JP",sans-serif;background:#fff;margin:24px;color:#222}
+ h1{font-size:20px;margin:0 0 6px} .lead{font-size:13px;color:#555;margin:0 0 10px;max-width:1300px}
+ svg{background:#FAFAFB;border-radius:10px;max-width:100%;height:auto} text{font-size:12px}
+ .row{display:flex;gap:16px;flex-wrap:wrap} .row figure{margin:0} figcaption{font-size:13px;color:#333;text-align:center;margin-top:4px}
+ .legend span{display:inline-block;margin-right:14px;font-size:12px} .legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+ @media (max-width:760px){body{margin:10px}}
+ #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px} #grid svg{width:100%;height:auto}
+ @media (max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<h1>実データ：文豪12人の東京の居住を、α で案1（地理寄り）⇄普通のストーリーラインで見る</h1>
+<p class="lead">データ：夏目漱石・森鷗外・樋口一葉・正岡子規・坪内逍遥・尾崎紅葉・石川啄木・北原白秋・芥川龍之介・室生犀星・菊池寛・永井荷風の居住（1883〜1930年、出典は data/README.md）。東京の地域は旧町名を17のまとまりに寄せ、各地域の代表点の経度・緯度を模式地図にした（小岩・大森は図の端に寄せ、重なる枠は押し離した）。東京の外の居住は、土地ごとに1つの枠にした（32か所：松山・熊本・ロンドン・小倉・金沢・小田原・函館など）。東京の外の枠は、東京の中心から見た実際の方角に置き、距離 r は r′＝650＋220・ln(r/650)（px）に縮めた。距離を縮めないと、大阪でも東京の図の約35倍の遠さになるためである。既定の表示は東京の範囲だけで、東京の外の枠は画面の外にある。画面の外の枠へ出入りする転居の線は破線にする。「縮小表示」にすると全部の枠が画面に入り、線はすべて実線になる。記録に土地が複数並び、区切りの年がない居住は、並んだ順に期間を等分した（置き値）：森鷗外：ライプツィヒ・ドレスデン・ミュンヘン・ベルリン、森鷗外：広島・大連・台北、正岡子規：金州（遼東半島）・神戸・須磨・松山、石川啄木：仙台・盛岡・渋民村（岩手）・函館・札幌・小樽・釧路、永井荷風：タコマ・カラマズー・ニューヨーク・ワシントン・リヨン・パリ。記録にある区切り：漱石の松山1895年・熊本1896年〜・ロンドン1900年10月末〜、白秋の三崎約9か月。遼陽は鷗外の日露戦争従軍（第2軍）の代表点として置いた（記録に土地の記載なし）。年が未確認の居住は外す：芥川龍之介・田端（田端435（現・北区田端1-20）一家で新築転入）、芥川龍之介・東京外（鎌倉）、菊池寛・東京外（京都（京都帝国大学英文科））、菊池寛・雑司ヶ谷（豊島区雑司ヶ谷町1丁目392番地（現・雑司が谷1-32-5））。同じ地域の中の転居はまとめる。同じ年の中の転居は 0.5 年（等分した東京の外の居住は 0.3 年）の幅で描く。破線＝記録のない期間をはさむ転居（例：漱石の1887〜1894年）と、画面の外の枠へ出入りする転居。三角の矢印＝転居の向き（旧居→新居）。丸＝この期間の最初と最後の居住。灰色の帯＝同じ時期に同じ地域に住んでいた期間（居住期間の重複であり、交流の記録ではない）。地図（河川・濠・鉄道・皇居）は OpenStreetMap の現在の形で、α＝0 では全部、α を上げると隅田川・神田川・皇居だけを残し、α＝0.9 で消える。α＝0 は案1、α＝1 は普通のストーリーライン（Tanahashi &amp; Ma 2012 の 7.2節：場所は背景の帯、転居は帯を縦に横切る）。α＝1 では、東京の外の帯は北の土地を東京の帯の上、南の土地を下に並べる。</p>
+<div class="legend" id="legend"></div>
+<div class="ctrl" style="font-size:14px;margin:6px 0 10px">α：<b>案1（地理寄り）</b> <input id="al" type="range" min="0" max="1" step="0.05" value="0.5" style="width:320px;vertical-align:middle"> <b>ストーリーライン</b>　<span id="alv"></span>　<label><input type="checkbox" id="zo"> 縮小表示（東京の外の土地まで出す）</label>
+　出入りの縁：<label><input type="radio" name="mode" value="dir" checked>方角つき</label> <label><input type="radio" name="mode" value="bottom">入るのは上・出るのは下</label></div>
+<figure style="margin:0"><svg id="main" width="1000" height="957" viewBox="0 0 1150 1100" style="max-width:100%;height:auto"></svg><figcaption id="cmain"></figcaption></figure>
+<h2 style="font-size:15px;color:#1F4E79;margin:18px 0 4px">α を固定した5枚（方角つき。回り込みが横切りに変わる途中を見るため 0・0.5・0.7・0.85・1）</h2>
+<div id="grid"></div>
+<script>
+// 実データ：data/bungo-residences.json（出典つき）を表示の規則で整えたもの。G＝模式地図の位置（px）
+const G = {"下谷・根岸": [699.4, 115.8], "京橋": [655.8, 620.3], "千駄木": [579.8, 175.8], "原宿": [95.0, 600.9], "大久保": [183.9, 386.2], "大森": [303.6, 830.1], "小岩": [949.5, 181.0], "小石川": [459.7, 231.3], "新宿": [121.4, 441.7], "本所": [819.7, 406.2], "本郷": [524.0, 291.3], "浅草": [863.0, 249.4], "牛込・早稲田": [286.0, 310.9], "田端": [524.9, 46.0], "神田": [566.9, 368.8], "麹町": [405.4, 464.5], "麻布": [388.0, 661.4], "カラマズー": [2793.0, 287.3], "タコマ": [2711.1, 156.8], "ドレスデン": [-1766.6, 273.7], "ニューヨーク": [2812.4, 338.3], "パリ": [-1791.4, 120.7], "ベルリン": [-1764.2, 18.7], "ミュンヘン": [-1775.9, 222.7], "ライプツィヒ": [-1768.7, 171.7], "リヨン": [-1791.1, 324.7], "ロンドン": [-1791.5, 69.7], "ワシントン": [2808.5, 389.3], "三崎（三浦）": [240.9, 1482.2], "仙台": [1071.6, -907.7], "函館": [754.6, -1151.4], "台北": [-1126.8, 1380.0], "大連": [-1329.9, 108.4], "小倉": [-1187.1, 763.9], "小樽": [769.7, -1253.4], "小田原": [-428.2, 1102.6], "広島": [-1132.4, 709.3], "札幌": [850.4, -1202.4], "松山": [-1097.2, 846.7], "渋民村（岩手）": [996.6, -1062.0], "熊本": [-1130.9, 944.6], "熱海（双柿舎）": [-397.2, 1211.7], "父島（小笠原）": [960.7, 2057.1], "盛岡": [1003.5, -1011.0], "神戸・須磨": [-1001.1, 760.3], "遼陽（第2軍）": [-1248.7, -174.2], "金州（遼東半島）": [-1325.4, 57.4], "金沢": [-919.5, 19.3], "釧路": [1402.1, -1012.1]};
+const FAR = new Set(["カラマズー", "タコマ", "ドレスデン", "ニューヨーク", "パリ", "ベルリン", "ミュンヘン", "ライプツィヒ", "リヨン", "ロンドン", "ワシントン", "三崎（三浦）", "仙台", "函館", "台北", "大連", "小倉", "小樽", "小田原", "広島", "札幌", "松山", "渋民村（岩手）", "熊本", "熱海（双柿舎）", "父島（小笠原）", "盛岡", "神戸・須磨", "遼陽（第2軍）", "金州（遼東半島）", "金沢", "釧路"]);   // 東京の外の土地（東京から見た方角に置き、距離は対数で縮める）
+const areas = G;
+const people = [{"n": "夏目漱石", "c": "#E4572E", "r": [["小石川", 1884, 1885], ["神田", 1885, 1886], ["本所", 1886, 1887], ["小石川", 1894, 1895], ["松山", 1895, 1896], ["熊本", 1896, 1900.8], ["ロンドン", 1900.8, 1903], ["牛込・早稲田", 1903, 1903.5], ["千駄木", 1903.5, 1906], ["本郷", 1906, 1907], ["牛込・早稲田", 1907, 1916]], "gap": [false, false, false, true, false, false, false, false, false, false, false]}, {"n": "森鷗外", "c": "#1F77B4", "r": [["ライプツィヒ", 1884.0, 1885.0], ["ドレスデン", 1885.0, 1886.0], ["ミュンヘン", 1886.0, 1887.0], ["ベルリン", 1887.0, 1888.0], ["下谷・根岸", 1888, 1890], ["千駄木", 1890, 1894], ["広島", 1894.0, 1894.33], ["大連", 1894.33, 1894.67], ["台北", 1894.67, 1895.0], ["千駄木", 1895, 1899], ["小倉", 1899, 1902], ["千駄木", 1902, 1904], ["遼陽（第2軍）", 1904, 1906], ["千駄木", 1906, 1922]], "gap": [false, false, false, false, false, false, false, false, false, false, false, false, false, false]}, {"n": "樋口一葉", "c": "#8E44AD", "r": [["本郷", 1890, 1893], ["下谷・根岸", 1893, 1894], ["本郷", 1894, 1896]], "gap": [false, false, false]}, {"n": "正岡子規", "c": "#2CA02C", "r": [["本郷", 1888, 1892], ["下谷・根岸", 1892, 1895], ["金州（遼東半島）", 1895.0, 1895.3], ["神戸・須磨", 1895.3, 1895.6], ["松山", 1895.6, 1895.9], ["下谷・根岸", 1895.9, 1902]], "gap": [false, false, false, false, false, false]}, {"n": "坪内逍遥", "c": "#D08C00", "r": [["本郷", 1884, 1889], ["大久保", 1889, 1920], ["熱海（双柿舎）", 1920, 1930]], "gap": [false, false, false]}, {"n": "尾崎紅葉", "c": "#17BECF", "r": [["牛込・早稲田", 1889, 1891], ["本郷", 1891, 1891.5], ["牛込・早稲田", 1891.5, 1903]], "gap": [false, false, false]}, {"n": "石川啄木", "c": "#8C564B", "r": [["小石川", 1902, 1903], ["渋民村（岩手）", 1903, 1904], ["本郷", 1904, 1905], ["仙台", 1905.0, 1905.43], ["盛岡", 1905.43, 1905.86], ["渋民村（岩手）", 1905.86, 1906.29], ["函館", 1906.29, 1906.71], ["札幌", 1906.71, 1907.14], ["小樽", 1907.14, 1907.57], ["釧路", 1907.57, 1908.0], ["本郷", 1908, 1911], ["小石川", 1911, 1912]], "gap": [false, false, false, false, false, false, false, false, false, false, false, false]}, {"n": "北原白秋", "c": "#E377C2", "r": [["牛込・早稲田", 1904, 1909], ["千駄木", 1909, 1910], ["牛込・早稲田", 1910, 1910.5], ["原宿", 1910.5, 1913], ["三崎（三浦）", 1913, 1913.75], ["父島（小笠原）", 1913.75, 1914.05], ["小岩", 1916, 1917], ["千駄木", 1917, 1918], ["小田原", 1918, 1926]], "gap": [false, false, false, false, false, false, true, false, false]}, {"n": "芥川龍之介", "c": "#7F7F7F", "r": [["本所", 1892, 1910], ["新宿", 1910, 1914], ["田端", 1919, 1927]], "gap": [false, false, true]}, {"n": "室生犀星", "c": "#BCBD22", "r": [["下谷・根岸", 1910, 1910.5], ["千駄木", 1910.5, 1916], ["田端", 1916, 1923], ["金沢", 1923, 1925], ["田端", 1925, 1928], ["大森", 1928, 1930]], "gap": [false, false, false, false, false, false]}, {"n": "菊池寛", "c": "#1A9E77", "r": [["小石川", 1917, 1918], ["牛込・早稲田", 1918, 1918.5], ["小石川", 1918.5, 1922], ["千駄木", 1922, 1923], ["田端", 1923, 1923.5]], "gap": [true, false, false, false, false]}, {"n": "永井荷風", "c": "#3949AB", "r": [["下谷・根岸", 1883, 1886], ["小石川", 1886, 1890], ["麹町", 1890, 1891], ["小石川", 1891, 1893], ["麹町", 1893, 1902], ["大久保", 1902, 1903], ["タコマ", 1903.0, 1903.83], ["カラマズー", 1903.83, 1904.67], ["ニューヨーク", 1904.67, 1905.5], ["ワシントン", 1905.5, 1906.33], ["リヨン", 1906.33, 1907.17], ["パリ", 1907.17, 1908.0], ["大久保", 1908, 1915], ["京橋", 1915, 1916], ["浅草", 1916, 1916.5], ["大久保", 1916.5, 1917], ["京橋", 1917, 1920], ["麻布", 1920, 1930]], "gap": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]}];
+const names = Object.keys(areas), Y0 = 1883, Y1 = 1930, GW = 130, ROW = 9;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; };
+document.getElementById('legend').innerHTML = people.map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('');
+
+const stays = {}; names.forEach(a => stays[a] = []);
+people.forEach((p, i) => p.r.forEach(([a, s, e], k) => stays[a].push({a, i, s, e, prev: p.r[k-1]?.[0], next: p.r[k+1]?.[0]})));
+const overlaps = a => { const o = [], L = stays[a];
+  for (let i = 0; i < L.length; i++) for (let j = i+1; j < L.length; j++) {
+    const s = Math.max(L[i].s, L[j].s), e = Math.min(L[i].e, L[j].e); if (s < e) o.push([s, e]); } return o; };
+const maxPresent = a => Math.max(...stays[a].map(x => stays[a].filter(y => y.s <= x.s && x.s < y.e).length));
+// 駅を東西の位置で K 本の列に寄せる（列内の東西の分散の和が最小になる分け方）。列の中は南北の順で、間隔は最低 34px
+let CW = 1150, CH = 1250;
+const LEFT = 20, RIGHT = 1000, TOP = 30, BOTTOM = 1050, CGAP = 90;
+function columns(K) {
+  const byX = [...names].sort((a, b) => areas[a][0] - areas[b][0]), n = byX.length; let best = null;
+  const sse = g => { const m = g.reduce((s, a) => s + areas[a][0], 0)/g.length; return g.reduce((s, a) => s + (areas[a][0]-m)**2, 0); };
+  const rec = (st, k, acc) => { if (k === 1) { const parts = [...acc, byX.slice(st)], c = parts.reduce((s, g) => s + sse(g), 0);
+      if (!best || c < best.c) best = {parts, c}; return; }
+    for (let e = st+1; e <= n-k+1; e++) rec(e, k-1, [...acc, byX.slice(st, e)]); };
+  rec(0, K, []); return best.parts; }
+const B = {};
+function setLayout(K) {
+  const cols = columns(K), W = (RIGHT - LEFT - (K-1)*CGAP)/K, yMax = Math.max(...names.map(a => areas[a][1]));
+  cols.forEach((g, c) => { const x = LEFT + c*(W + CGAP); let prev = null;
+    [...g].sort((a, b) => areas[a][1] - areas[b][1]).forEach(a => { const h = hOf(a);
+      let y = TOP + areas[a][1]/yMax*(BOTTOM - TOP - 60); if (prev) y = Math.max(y, B[prev].y + B[prev].h + 34);
+      B[a] = {x, y, w: W, h, cx: x + W/2, cy: y + h/2}; prev = a; }); });
+}
+const TX = (a, t) => B[a].x + 8 + (t-Y0)/(Y1-Y0)*(B[a].w-16);
+const above = (a, b) => areas[b][1] < areas[a][1] || (areas[b][1] === areas[a][1] && names.indexOf(b) < names.indexOf(a));   // 南北が同じなら並べる順（names の順）で決める   // 同じ高さなら上の縁を使う   // b は a より上にあるか
+
+// MODE='bottom'：入るのは上・出るのは下（決まり1〜3）。MODE='dir'：相手の地域がある側（上下）の縁から出入りする
+let MODE = 'bottom';
+const sideIn = x => !x.prev ? sideOut(x) : MODE === 'bottom' || above(x.a, x.prev) ? 'top' : 'bottom';   // 初出は出ていく側の端
+const sideOut = x => MODE === 'dir' && x.next && above(x.a, x.next) ? 'top' : 'bottom';
+// 枠の中の小さなストーリーライン。Tanahashi & Ma 2012（10.1109/TVCG.2012.212）の3つの設計原則と5.3節の並べ方に従う。
+//  原則1・2：同じ時期に同じ地域にいる人物＝1つのセッション。線は隙間なく隣り合わせる
+//  原則3：線は、ほかの線と合流・分岐するとき以外はずらさない（残る線は段を保つ＝static lines）
+//  5.3節：上から合流する線は束の一番上の上、下から合流する線は一番下の下に付ける。
+//         初出の線（emerging）は、将来ずれる向き（出ていく縁の側）の端に付ける
+//  抜けた線の隙間は、動く線の少ない側を寄せて詰める（分岐に伴うずれなので原則3の範囲）
+// ponytail: 同じ年に同じ縁から2本以上入る場合の並べ順（論文の「前の時刻の y 順」）は未実装。データが増えたら足す
+const span = {};
+function innerStory(a) {
+  const ev = []; stays[a].forEach(x => { x.edgeOut = sideOut(x); x.edgeIn = sideIn(x); ev.push({t: x.s, type: 'in', x}); ev.push({t: x.e, type: 'out', x}); });
+  const times = [...new Set(ev.map(v => v.t))].sort((u, v) => u - v), pos = {}, seg = {};
+  let lo = 0, hi = 0;
+  times.forEach(t => {
+    const pre = {...pos}, outs = ev.filter(v => v.t === t && v.type === 'out'), ins = ev.filter(v => v.t === t && v.type === 'in');
+    outs.forEach(({x}) => { const y = pos[x.i]; delete pos[x.i]; (seg[x.i] ??= []).push([t, pre[x.i]]);   // 出る線は今の段のまま縁へ出る
+      const up = Object.keys(pos).filter(i => pos[i] < y), dn = Object.keys(pos).filter(i => pos[i] > y);
+      if (up.length <= dn.length) up.forEach(i => pos[i]++); else dn.forEach(i => pos[i]--); });
+    Object.keys(pos).forEach(i => { (seg[i] ??= []).push([t, pre[i]]); if (pre[i] !== pos[i]) seg[i].push([t + 0.6, pos[i]]); });
+    ins.forEach(({x}) => { const ys = Object.values(pos);
+      pos[x.i] = !ys.length ? 0 : x.edgeIn === 'top' ? Math.min(...ys) - 1 : Math.max(...ys) + 1;
+      (seg[x.i] ??= []).push([t, pos[x.i]]); });
+    Object.values(pos).forEach(y => { lo = Math.min(lo, y); hi = Math.max(hi, y); });
+  });
+  span[a] = {lo, hi};
+  return seg;
+}
+const hOf = a => (span[a].hi - span[a].lo + 1)*ROW + 14;
+let inner;
+const rowY = (a, k) => B[a].y + 8 + (k - span[a].lo)*ROW;
+
+// 転居の線：縁から垂直に出て、渡る高さ ym で横に渡り、垂直に入る（角は 45° の面取り）
+function bridge([x1, y1], [x2, y2], ym) {
+  const c1 = Math.min(8, Math.abs(ym-y1), Math.abs(x2-x1)/2), c2 = Math.min(8, Math.abs(y2-ym), Math.abs(x2-x1)/2), sx = Math.sign(x2-x1) || 1;
+  return [[x1, y1], [x1, ym - Math.sign(ym-y1)*c1], [x1 + sx*c1, ym], [x2 - sx*c2, ym], [x2, ym + Math.sign(y2-ym)*c2], [x2, y2]];
+}
+// 枠を障害物とした格子上の経路探索（A*）。費用＝距離＋曲がり＋ほかの線との重なり
+// ponytail: 5px 格子の A*。大きな図では可視グラフ（orthogonal visibility graph）へ
+const CELL = 5, GWID = Math.ceil(1300/CELL), used = new Map();
+// 駅名と図の外は常に通れない。枠は α で扱いを変える：α＝0 は路線図の規則で通れない障害物、
+// α＝1 は Tanahashi & Ma 7.2節の「場所の帯（背景）」で、転居の線は帯を縦に横切る（通るたびに費用 2＝論文の wiggle の数え方に近い）
+const blocked = (cx, cy) => { const x = cx*CELL, y = cy*CELL;
+  return x < 0 || y < 0 || x >= CW || y >= CH || names.some(a => { const b = B[a];
+    return x > b.x + b.w && x < b.x + b.w + 10 + a.length*13 && y > b.cy - 12 && y < b.cy + 8; }); };   // 駅名の文字
+const inFrame = (cx, cy) => { const x = cx*CELL, y = cy*CELL;
+  return names.some(a => { const b = B[a]; return x > b.x - 8 && x < b.x + b.w + 8 && y > b.y - 6 && y < b.y + b.h + 6; }); };
+// 枠を1マス通る費用 c(α)＝12(1−α)/α。枠を縦に横切る費用（枠の高さ 8 マス前後×c）が回り込みの遠回り（マス数）より
+// 小さくなった転居から順に、回り込みが横切りに変わる。遠回りの長い転居ほど小さい α で切り替わるので、α≈0.5〜0.95 の間で1本ずつ変わる
+const frameCost = () => curA <= 0.001 ? 1e6 : 12*(1 - curA)/curA;   // α＝1 で 0：普通のストーリーラインでは帯を横切っても費用がかからない
+// ponytail: 5px 格子の A*（二分ヒープ）。格子は描くたびに1回作る。大きな図では可視グラフへ
+let HARD, FRAME;
+function buildGrids() { const n = GWID*(Math.ceil(CH/CELL) + 1); HARD = new Uint8Array(n); FRAME = new Uint8Array(n);
+  for (let cy = 0; cy*CELL < CH; cy++) for (let cx = 0; cx < GWID; cx++) { HARD[cy*GWID+cx] = blocked(cx, cy) ? 1 : 0; FRAME[cy*GWID+cx] = inFrame(cx, cy) ? 1 : 0; } }
+function astar(g1, g2, sd, td) {   // sd, td：出発・到着の向き（2＝下向き、3＝上向き）
+  const s = [Math.round(g1[0]/CELL), Math.round(g1[1]/CELL)], t = [Math.round(g2[0]/CELL), Math.round(g2[1]/CELL)], fc = frameCost();
+  const D = [[1,0],[-1,0],[0,1],[0,-1]], key = (x, y, d) => (y*GWID + x)*4 + d, best = new Map(), prev = new Map(), heap = [];
+  const push = v => { heap.push(v); let k = heap.length-1; while (k) { const q = (k-1) >> 1; if (heap[q][0] <= heap[k][0]) break; [heap[q], heap[k]] = [heap[k], heap[q]]; k = q; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0;
+      for (;;) { const l = 2*k+1, r = l+1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } }
+    return top; };
+  push([0, s[0], s[1], sd]); best.set(key(s[0], s[1], sd), 0);
+  while (heap.length) {
+    const [f, x, y, d] = pop(), g = best.get(key(x, y, d));
+    if (f - Math.abs(t[0]-x) - Math.abs(t[1]-y) > g + 1e-9) continue;   // 古い候補は捨てる
+    if (x === t[0] && y === t[1] && d === td) { const out = []; let k = key(x, y, d);
+      while (k !== undefined) { const c = Math.floor(k/4); out.unshift([(c % GWID)*CELL, Math.floor(c/GWID)*CELL]); k = prev.get(k); }
+      return out; }
+    for (let nd = 0; nd < 4; nd++) { const [dx, dy] = D[nd], nx = x+dx, ny = y+dy, c = ny*GWID+nx, goal = nx === t[0] && ny === t[1];
+      if (nx < 0 || ny < 0 || nx >= GWID || ny*CELL >= CH) continue;
+      if ((HARD[c] && !goal) || (dx === -D[d][0] && dy === -D[d][1])) continue;
+      const ng = g + 1 + (nd !== d ? 6 : 0) + (used.get(c) || 0)*8 + (FRAME[c] && !goal ? fc : 0), k = key(nx, ny, nd);
+      if (ng < (best.get(k) ?? Infinity)) { best.set(k, ng); prev.set(k, key(x, y, d)); push([ng + Math.abs(t[0]-nx) + Math.abs(t[1]-ny), nx, ny, nd]); } }
+  }
+  return [g1, g2];
+}
+const corners = q => q.filter((p, k) => k === 0 || k === q.length-1 || (p[0]-q[k-1][0])*(q[k+1][1]-p[1]) !== (p[1]-q[k-1][1])*(q[k+1][0]-p[0]));
+const inBox = ([x, y]) => x >= 0 && x < CW && y >= 0 && y < CH;
+function gateOf(p, q) {   // 表示範囲の中の点 q から外の点 p へ向かう直線が、範囲の縁（10px 内側）と交わる点を出口にする
+  const lo = [10, 10], hi = [CW - 10, CH - 10]; let tMin = Infinity, d = 0;
+  for (const ax of [0, 1]) { const v = p[ax] - q[ax]; if (!v) continue;
+    const t = ((v > 0 ? hi[ax] : lo[ax]) - q[ax])/v; if (t > 0 && t < tMin) { tMin = t; d = ax ? (v > 0 ? 2 : 3) : (v > 0 ? 0 : 1); } }
+  const x = q[0] + (p[0] - q[0])*tMin, y = q[1] + (p[1] - q[1])*tMin;   // d：出口から外へ向かう向き（0 右、1 左、2 下、3 上）
+  return [[Math.round(Math.min(Math.max(x, 10), CW - 10)/CELL)*CELL, Math.round(Math.min(Math.max(y, 10), CH - 10)/CELL)*CELL], d]; }
+const REV = [1, 0, 3, 2];
+function outer(g, p, d) {   // 出口 g から表示範囲の外の点 p へ（d が上下なら縦→横→縦、左右なら横→縦）
+  if (d >= 2) { const ym = (g[1] + p[1])/2; return [g, [g[0], ym], [p[0], ym], p]; }
+  return [g, [p[0], g[1]], p]; }
+function link(g1, g2, sd, td) {
+  const i1 = inBox(g1), i2 = inBox(g2);
+  if (!i1 && !i2) { const ym = (g1[1] + g2[1])/2; return corners([g1, [g1[0], ym], [g2[0], ym], g2]); }
+  if (!i2) { const [g, d] = gateOf(g2, g1); return corners([...link(g1, g, sd, d), ...outer(g, g2, d).slice(1)]); }
+  if (!i1) { const [g, d] = gateOf(g1, g2); return corners([...outer(g, g1, d).reverse(), ...link(g, g2, REV[d], td).slice(1)]); }
+  const q = astar(g1, g2, sd, td);
+  q.forEach(([x, y]) => { const c = (y/CELL)*GWID + x/CELL; used.set(c, (used.get(c) || 0) + 1); });
+  return corners([g1, ...q.slice(1, -1), g2]); }
+// 直交の折れ線の角を 45° で面取りする
+function chamfer(q) { const out = [q[0]];
+  for (let k = 1; k < q.length-1; k++) { const [a, b, c] = [q[k-1], q[k], q[k+1]];
+    const l1 = Math.hypot(b[0]-a[0], b[1]-a[1]), l2 = Math.hypot(c[0]-b[0], c[1]-b[1]), r = Math.min(7, l1/2, l2/2);
+    if (r < 0.5) { out.push(b); continue; }
+    out.push([b[0] - (b[0]-a[0])/l1*r, b[1] - (b[1]-a[1])/l1*r], [b[0] + (c[0]-b[0])/l2*r, b[1] + (c[1]-b[1])/l2*r]); }
+  out.push(q[q.length-1]); return out; }
+function octi([x1, y1], [x2, y2]) {
+  const dx = x2-x1, dy = y2-y1, d = Math.min(Math.abs(dx), Math.abs(dy)), sx = Math.sign(dx), sy = Math.sign(dy);
+  if (Math.abs(dx) >= Math.abs(dy)) { const h = (Math.abs(dx)-d)/2; return [[x1, y1], [x1+sx*h, y1], [x1+sx*(h+d), y2], [x2, y2]]; }
+  const v = (Math.abs(dy)-d)/2; return [[x1, y1], [x1, y1+sy*v], [x1+sx*d, y1+sy*(v+d)], [x2, y2]];
+}
+const segsOf = q => q.slice(1).map((p, k) => [q[k], p]);
+function inter([a, b], [c, d]) { const o = (p, q, r) => Math.sign((q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]));
+  return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; }
+const crossings = paths => { let c = 0;
+  for (let i = 0; i < paths.length; i++) for (let j = i+1; j < paths.length; j++)
+    for (const s of segsOf(paths[i])) for (const t of segsOf(paths[j])) if (inter(s, t)) c++; return c; };
+
+// 人物の経路（右の図）。thick[i] は枠の中の部分（住んだ期間）
+let thick = {};
+function pathOf(i) {
+  const pts = [], p = people[i]; let sd = 2, lastIn = 0; gapR[i] = []; movR[i] = [];
+  p.r.forEach(([a, s, e], k) => { const x = stays[a].find(y => y.i === i && y.s === s), b = B[a];
+    const inY = x.edgeIn === 'top' ? b.y : b.y + b.h, outY = x.edgeOut === 'top' ? b.y : b.y + b.h;
+    // 入る：縁の外から入居年の位置で垂直に
+    const up = x.edgeIn === 'top';
+    if (k) { const from = pts[pts.length-1], gate = [TX(a, s), inY + (up ? -12 : 12)], i0 = pts.length - 1;
+      pts.push(...chamfer(link(from, gate, sd, up ? 2 : 3)).slice(1)); if (p.gap[k]) gapR[i].push([i0, pts.length]); }
+    if (k) { pts.push([TX(a, s), inY]); movR[i].push([lastIn, pts.length - 1, p.r[k-1][0], a]); }   // 初出は縁から入らず、段の上の丸から始める
+    // 枠の中：段の位置をたどる（段が変わるところは短い斜線）
+    const inPts = [[TX(a, s), rowY(a, inner[a][i].find(([t]) => t >= s)[1])]];
+    inner[a][i].filter(([t]) => t >= s && t <= e).forEach(([t, kk]) => inPts.push([TX(a, t), rowY(a, kk)]));
+    pts.push(...inPts); lastIn = pts.length - 1; (thick[i] ??= []).push(inPts);
+    // 出る：転居年の位置で垂直に縁の外へ
+    if (p.r[k+1]) { const gx = Math.round(TX(a, e)/CELL)*CELL, top = x.edgeOut === 'top'; sd = top ? 3 : 2;
+      pts.push([TX(a, e), outY], [gx, outY], [gx, top ? Math.floor((outY - 12)/CELL)*CELL : Math.ceil((outY + 12)/CELL)*CELL]); }
+  });
+  // 格子（5px）に丸めたために生じる 5px 未満の横ずれを消し、縦の区間をまっすぐにする
+  for (let k = 1; k < pts.length; k++) if (Math.abs(pts[k][0] - pts[k-1][0]) < CELL && Math.abs(pts[k][1] - pts[k-1][1]) > 0.01) pts[k] = [pts[k-1][0], pts[k][1]];
+  return pts;
+}
+const gapR = {}, movR = {};
+// 表示範囲：既定は東京の枠の範囲だけ（東京の外の枠は画面の外）。「縮小表示」で全部の枠を出す
+let ZOOMOUT = false, VX = 0, VY = 0, VW = 1150, VH = 1250;
+
+let TICKLAB = null;
+// α＝1 では全部の枠の年の位置がそろうので、数字のラベルは一番上と一番下の帯だけに付ける
+const markTickBoxes = () => { if (typeof VERT !== 'undefined' && VERT) { TICKLAB = null; return; }
+  const ord = names.filter(a => ZOOMOUT || !offView(a)).sort((u, v) => B[u].y - B[v].y); TICKLAB = curA >= 0.999 ? new Set([ord[0], ord.at(-1)]) : null; };
+function drawBox(svg, a, bandH) { const b = B[a], X = t => TX(a, t);
+  el(svg, 'rect', {x:b.x, y:b.y, width:b.w, height:b.h, rx:6, fill:'#fff', stroke:'#333', 'stroke-width':1.3 - 0.7*curA, 'stroke-opacity':1 - 0.6*curA});   // α＝1 では背景の帯として薄く
+  overlaps(a).forEach(([s, e]) => el(svg, 'rect', {x:X(s), y:b.y+3, width:X(e)-X(s), height:b.h-6, fill:'#E2E5E9'}));
+  // 時間軸の目盛り：10年ごとに点線と縁の外の短い目盛り、数字のラベル（枠が狭いときは20年ごと）。TICKLAB があれば、その枠だけにラベルを付ける
+  const d0 = Math.ceil(Y0/10)*10, step = b.w >= 250 ? 10 : 20, vert = typeof VERT !== 'undefined' && VERT;
+  for (let t = d0; t <= Y1; t += 10) {
+    el(svg, 'line', {x1:X(t), x2:X(t), y1:b.y+2, y2:b.y+b.h-2, stroke:'#ccc', 'stroke-dasharray':'1 2'});
+    el(svg, 'line', {x1:X(t), x2:X(t), y1:b.y-3, y2:b.y, stroke:'#888', 'stroke-width':0.8});
+    if ((t - d0) % step || (TICKLAB && !TICKLAB.has(a))) continue;
+    if (vert) el(LROOT, 'text', {x:b.y-4, y:X(t)+3, 'text-anchor':'end', fill:'#666', style:'font-size:9px'}, t);
+    else el(svg, 'text', {x:X(t), y:b.y-5, 'text-anchor':'middle', fill:'#666', style:'font-size:9px'}, t); }
+  el(svg, 'text', {x:b.x+b.w+5, y:b.cy+4, 'font-weight':700, fill:'#1F4E79'}, a); }
+function axisNote(svg) { el(svg, 'text', {x:VX + 20, y:VY + VH - 12, fill:'#777', style:'font-size:11px'}, '各枠の横幅＝1883〜1930年（目盛りは10年ごと、数字は年）'); }
+
+// 右と下：上下の縁から出入りする（決まりは MODE で切り替える）
+// α＝0：地理寄りの案1（模式地図の位置、枠の幅 130px）。α＝1：普通のストーリーライン（全駅が1列、幅いっぱい、南北の順）
+// 途中の α は、枠の中心と幅を線形に補間する。重なる枠は下へ押して 34px 空ける
+let curA = 0;
+function layoutAlpha(al) {
+  setLayout(1); const S = Object.fromEntries(names.map(a => [a, {...B[a]}])), lerp = (u, v) => u + (v - u)*al;
+  // α＝1 の端：Tanahashi & Ma 5.4節に従い、帯の間は一定の余白だけ残して詰める（緯度に比例した余白は「関係の遠さ」と誤読されうる）
+  const key = a => FAR.has(a) ? areas[a][1] + (areas[a][1] < 500 ? -1e5 : 1e5) : areas[a][1];
+  let yy = TOP; [...names].sort((a, b) => key(a) - key(b) || names.indexOf(a) - names.indexOf(b)).forEach(a => { S[a].y = yy; S[a].cy = yy + S[a].h/2; yy += S[a].h + 30; });
+  [...names].sort((a, b) => lerp(areas[a][1], S[a].cy) - lerp(areas[b][1], S[b].cy)).forEach((a, k, ord) => {
+    const w = lerp(130, S[a].w), h = hOf(a), cx = lerp(areas[a][0], S[a].cx);
+    let y = lerp(areas[a][1], S[a].cy) - h/2;
+    ord.slice(0, k).forEach(b => { const o = B[b]; if (cx - w/2 < o.x + o.w + 70 && o.x < cx + w/2 + 70) y = Math.max(y, o.y + o.h + 34); });
+    B[a] = {x: cx - w/2, y, w, h, cx, cy: y + h/2}; });
+  // 既定の表示範囲＝東京の枠の範囲。東京の枠の上端を TOP にそろえ、図の高さ CH を東京の枠の下端に合わせる
+  const T = names.filter(a => !FAR.has(a)), dy = TOP - Math.min(...T.map(a => B[a].y));
+  names.forEach(a => { B[a].y += dy; B[a].cy += dy; }); CH = Math.max(...T.map(a => B[a].y + B[a].h)) + 40;
+}
+// 枠が既定の表示範囲（東京）の外にあるか
+const offView = a => { const b = B[a]; return b.x + b.w < 0 || b.x > CW || b.y + b.h < 0 || b.y > CH; };
+const relayout = () => layoutAlpha(curA);
+// 地理の手がかり：OpenStreetMap（© OpenStreetMap contributors）の現在の河川・濠・鉄道・皇居の形（data/osm-features.json）。
+// α＝0 は全部（隅田川・神田川・日本橋川・皇居の濠・皇居・山手線・中央線）を出す。α が上がると、位置の判断に効く主要な3つ（隅田川・神田川・皇居）だけを残し、α＝0.9 で消す。
+// 形は、地域の枠を押し離した量と α で動いた量を、近い地域ほど強く効かせて（逆距離加重）同じように動かす
+const FEAT = {"隅田川": [[[139.80087, 35.73873], [139.80377, 35.73895], [139.81118, 35.74123], [139.81301, 35.74086], [139.81446, 35.73945], [139.81448, 35.73652], [139.81167, 35.73339], [139.81005, 35.73028], [139.80936, 35.724], [139.80828, 35.72032], [139.80733, 35.71813], [139.798, 35.70903], [139.79373, 35.70135], [139.78914, 35.69538], [139.78905, 35.69141], [139.792, 35.68779], [139.79315, 35.68503], [139.79268, 35.68342], [139.7878, 35.67692], [139.78657, 35.67286], [139.78218, 35.67051], [139.78048, 35.66666], [139.77915, 35.66514], [139.76658, 35.65623], [139.76488, 35.6515]]], "神田川": [[[139.6907, 35.70843], [139.69399, 35.7105], [139.69489, 35.71421], [139.69608, 35.71525], [139.705, 35.71469], [139.70788, 35.71382], [139.71195, 35.7148], [139.71465, 35.71311], [139.72206, 35.71248], [139.72602, 35.71037], [139.73137, 35.71067], [139.73517, 35.70931], [139.74276, 35.70817], [139.74514, 35.70253], [139.74911, 35.70293], [139.7616, 35.70152], [139.77128, 35.69704], [139.7829, 35.6966], [139.7889, 35.6948]]], "日本橋川": [[[139.75089, 35.70262], [139.75075, 35.70155], [139.7535, 35.69453], [139.75564, 35.69365], [139.75806, 35.69135], [139.76107, 35.69116], [139.76412, 35.68933], [139.76794, 35.68859], [139.77151, 35.68458], [139.77844, 35.68419], [139.78232, 35.67982], [139.7878, 35.67692]]], "濠": [[[139.74552, 35.68791], [139.74552, 35.68791]], [[139.74951, 35.69488], [139.74951, 35.69488]], [[139.76432, 35.6621], [139.76432, 35.6621]]], "山手線": [[[139.77292, 35.69766], [139.77486, 35.70844], [139.77475, 35.71143], [139.77937, 35.7176], [139.77957, 35.71971], [139.76925, 35.72902], [139.7624, 35.73675], [139.75881, 35.73972], [139.75605, 35.74048], [139.7335, 35.731], [139.73115, 35.731], [139.7173, 35.73456], [139.71501, 35.73439], [139.71305, 35.73344], [139.7066, 35.72138], [139.70089, 35.70476], [139.69937, 35.6959], [139.6997, 35.69388]], [[139.77295, 35.69745], [139.76506, 35.67683], [139.76073, 35.67298], [139.75827, 35.66876], [139.75856, 35.6613], [139.75578, 35.65114], [139.75305, 35.64831], [139.74456, 35.644], [139.74337, 35.64252], [139.74273, 35.64035]], [[139.69983, 35.69336], [139.7002, 35.68946], [139.70294, 35.68162], [139.70401, 35.67608], [139.70244, 35.67002], [139.70133, 35.6591], [139.70268, 35.65659], [139.70785, 35.65077], [139.71359, 35.64017]], [[139.70211, 35.70823], [139.70219, 35.70858]], [[139.71209, 35.73227], [139.71013, 35.72832]], [[139.77178, 35.6937], [139.77193, 35.69395]]], "中央線": [[[139.76594, 35.68016], [139.77143, 35.6933], [139.7716, 35.69523], [139.77087, 35.69657], [139.76839, 35.6984], [139.76384, 35.69976], [139.76137, 35.7012], [139.74754, 35.70239], [139.74541, 35.70194], [139.7379, 35.69286], [139.73177, 35.68878], [139.7296, 35.68396], [139.72619, 35.68143], [139.7219, 35.67994], [139.70982, 35.68156], [139.70501, 35.68145], [139.70325, 35.68224], [139.70064, 35.68835], [139.69952, 35.69588], [139.69824, 35.69952], [139.69462, 35.70378], [139.69001, 35.70581]], [[139.69003, 35.70585], [139.69416, 35.70417], [139.69701, 35.70153], [139.69895, 35.6982], [139.70019, 35.69272]], [[139.75931, 35.70135], [139.75895, 35.70136]]], "皇居": [[[139.75265, 35.68884], [139.75215, 35.68946], [139.75135, 35.68934], [139.74873, 35.6882], [139.74609, 35.68783], [139.74618, 35.68666], [139.74541, 35.68481], [139.74561, 35.68361], [139.74523, 35.68342], [139.74529, 35.68298], [139.74604, 35.68263], [139.74686, 35.68073], [139.74793, 35.68068], [139.7489, 35.67939], [139.74986, 35.67852], [139.75078, 35.67826], [139.75116, 35.67856], [139.75168, 35.6784], [139.7528, 35.6787], [139.75348, 35.67915], [139.75455, 35.67876], [139.755, 35.67966], [139.75395, 35.68001], [139.755, 35.68241], [139.75583, 35.68221], [139.75597, 35.68265], [139.75637, 35.68261], [139.75548, 35.68312], [139.75542, 35.68353], [139.75583, 35.68389], [139.75297, 35.68724], [139.75272, 35.68796], [139.75299, 35.68875], [139.75265, 35.68884]]]};
+const G0 = {"下谷・根岸": [699.4, 140.6], "京橋": [655.8, 620.3], "千駄木": [579.8, 157.7], "原宿": [95.0, 600.9], "大久保": [183.9, 386.8], "大森": [303.6, 830.1], "小岩": [949.5, 181.0], "小石川": [459.7, 241.9], "新宿": [121.4, 441.2], "本所": [819.7, 406.2], "本郷": [522.9, 273.8], "浅草": [863.0, 249.4], "牛込・早稲田": [287.1, 310.9], "田端": [524.9, 46.0], "神田": [566.9, 368.8], "麹町": [405.4, 464.5], "麻布": [388.0, 661.4], "カラマズー": [2793.0, 306.9], "タコマ": [2711.1, 156.8], "ドレスデン": [-1766.6, 142.0], "ニューヨーク": [2812.4, 340.1], "パリ": [-1791.4, 199.1], "ベルリン": [-1764.2, 116.5], "ミュンヘン": [-1775.9, 197.6], "ライプツィヒ": [-1768.7, 139.5], "リヨン": [-1791.1, 247.9], "ロンドン": [-1791.5, 159.3], "ワシントン": [2808.5, 367.9], "三崎（三浦）": [240.9, 1482.2], "仙台": [1071.6, -907.7], "函館": [754.6, -1178.4], "台北": [-1126.8, 1380.0], "大連": [-1329.9, 92.9], "小倉": [-1168.1, 762.2], "小樽": [769.7, -1223.0], "小田原": [-428.2, 1102.6], "広島": [-1132.4, 714.5], "札幌": [850.4, -1205.9], "松山": [-1097.2, 846.7], "渋民村（岩手）": [996.6, -1041.1], "熊本": [-1130.9, 944.6], "熱海（双柿舎）": [-397.2, 1211.7], "父島（小笠原）": [960.7, 2057.1], "盛岡": [1003.5, -1031.9], "神戸・須磨": [-1020.1, 756.7], "遼陽（第2軍）": [-1248.7, -174.2], "金州（遼東半島）": [-1325.4, 72.8], "金沢": [-919.5, 19.3], "釧路": [1402.1, -1012.1]};
+const LL = ([lon, lat]) => [90 + (lon - 139.70)/0.105*900 + -40.51, 60 + (35.740 - lat)/0.095*820 + -49.91];
+const MAJOR = ['隅田川', '神田川', '皇居'], STYLE = {'隅田川':['#8DB8E0',4], '神田川':['#8DB8E0',3], '日本橋川':['#A9CBEA',2], '濠':['#A9CBEA',2], '山手線':['#8DB35A',2], '中央線':['#E0A05C',2], '皇居':['#9BBF95',1.2]};
+function warp([x, y]) { let sx = 0, sy = 0, sw = 0;
+  names.forEach(a => { const w = 1/((x - G0[a][0])**2 + (y - G0[a][1])**2 + 400); sx += w*(B[a].cx - G0[a][0]); sy += w*(B[a].cy - G0[a][1]); sw += w; });
+  return [x + sx/sw, y + sy/sw]; }
+function drawMap(svg) { const full = Math.max(0, 1 - curA/0.3), major = Math.max(0, 1 - curA/0.9);
+  Object.entries(FEAT).forEach(([k, lines]) => { const op = MAJOR.includes(k) ? major : full; if (op <= 0) return;
+    const [c, w] = STYLE[k];
+    lines.forEach(l => { const pts = l.map(p => warp(LL(p)).map(v => v.toFixed(1)).join(',')).join(' ');
+      if (k === '皇居') el(svg, 'polygon', {points: pts, fill:'#E8F2E5', stroke:c, 'stroke-width':w, opacity:op});
+      else el(svg, 'polyline', {points: pts, fill:'none', stroke:c, 'stroke-width':w, 'stroke-linejoin':'round', opacity:op}); });
+    const L0 = lines.reduce((u, v) => v.length > u.length ? v : u), m = warp(LL(L0[Math.floor(L0.length*0.4)]));
+    el(svg, 'text', {x:m[0] + 6, y:m[1] - 4, fill:c, 'font-weight':700, style:'font-size:12px', opacity:op}, k === '濠' ? '皇居の濠' : k); });
+  if (major > 0) el(svg, 'text', {x:VX + VW - 12, y:VY + VH - 12, 'text-anchor':'end', fill:'#999', style:'font-size:10px', opacity:major}, '地図：© OpenStreetMap contributors（現在の河川・鉄道・皇居の形）'); }
+const drawPorts = (id, cap, mode, label) => { MODE = mode; used.clear(); thick = {};
+  inner = Object.fromEntries(names.map(a => [a, innerStory(a)])); relayout(); buildGrids(); markTickBoxes();
+  const svg = document.getElementById(id), paths = people.map((_, i) => pathOf(i));
+  drawMap(svg);
+  names.forEach(a => drawBox(svg, a));
+  // 破線：記録のない期間をはさむ転居と、既定の表示で画面の外の枠へ出入りする転居（縮小表示では後者も実線）
+  const crop = !(ZOOMOUT && svg.id === 'main');
+  if (crop) [VX, VY, VW, VH] = [0, 0, CW, CH];
+  else { const xs = names.flatMap(a => [B[a].x - 20, B[a].x + B[a].w + 20 + a.length*13]), ys = names.flatMap(a => [B[a].y - 30, B[a].y + B[a].h + 30]);
+    [VX, VY] = [Math.min(...xs), Math.min(...ys)]; [VW, VH] = [Math.max(...xs) - VX, Math.max(...ys) - VY + 20]; }
+  svg.setAttribute('viewBox', `${VX} ${VY} ${VW} ${VH}`); svg.setAttribute('height', Math.round(+svg.getAttribute('width')*VH/VW));
+  paths.forEach((q, i) => { const dash = new Array(q.length).fill(false);
+    gapR[i].forEach(([u, v]) => { for (let e = u; e < v; e++) dash[e] = true; });
+    if (crop) movR[i].forEach(([u, v, a, b]) => { if (offView(a) || offView(b)) for (let e = u; e < v; e++) dash[e] = true; });
+    let st = 0; for (let e = 1; e <= q.length - 1; e++) if (e === q.length - 1 || dash[e] !== dash[st]) {
+      const pts = q.slice(st, e + 1).map(v => v.join(',')).join(' ');
+      el(svg, 'polyline', {points: pts, fill:'none', stroke:'#fff', 'stroke-width':6, 'stroke-linejoin':'round'});
+      el(svg, 'polyline', {points: pts, fill:'none', stroke:people[i].c, 'stroke-width':2.5, 'stroke-linejoin':'round', ...(dash[st] ? {'stroke-dasharray':'5 4'} : {})}); st = e; } });
+  // 転居の向き：転居の区間に、時間の進む向き（旧居→新居）の矢印を約110pxごとに置く
+  paths.forEach((q, i) => movR[i].forEach(([u, v]) => { const seg = q.slice(u, v + 1), len = [0];
+    for (let k = 1; k < seg.length; k++) len.push(len[k-1] + Math.hypot(seg[k][0]-seg[k-1][0], seg[k][1]-seg[k-1][1]));
+    const L = len.at(-1); if (L < 30) return;
+    const at = L < 150 ? [L/2] : Array.from({length: Math.floor((L - 40)/110) + 1}, (_, m) => 40 + m*110);
+    at.forEach(d => { let k = 1; while (len[k] < d) k++; const [x0, y0] = seg[k-1], [x1, y1] = seg[k], f = (d - len[k-1])/((len[k] - len[k-1]) || 1);
+      const x = x0 + (x1-x0)*f, y = y0 + (y1-y0)*f, ang = Math.atan2(y1-y0, x1-x0)*180/Math.PI;
+      el(svg, 'path', {d:'M5,0 L-4,-4.5 L-4,4.5 Z', transform:`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(0)})`, fill:people[i].c, stroke:'#fff', 'stroke-width':1}); }); }));
+  // 住んだ期間（枠の中の部分）は太く重ねる
+  people.forEach((p, i) => (thick[i] || []).forEach(q => el(svg, 'polyline', {points: q.map(v => v.join(',')).join(' '), fill:'none', stroke:p.c, 'stroke-width':5, 'stroke-linejoin':'round', 'stroke-linecap':'round'})));
+  // 初出と最後は丸で示す
+  people.forEach((p, i) => { const q = thick[i], a = q[0][0], z = q[q.length-1].at(-1);
+    [a, z].forEach(([cx, cy]) => el(svg, 'circle', {cx, cy, r:4.5, fill:p.c, stroke:'#fff', 'stroke-width':1.5})); });
+  axisNote(svg);
+  document.getElementById(cap).textContent = `${label}：線どうしの交差 ${crossings(paths)} 回`; };
+const strip = document.getElementById('grid'), clearSvg = id => document.getElementById(id).replaceChildren();
+[0, 0.5, 0.7, 0.85, 1].forEach(al => { const f = document.createElement('figure'), id = 's' + al*100;
+  f.innerHTML = `<svg id="${id}" width="380" height="363" viewBox="0 0 ${CW} ${CH}"></svg><figcaption id="c${id}"></figcaption>`;
+  strip.appendChild(f); curA = al; drawPorts(id, 'c' + id, 'dir', `α＝${al}${al === 0 ? '（案1）' : al === 1 ? '（ストーリーライン）' : ''}`); });
+let pending = false;
+const show = () => { if (pending) return; pending = true; requestAnimationFrame(() => { pending = false;
+  curA = +document.getElementById('al').value; document.getElementById('alv').textContent = curA.toFixed(2);
+  clearSvg('main'); drawPorts('main', 'cmain', document.querySelector('input[name=mode]:checked').value, `α＝${curA.toFixed(2)}`); }); };
+document.getElementById('zo').onchange = e => { ZOOMOUT = e.target.checked; show(); }; document.getElementById('al').oninput = show; document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = show); show();
+</script>
