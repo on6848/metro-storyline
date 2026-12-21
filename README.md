@@ -5,7 +5,7 @@
 **公開ページとリンク**
 
 <!-- readme-links:start -->
-- サイト：[https://on6848.github.io/metro-storyline/](https://on6848.github.io/metro-storyline/)
+- サイト：[路線図×ストーリーラインの試作](https://on6848.github.io/metro-storyline/)
 <!-- readme-links:end -->
 
 ![地図の図（平面）：文豪14人の居住](docs/real-globe.png)
