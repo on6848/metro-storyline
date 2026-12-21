@@ -2,6 +2,12 @@
 
 文豪の居住の移り変わりを、実在の地図と年表の両方で1枚に読める図にした試作である。
 
+**公開ページとリンク**
+
+<!-- readme-links:start -->
+- サイト：[https://on6848.github.io/metro-storyline/](https://on6848.github.io/metro-storyline/)
+<!-- readme-links:end -->
+
 ![地図の図（平面）：文豪14人の居住](docs/real-globe.png)
 
 図1　`real-globe.html`：世界地図の上に居住の枠を置いた図（文豪14人、1867〜1948年）
