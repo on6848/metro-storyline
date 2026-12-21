@@ -21,6 +21,26 @@
 
 ## 使った技術
 
+```mermaid
+flowchart LR
+  subgraph src["元のデータ"]
+    s1["文豪の居住地・結社・交流<br>JSON"]
+    s2["OpenStreetMap<br>Natural Earth<br>地球地図日本<br>国土数値情報"]
+  end
+  subgraph gh["GitHub Pages"]
+    html["HTML・CSS<br>データを埋め込んだページ"]
+  end
+  subgraph br["ブラウザ（JavaScript）"]
+    proj["地図の投影<br>メルカトル図法・正射図法"]
+    astar["枠の配置と<br>A* による経路探索"]
+    svg["SVG の図"]
+    proj --> svg
+    astar --> svg
+  end
+  s1 & s2 --> html
+  html --> proj & astar
+```
+
 | 技術 | 用途 |
 |---|---|
 | JavaScript（ライブラリなし） | 枠の配置、A* による経路探索、交差の数の計算、地図の投影（メルカトル図法・正射図法） |
