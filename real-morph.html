@@ -332,12 +332,13 @@ function compute(mode) { const key = `${curA}|${mode}|${XW}|${PASSES}|${BENDW}|$
     CACHE.set(key, {B: structuredClone(B), CW, CH, paths, thick, movR: structuredClone(movR), gapR: structuredClone(gapR), cross: crossings(paths)});
     if (CACHE.size > 16) CACHE.delete(CACHE.keys().next().value); }
   const c = CACHE.get(key); Object.keys(c.B).forEach(a => B[a] = {...c.B[a]}); CW = c.CW; CH = c.CH; thick = c.thick;
-  Object.assign(movR, c.movR); Object.assign(gapR, c.gapR); return c; }
+  Object.assign(movR, c.movR); Object.assign(gapR, c.gapR);
+  { const T = names.filter(a => !FAR.has(a)), xs = T.flatMap(a => [B[a].x - 30, B[a].x + B[a].w + 30 + a.length*13]), ys = T.flatMap(a => [B[a].y - 40, B[a].y + B[a].h + 40]);
+    HOME = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; }   // 東京の枠が入る範囲
+  return c; }
 const drawPorts = (id, cap, mode, label) => { const C = compute(mode); markTickBoxes();
   const svg = document.getElementById(id), paths = C.paths;
   const crop = false;
-  { const T = names.filter(a => !FAR.has(a)), xs = T.flatMap(a => [B[a].x - 30, B[a].x + B[a].w + 30 + a.length*13]), ys = T.flatMap(a => [B[a].y - 40, B[a].y + B[a].h + 40]);
-    HOME = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]; }   // 東京の枠が入る範囲
   if (svg.id === 'main') { if (VIEWKEY !== CURKEY) { VIEWKEY = CURKEY; setView(...HOME); } applyView(); [VX, VY, VW, VH] = VIEW; }
   else { [VX, VY, VW, VH] = HOME; svg.setAttribute('viewBox', HOME.join(' ')); svg.setAttribute('height', Math.round(+svg.getAttribute('width')*VH/VW)); }
   drawMap(svg);
@@ -402,7 +403,7 @@ show();
 running = running.then(async () => { const keep = curA;
   for (const al of THUMBS) await later(() => { curA = al; const id = 's' + al*100; clearSvg(id);
     drawPorts(id, 'c' + id, 'dir', `α＝${al}${al === 0 ? '（案1）' : al === 1 ? '（ストーリーライン）' : ''}`); });
-  curA = keep; });
+  curA = keep; compute(document.querySelector('input[name=mode]:checked').value); });   // 下段の描画で書き換えた CURKEY・HOME・CW・CH・B などを本図の値へ戻す
 // ドラッグで表示範囲を動かす。ホイールとボタンで拡大と縮小（描き直しはせず、viewBox だけを変える）
 { const sv = mainSvg(); let drag = null;
   const zoomAt = (f, cx, cy) => { const r = sv.getBoundingClientRect(), px = cx == null ? 0.5 : (cx - r.left)/r.width, py = cy == null ? 0.5 : (cy - r.top)/r.height, [x, y, w, h] = VIEW;
