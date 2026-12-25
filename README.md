@@ -6,6 +6,7 @@
 
 <!-- readme-links:start -->
 - サイト：[路線図×ストーリーラインの試作](https://on6848.github.io/metro-storyline/)
+- 論文：[草稿（第 1 版）。claude.ai の非公開ページであり、作成者だけが開ける](https://claude.ai/artifact/NqLJU2wsecHQ2Zgtkgc3x3)
 <!-- readme-links:end -->
 
 ![地図の図（平面）：文豪14人の居住](docs/real-globe.png)
