@@ -622,7 +622,7 @@ function railRoute([a, b, p1, p2, col, gap, year, back, outTop, lab], B, P, leve
   // 8px ごとに点を取り直し、画面に入る部分だけを使う
   const sm = []; for (let k = 1; k < o.length; k++) { const L = Math.hypot(o[k][0] - o[k-1][0], o[k][1] - o[k-1][1]); if (!inGrid(o[k]) && !inGrid(o[k-1]) && L < 400) continue; const n = Math.max(1, Math.ceil(L/8)); for (let j = k === 1 ? 0 : 1; j <= n; j++) { const v = [o[k-1][0] + (o[k][0] - o[k-1][0])*j/n, o[k-1][1] + (o[k][1] - o[k-1][1])*j/n]; if (inGrid(v)) sm.push(v); } }
   const free = sm.map(v => !blockedAt(v[0], v[1])), f0 = free.indexOf(true), f1 = free.lastIndexOf(true); if (f0 < 0 || f1 <= f0) return false;
-  const on1 = p1 && inGrid(p1), on2 = p2 && inGrid(p2), S = on1 ? [p1[0], p1[1] + 12] : null, G = on2 ? [p2[0], p2[1] - 12] : null;
+  const on1 = p1 && inGrid(p1), on2 = p2 && inGrid(p2), S = on1 ? [p1[0], p1[1] + (outTop ? -12 : 12)] : null, G = on2 ? [p2[0], p2[1] + (back ? 12 : -12)] : null;   // move() と同じく、上の縁から出る・下の縁から入るときは縁の外へ置く
   if ((S && blockedAt(S[0], S[1])) || (G && blockedAt(G[0], G[1]))) return false;
   // 線路がほかの枠の下を通る区間は、枠をよける経路に置き換える
   const core = [sm[f0]]; for (let k = f0 + 1; k <= f1; k++) { if (free[k]) { core.push(sm[k]); continue; } let j = k; while (j <= f1 && !free[j]) j++; const r = route(core.at(-1), sm[j]); if (!r) return false; core.push(...r.slice(1)); k = j; }
